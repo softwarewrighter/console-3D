@@ -475,6 +475,109 @@ def compact_1053(root):
     return len(objects)
 
 
+def use_device(scene):
+    """Point Cycles at BLENDER_DEVICE; return the device name."""
+    device = os.environ.get('BLENDER_DEVICE', 'CPU')
+    if device != 'CPU':
+        prefs = bpy.context.preferences.addons['cycles'].preferences
+        prefs.compute_device_type = device
+        prefs.get_devices()
+        assert any(d.type == device for d in prefs.devices), 'Requested GPU unavailable'
+        for d in prefs.devices:
+            d.use = d.type == device
+        scene.cycles.device = 'GPU'
+    return device
+
+
+def gltf_output_group():
+    """The node group whose Occlusion input Blender's glTF exporter writes."""
+    group = bpy.data.node_groups.get('glTF Material Output')
+    if group is None:
+        group = bpy.data.node_groups.new('glTF Material Output', 'ShaderNodeTree')
+        group.interface.new_socket('Occlusion', in_out='INPUT', socket_type='NodeSocketFloat')
+    return group
+
+
+AO_UV = 'ambient occlusion'
+
+
+def bake_ao(stem, hardware, floor_z):
+    """Bake ambient occlusion into one shared atlas, exported as glTF occlusion.
+
+    Every mesh gets a second, non-overlapping UV set packed into one image.
+    Static parts are baked with the moving carrier hidden, so no occlusion is
+    left behind where it travels; the carrier is then baked with everything
+    present. A temporary ground plane darkens the base where it meets the desk.
+    The image only feeds glTF's occlusionTexture: Cycles renders ignore it.
+    """
+    size = int(os.environ.get('AO_SIZE', '1024'))
+    samples = int(os.environ.get('AO_SAMPLES', '512'))
+    distance = float(os.environ.get('AO_DISTANCE', '.06'))
+    scene = bpy.context.scene
+    carrier = bpy.data.objects.get('selectric_carrier')
+    moving = [o for o in hardware if carrier and o in carrier.children_recursive]
+    static = [o for o in hardware if o not in moving]
+    for o in hardware:
+        if not o.data.uv_layers:
+            o.data.uv_layers.new(name='UVMap')
+        o.data.uv_layers.active = o.data.uv_layers.new(name=AO_UV)
+    bpy.ops.object.select_all(action='DESELECT')
+    for o in hardware:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = hardware[0]
+    bpy.ops.object.mode_set(mode='EDIT')
+    bpy.ops.mesh.select_all(action='SELECT')
+    bpy.ops.uv.smart_project(angle_limit=math.radians(60), island_margin=0, area_weight=0, correct_aspect=False, scale_to_bounds=False)
+    bpy.ops.uv.pack_islands(rotate=True, margin_method='FRACTION', margin=12/size)
+    bpy.ops.object.mode_set(mode='OBJECT')
+    image = bpy.data.images.new(stem+' ambient occlusion', size, size, alpha=False)
+    image.colorspace_settings.name = 'Non-Color'
+    group = gltf_output_group()
+    for m in {s.material for o in hardware for s in o.material_slots if s.material}:
+        nodes, links = m.node_tree.nodes, m.node_tree.links
+        uv = nodes.new('ShaderNodeUVMap'); uv.uv_map = AO_UV
+        tex = nodes.new('ShaderNodeTexImage'); tex.image = image; tex.name = 'baked ambient occlusion'
+        split = nodes.new('ShaderNodeSeparateColor')
+        out = nodes.new('ShaderNodeGroup'); out.node_tree = group
+        links.new(uv.outputs['UV'], tex.inputs['Vector'])
+        links.new(tex.outputs['Color'], split.inputs['Color'])
+        links.new(split.outputs['Red'], out.inputs['Occlusion'])
+        nodes.active = tex
+    ground = box('ambient occlusion ground', (0, 0, floor_z-.01), (4, 4, .02), mat('ao ground', (.5, .5, .5)), 0)
+    PARTS.remove(ground)
+    scene.world = scene.world or bpy.data.worlds.new('ambient occlusion bake')
+    scene.world.light_settings.distance = distance
+    scene.render.engine = 'CYCLES'
+    scene.cycles.samples = samples
+    use_device(scene)
+    for group_, clear in ((static, True), (moving, False)):
+        if not group_:
+            continue
+        for o in moving:
+            o.hide_render = group_ is static
+        bpy.ops.object.select_all(action='DESELECT')
+        for o in group_:
+            o.select_set(True)
+        bpy.context.view_layer.objects.active = group_[0]
+        bpy.ops.object.bake(type='AO', margin=4, use_clear=clear, target='IMAGE_TEXTURES')
+    for o in moving:
+        o.hide_render = False
+    bpy.data.objects.remove(ground, do_unlink=True)
+    for o in hardware:
+        o.data.uv_layers.active = o.data.uv_layers[0]
+    # JPEG keeps the GLB small; the exporter keeps a JPEG image as JPEG.
+    path = OUTPUT/(stem+'-ao.jpg')
+    image.file_format = 'JPEG'
+    image.save(filepath=str(path), quality=int(os.environ.get('AO_QUALITY', '88')))
+    saved = bpy.data.images.load(str(path))
+    saved.colorspace_settings.name = 'Non-Color'
+    saved.pack()
+    for m in {s.material for o in hardware for s in o.material_slots if s.material}:
+        m.node_tree.nodes['baked ambient occlusion'].image = saved
+    bpy.data.images.remove(image)
+    return {'image': path.name, 'size_px': size, 'jpeg_bytes': path.stat().st_size, 'samples': samples, 'distance_m': distance, 'uv_map': AO_UV, 'texcoord': 1, 'moving_parts_baked_separately': sorted(o.name for o in moving), 'ground_plane': True}
+
+
 def finish(model):
     from datetime import datetime, timezone
     root = bpy.data.objects.get({'1053':'IBM 1053 console printer','2741':'IBM 2741 desktop APL terminal','5471':'IBM 5471 System 3 console','trs80':'TRS-80 Model I desktop system','pcdual':'IBM PC dual monitor workstation','3279':'IBM 3279 graphics workstation','029':'IBM 029 keypunch','cor24':'COR24 TB development board','macbook':'MacBook Pro M1 Max'}[model])
@@ -491,6 +594,10 @@ def finish(model):
     bounds = [[min(p[i] for p in points), max(p[i] for p in points)] for i in range(3)]
     scene = bpy.context.scene
     scene.unit_settings.system = 'METRIC'
+    stem = model if model in ('trs80','pcdual','cor24','macbook') else 'ibm'+model
+    ambient_occlusion = None
+    if model in os.environ.get('BAKE_AO', '2741').split(','):
+        ambient_occlusion = bake_ao(stem, hardware, bounds[2][0])
     scene['dimension_status'] = 'Provisional photographic proportions. 2741 OEM desk envelope does not constrain desktop shell.'
     bpy.ops.object.select_all(action='DESELECT')
     root.select_set(True)
@@ -499,7 +606,6 @@ def finish(model):
         o['semantic_name'] = o.name
         o.select_set(True)
     bpy.context.view_layer.objects.active = root
-    stem = model if model in ('trs80','pcdual','cor24','macbook') else 'ibm'+model
     mechanism_config=None
     if carrier:
         travel_columns=125 if model=='5471' else 130
@@ -516,6 +622,10 @@ def finish(model):
     original = scene
     test_scene = bpy.data.scenes.new('GLB round-trip validation')
     bpy.context.window.scene = test_scene
+    # The importer reuses a 'glTF Material Output' group by name and expects
+    # all of its inputs; ours has only Occlusion, so step it aside meanwhile.
+    occlusion_group = bpy.data.node_groups.get('glTF Material Output')
+    if occlusion_group:occlusion_group.name = 'glTF Material Output (export)'
     bpy.ops.import_scene.gltf(filepath=str(OUTPUT/(stem+'.glb')))
     imported = [o for o in test_scene.objects if o.type == 'MESH']
     if mechanism_config:assert set(mechanism_config['nodes'].values()) <= {o.name.removesuffix('.001') for o in test_scene.objects}, 'Motion pivots lost on export'
@@ -529,19 +639,15 @@ def finish(model):
     for o in list(test_scene.objects):
         bpy.data.objects.remove(o, do_unlink=True)
     bpy.data.scenes.remove(test_scene)
+    if occlusion_group:
+        imported_group = bpy.data.node_groups.get('glTF Material Output')
+        if imported_group:bpy.data.node_groups.remove(imported_group)
+        occlusion_group.name = 'glTF Material Output'
     scene.render.engine = 'CYCLES'
     scene.view_settings.exposure = -1.2
     scene.cycles.samples = int(os.environ.get('RENDER_SAMPLES', '32'))
     scene.cycles.use_denoising = True
-    device = os.environ.get('BLENDER_DEVICE', 'CPU')
-    if device != 'CPU':
-        prefs = bpy.context.preferences.addons['cycles'].preferences
-        prefs.compute_device_type = device
-        prefs.get_devices()
-        assert any(d.type == device for d in prefs.devices), 'Requested GPU unavailable'
-        for d in prefs.devices:
-            d.use = d.type == device
-        scene.cycles.device = 'GPU'
+    device = use_device(scene)
     scene.render.resolution_x = 1000
     scene.render.resolution_y = 800
     scene.render.resolution_percentage = 100
@@ -597,5 +703,8 @@ def finish(model):
         report['dimension_status']=scene['dimension_status'];report['reference']='references/ibmpc-dual-photo.jpg';report['remaining_mismatches']=['Monitor rear geometry and complete second monitor inferred beyond photo crop','Exact Model F key outlines and spacing provisional','CRT artwork redrawn rather than captured from hardware','Chassis variant and absolute screen dimensions provisional']
     if model in ('3279','029','cor24','macbook'):
         report['dimension_status']=scene['dimension_status'];report['remaining_mismatches']=['Scale and hidden geometry inferred from references','Exact labels and layouts provisional','Materials and small fittings need measured reference']
+    if ambient_occlusion:
+        report['ambient_occlusion'] = ambient_occlusion
+        assert all('occlusionTexture' in m for m in gltf['materials']), 'Occlusion texture missing from a GLB material'
     (OUTPUT/'report.json').write_text(json.dumps(report,indent=2)+'\n')
     print('CONSOLE_BUILD_COMPLETE',model)

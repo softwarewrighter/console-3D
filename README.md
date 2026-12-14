@@ -36,9 +36,13 @@ The Blender renders below can be viewed directly on GitHub:
 - [COR24-TB render](images/cor24-render.png)
 - [MacBook Pro render](images/macbook-render.png)
 
-A public interactive demo is not deployed. The interactive viewer and comparison
-pages run from generated build output; GitHub's repository view displays their
-source rather than running them.
+**Live 3D demo:** [the IBM 2741 with baked ambient occlusion](https://softwarewrighter.github.io/console-3D/live/).
+It shows flat, flat + AO, lit and lit + AO shading of the same GLB. See
+[docs/shading.md](docs/shading.md) for the bake and what a viewer needs.
+
+The full interactive viewer and comparison pages are not deployed. They run
+from generated build output, and GitHub's repository view shows their source
+rather than running them.
 
 ## Run the interactive preview locally
 

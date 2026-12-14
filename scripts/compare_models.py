@@ -5,6 +5,7 @@ Run via scripts/compare.py. All transforms and cameras come from one manifest.
 import bpy
 import json
 import math
+import os
 import sys
 from pathlib import Path
 from mathutils import Vector
@@ -46,10 +47,13 @@ def render(source, tag, aligned=False, region=False):
     bounds = [[min(v[i] for v in pts),max(v[i] for v in pts)] for i in range(3)]
     scene=bpy.context.scene
     scene.render.engine='CYCLES'; scene.cycles.samples=24; scene.cycles.use_denoising=True
-    prefs=bpy.context.preferences.addons['cycles'].preferences
-    prefs.compute_device_type='OPTIX';prefs.get_devices()
-    for d in prefs.devices:d.use=d.type=='OPTIX'
-    scene.cycles.device='GPU'
+    # OPTIX on the NVIDIA host by default; BLENDER_DEVICE selects METAL, CUDA or CPU.
+    device=os.environ.get('BLENDER_DEVICE','OPTIX')
+    if device!='CPU':
+        prefs=bpy.context.preferences.addons['cycles'].preferences
+        prefs.compute_device_type=device;prefs.get_devices()
+        for d in prefs.devices:d.use=d.type==device
+        scene.cycles.device='GPU'
     scene.render.resolution_x=960;scene.render.resolution_y=720;scene.render.resolution_percentage=100
     scene.render.film_transparent=True
     scene.world=bpy.data.worlds.new('comparison world');scene.world.use_nodes=True
