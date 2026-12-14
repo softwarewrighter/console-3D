@@ -34,10 +34,16 @@ batching and before the glTF export. It is on only for models listed in
   with everything present.
 - The atlas is saved as JPEG (`ibm2741-ao.jpg`, about 100 KB) and wired into
   each material through a `glTF Material Output` group's Occlusion input. The
-  exporter writes it as `occlusionTexture` with `texCoord: 1` on all 10
+  exporter writes it as `occlusionTexture` with `texCoord: 1` on 7 of the 10
   materials. Cycles renders ignore it, so the review renders are unchanged.
-- `report.json` gains an `ambient_occlusion` entry. The build asserts that every
-  GLB material has an occlusion texture.
+- Printed decals (APL key legends, model plate, column scale) get no
+  occlusion. Their atlas islands are only a few texels wide, so their own AO
+  turned the print near black. The first accepted bake had this problem, and
+  it showed in the keyboard close-up. The surfaces under the decals carry
+  the occlusion.
+- `report.json` gains an `ambient_occlusion` entry that lists the decals left
+  out. The build asserts that every other GLB material has an occlusion
+  texture.
 
 Overrides: `AO_SIZE`, `AO_SAMPLES`, `AO_DISTANCE`, `AO_QUALITY` (JPEG), and
 `BAKE_AO=2741,5471` to bake more models.
@@ -70,7 +76,11 @@ uses mouse and touch only and adds no keyboard listener.
 `just shading-live` copies the page, vendored three.js r170 and the accepted
 `work/ibm2741/out/ibm2741.glb` into `docs/live/`. GitHub Pages serves `docs/`
 from `main` (`docs/.nojekyll` disables Jekyll). Commit `docs/live/` after
-refreshing it.
+refreshing it. The footer is written at that time, matching the X_eTaL live
+pages. It holds the copyright, the MIT license, the repository, the pinned
+X_eTaL-extensions and X_eTaL commits, the Blender and three.js versions, the
+GLB and build report, and `build(<host> <short sha> <UTC time>)`, where the sha
+is this repository's HEAD when the page was assembled.
 
 ## Known limits
 

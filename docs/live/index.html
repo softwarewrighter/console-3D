@@ -7,6 +7,7 @@ main{padding:12px 32px}h1{font-size:28px;margin:6px 0}.lede{color:var(--muted);f
 .bar label{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}.bar output{font:12px monospace;color:var(--ink);min-width:3ch}
 #stage{position:relative;height:clamp(320px,calc(100dvh - 300px),720px);background:#222c31;border:1px solid var(--line)}#stage canvas{display:block;width:100%;height:100%;touch-action:none}
 #status{position:absolute;left:14px;top:10px;font-size:12px;color:var(--blue)}#stats{font:12px monospace;color:var(--muted)}#note{font-size:13px;color:var(--muted);max-width:62rem}
+footer{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:4px 0;font-size:12px;line-height:1.6}footer .sep{margin:0 8px}footer a{color:var(--blue)}
 @media(max-width:760px){main{padding:8px}.bar button{padding:6px 8px;font-size:12px}}
 </style></head><body><header><a class="wordmark" href="./">CONSOLE / 3D</a><span class="edition">SHADING PREVIEW · IBM 2741</span></header><main>
 <h1>Baked ambient occlusion and lighting</h1>
@@ -18,4 +19,15 @@ main{padding:12px 32px}h1{font-size:28px;margin:6px 0}.lede{color:var(--muted);f
 <label>Exposure <input id="exposure" type="range" min="0.4" max="2" step="0.05" value="1"><output id="exposure-value">1.00</output></label></div>
 <p id="stats"></p>
 <p id="note">Drag to orbit, right-drag or two fingers to pan, wheel or pinch to zoom. Renders only when the view changes. The occlusion is one shared JPEG atlas on a second UV set (<code>occlusionTexture</code>, <code>texCoord 1</code>); viewers that ignore it show the model as before.</p>
-</main><footer><span>Procedural IBM 2741 · MIT</span><a href="2741/ibm2741.glb" download style="color:var(--blue)">Download the GLB</a> · <a href="2741/report.json" style="color:var(--blue)">Build report</a> · <a href="https://github.com/softwarewrighter/console-3D" style="color:var(--blue)">Source on GitHub</a></footer></body></html>
+</main><footer>
+  <span>Copyright (c) 2026 Michael A. Wright</span><span class="sep">&middot;</span>
+  <span><a href="https://github.com/softwarewrighter/console-3D/blob/main/LICENSE">MIT License</a></span><span class="sep">&middot;</span>
+  <a href="https://github.com/softwarewrighter/console-3D">GitHub</a><span class="sep">&middot;</span>
+  <span>X_eTaL-extensions <a href="https://github.com/softwarewrighter/X_eTaL-extensions/commit/0f93e0690753166fb271a5c851163b3552027994">0f93e06</a></span><span class="sep">&middot;</span>
+  <span>X_eTaL <a href="https://github.com/softwarewrighter/X_eTaL/commit/d284a8cb226a2681dc99adbf364c8444ad34c6a2">d284a8c</a></span><span class="sep">&middot;</span>
+  <span>Blender 5.3.0</span><span class="sep">&middot;</span>
+  <span>three.js 0.170.0</span><span class="sep">&middot;</span>
+  <a href="2741/ibm2741.glb" download>Download the GLB</a><span class="sep">&middot;</span>
+  <a href="2741/report.json">Build report</a><span class="sep">&middot;</span>
+  <span class="build" data-sha="e943831" title="Built on this host, from this commit, at this time">build(max e943831 20261214T1633)</span>
+</footer></body></html>

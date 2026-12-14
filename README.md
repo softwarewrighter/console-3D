@@ -36,9 +36,18 @@ The Blender renders below can be viewed directly on GitHub:
 - [COR24-TB render](images/cor24-render.png)
 - [MacBook Pro render](images/macbook-render.png)
 
-**Live 3D demo:** [the IBM 2741 with baked ambient occlusion](https://softwarewrighter.github.io/console-3D/live/).
-It shows flat, flat + AO, lit and lit + AO shading of the same GLB. See
-[docs/shading.md](docs/shading.md) for the bake and what a viewer needs.
+## Live 3D demo
+
+### [softwarewrighter.github.io/console-3D/live](https://softwarewrighter.github.io/console-3D/live/)
+
+The IBM 2741 in the browser with baked ambient occlusion: the same GLB in flat,
+flat + AO, lit and lit + AO shading. Orbit, zoom, and adjust AO strength and
+exposure. See [docs/shading.md](docs/shading.md) for the bake and what a viewer
+needs to show it.
+
+[<img src="images/live-2741-shading.jpg" width="720" alt="The live demo page: the IBM 2741 lit, with baked ambient occlusion and a soft shadow, under the four shading buttons">](https://softwarewrighter.github.io/console-3D/live/)
+
+[<img src="images/live-2741-flat-vs-ao.jpg" width="720" alt="The 2741 keyboard from the same camera: flat base color on the left, where the deck and keys merge; flat with baked ambient occlusion on the right, where the deck curve, key gaps and well read clearly">](https://softwarewrighter.github.io/console-3D/live/?mode=flatAO)
 
 The full interactive viewer and comparison pages are not deployed. They run
 from generated build output, and GitHub's repository view shows their source

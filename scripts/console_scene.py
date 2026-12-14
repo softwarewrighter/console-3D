@@ -533,16 +533,25 @@ def bake_ao(stem, hardware, floor_z):
     image = bpy.data.images.new(stem+' ambient occlusion', size, size, alpha=False)
     image.colorspace_settings.name = 'Non-Color'
     group = gltf_output_group()
+    decals = []
     for m in {s.material for o in hardware for s in o.material_slots if s.material}:
         nodes, links = m.node_tree.nodes, m.node_tree.links
+        # Printed overlays (legends, plate, scale) carry their own image. They
+        # sit on surfaces that already have occlusion, and their islands are a
+        # few texels wide, so their own AO would darken the print. They keep
+        # an unconnected bake target (never their artwork) and export no AO.
+        decal = any(n.type == 'TEX_IMAGE' for n in nodes)
         uv = nodes.new('ShaderNodeUVMap'); uv.uv_map = AO_UV
         tex = nodes.new('ShaderNodeTexImage'); tex.image = image; tex.name = 'baked ambient occlusion'
+        links.new(uv.outputs['UV'], tex.inputs['Vector'])
+        nodes.active = tex
+        if decal:
+            decals.append(m.name)
+            continue
         split = nodes.new('ShaderNodeSeparateColor')
         out = nodes.new('ShaderNodeGroup'); out.node_tree = group
-        links.new(uv.outputs['UV'], tex.inputs['Vector'])
         links.new(tex.outputs['Color'], split.inputs['Color'])
         links.new(split.outputs['Red'], out.inputs['Occlusion'])
-        nodes.active = tex
     ground = box('ambient occlusion ground', (0, 0, floor_z-.01), (4, 4, .02), mat('ao ground', (.5, .5, .5)), 0)
     PARTS.remove(ground)
     scene.world = scene.world or bpy.data.worlds.new('ambient occlusion bake')
@@ -575,7 +584,7 @@ def bake_ao(stem, hardware, floor_z):
     for m in {s.material for o in hardware for s in o.material_slots if s.material}:
         m.node_tree.nodes['baked ambient occlusion'].image = saved
     bpy.data.images.remove(image)
-    return {'image': path.name, 'size_px': size, 'jpeg_bytes': path.stat().st_size, 'samples': samples, 'distance_m': distance, 'uv_map': AO_UV, 'texcoord': 1, 'moving_parts_baked_separately': sorted(o.name for o in moving), 'ground_plane': True}
+    return {'image': path.name, 'size_px': size, 'jpeg_bytes': path.stat().st_size, 'samples': samples, 'distance_m': distance, 'uv_map': AO_UV, 'texcoord': 1, 'moving_parts_baked_separately': sorted(o.name for o in moving), 'ground_plane': True, 'decals_without_occlusion': sorted(decals)}
 
 
 def finish(model):
@@ -705,6 +714,7 @@ def finish(model):
         report['dimension_status']=scene['dimension_status'];report['remaining_mismatches']=['Scale and hidden geometry inferred from references','Exact labels and layouts provisional','Materials and small fittings need measured reference']
     if ambient_occlusion:
         report['ambient_occlusion'] = ambient_occlusion
-        assert all('occlusionTexture' in m for m in gltf['materials']), 'Occlusion texture missing from a GLB material'
+        decals = set(ambient_occlusion['decals_without_occlusion'])
+        assert all(('occlusionTexture' in m) == (m['name'] not in decals) for m in gltf['materials']), 'Occlusion must be on every material except printed decals'
     (OUTPUT/'report.json').write_text(json.dumps(report,indent=2)+'\n')
     print('CONSOLE_BUILD_COMPLETE',model)
