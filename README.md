@@ -1,5 +1,9 @@
 # Procedural Equipment Studies — Consoles, Computers & Electronics
 
+### [Live demo: softwarewrighter.github.io/console-3D/live](https://softwarewrighter.github.io/console-3D/live/)
+
+[<img src="images/live-2741-shading.jpg" width="480" alt="The live demo: the IBM 2741 in the browser, lit, with baked ambient occlusion">](https://softwarewrighter.github.io/console-3D/live/)
+
 **Three machines. One remarkable mechanism.** Compact procedural models of the
 **IBM 1053 console (used on IBM 1130/1800 systems)**, **IBM 2741 APL terminal**, and **IBM 5471 System/3
 printer-keyboard**, built around shared Selectric construction helpers. A fourth
