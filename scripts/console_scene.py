@@ -501,22 +501,68 @@ def gltf_output_group():
 AO_UV = 'ambient occlusion'
 
 
-def bake_ao(stem, hardware, floor_z):
+def material_areas(hardware):
+    """Surface area in square meters per material name, in world scale."""
+    areas = {}
+    for o in hardware:
+        s = o.matrix_world.to_scale()
+        factor = abs(s.x*s.y*s.z) ** (2/3)
+        for p in o.data.polygons:
+            if p.material_index < len(o.material_slots) and o.material_slots[p.material_index].material:
+                name = o.material_slots[p.material_index].material.name
+                areas[name] = areas.get(name, 0) + p.area*factor
+    return areas
+
+
+def is_clear(m):
+    p = m.node_tree.nodes.get('Principled BSDF') if m.node_tree else None
+    return bool(p) and (p.inputs['Alpha'].default_value < 1 or p.inputs['Transmission Weight'].default_value >= .5)
+
+
+def ao_uv_layout(hardware):
+    """Lowest and highest AO UV coordinate, and the share of the image covered."""
+    low, high, area = 1, 0, 0
+    for o in hardware:
+        d = o.data.uv_layers[AO_UV].data
+        for p in o.data.polygons:
+            pts = [d[i].uv for i in p.loop_indices]
+            area += abs(sum(pts[i].x*pts[i-1].y - pts[i-1].x*pts[i].y for i in range(len(pts))))/2
+            for q in pts:
+                low, high = min(low, q.x, q.y), max(high, q.x, q.y)
+    return low, high, area
+
+
+def bake_ao(stem, hardware, bounds):
     """Bake ambient occlusion into one shared atlas, exported as glTF occlusion.
 
     Every mesh gets a second, non-overlapping UV set packed into one image.
     Static parts are baked with the moving carrier hidden, so no occlusion is
     left behind where it travels; the carrier is then baked with everything
-    present. A temporary ground plane darkens the base where it meets the desk.
-    The image only feeds glTF's occlusionTexture: Cycles renders ignore it.
+    present. Clear parts (hoods, deflectors) are hidden throughout: they neither
+    shade what is behind them nor get occlusion. Small printed overlays (key
+    legends, badges, scales) get none either: their islands are a few texels
+    wide and their own AO darkens the print; the surface beneath carries it.
+    Large printed surfaces (a board's artwork, a screen) keep theirs. A
+    temporary ground plane darkens the base where it meets the desk. Reach and
+    atlas size follow the model's size. The image only feeds glTF's
+    occlusionTexture: Cycles renders ignore it.
     """
-    size = int(os.environ.get('AO_SIZE', '1024'))
+    extent = max(b-a for a, b in bounds)
+    size = int(os.environ.get('AO_SIZE', '2048' if extent > 1.2 else '1024'))
     samples = int(os.environ.get('AO_SAMPLES', '512'))
-    distance = float(os.environ.get('AO_DISTANCE', '.06'))
+    distance = float(os.environ.get('AO_DISTANCE', str(round(.105*extent, 4))))
+    decal_share = float(os.environ.get('AO_DECAL_SHARE', '.02'))
     scene = bpy.context.scene
+    materials = {s.material for o in hardware for s in o.material_slots if s.material}
+    areas = material_areas(hardware)
+    total = sum(areas.values()) or 1
+    clear = sorted(m.name for m in materials if is_clear(m))
+    decals = sorted(m.name for m in materials if m.name not in clear
+                    and any(n.type == 'TEX_IMAGE' for n in m.node_tree.nodes) and areas.get(m.name, 0) < decal_share*total)
     carrier = bpy.data.objects.get('selectric_carrier')
-    moving = [o for o in hardware if carrier and o in carrier.children_recursive]
-    static = [o for o in hardware if o not in moving]
+    hidden = [o for o in hardware if o.material_slots and all(s.material and s.material.name in clear for s in o.material_slots)]
+    moving = [o for o in hardware if carrier and o in carrier.children_recursive and o not in hidden]
+    static = [o for o in hardware if o not in moving and o not in hidden]
     for o in hardware:
         if not o.data.uv_layers:
             o.data.uv_layers.new(name='UVMap')
@@ -530,36 +576,59 @@ def bake_ao(stem, hardware, floor_z):
     bpy.ops.uv.smart_project(angle_limit=math.radians(60), island_margin=0, area_weight=0, correct_aspect=False, scale_to_bounds=False)
     bpy.ops.uv.pack_islands(rotate=True, margin_method='FRACTION', margin=12/size)
     bpy.ops.object.mode_set(mode='OBJECT')
+    # On some scenes pack_islands collapses every island and pushes them past
+    # the image (seen on the TRS-80, dual PC and COR24); the bake then writes
+    # almost nothing. Fall back to Smart Project's own spacing, which stays in
+    # bounds, and refuse an atlas that is still broken.
+    packing, (low, high, coverage) = 'pack_islands', ao_uv_layout(hardware)
+    if low < -.001 or high > 1.001 or coverage < .3:
+        bpy.ops.object.mode_set(mode='EDIT')
+        bpy.ops.mesh.select_all(action='SELECT')
+        bpy.ops.uv.smart_project(angle_limit=math.radians(60), island_margin=.002, area_weight=0, correct_aspect=False, scale_to_bounds=False)
+        bpy.ops.object.mode_set(mode='OBJECT')
+        packing, (low, high, coverage) = 'smart_project margin (pack_islands left islands outside the image)', ao_uv_layout(hardware)
+    assert low >= -.001 and high <= 1.001 and coverage >= .3, f'AO atlas unusable: UV range {low:.3f}..{high:.3f}, coverage {coverage:.2f}'
     image = bpy.data.images.new(stem+' ambient occlusion', size, size, alpha=False)
     image.colorspace_settings.name = 'Non-Color'
     group = gltf_output_group()
-    decals = []
-    for m in {s.material for o in hardware for s in o.material_slots if s.material}:
+    for m in materials:
         nodes, links = m.node_tree.nodes, m.node_tree.links
-        # Printed overlays (legends, plate, scale) carry their own image. They
-        # sit on surfaces that already have occlusion, and their islands are a
-        # few texels wide, so their own AO would darken the print. They keep
-        # an unconnected bake target (never their artwork) and export no AO.
-        decal = any(n.type == 'TEX_IMAGE' for n in nodes)
+        # Every material gets the atlas as its active bake target (never its
+        # own artwork); only those that keep occlusion connect it to the export.
         uv = nodes.new('ShaderNodeUVMap'); uv.uv_map = AO_UV
         tex = nodes.new('ShaderNodeTexImage'); tex.image = image; tex.name = 'baked ambient occlusion'
         links.new(uv.outputs['UV'], tex.inputs['Vector'])
         nodes.active = tex
-        if decal:
-            decals.append(m.name)
+        if m.name in decals or m.name in clear:
             continue
         split = nodes.new('ShaderNodeSeparateColor')
         out = nodes.new('ShaderNodeGroup'); out.node_tree = group
         links.new(tex.outputs['Color'], split.inputs['Color'])
         links.new(split.outputs['Red'], out.inputs['Occlusion'])
-    ground = box('ambient occlusion ground', (0, 0, floor_z-.01), (4, 4, .02), mat('ao ground', (.5, .5, .5)), 0)
+    ground = box('ambient occlusion ground', (0, 0, bounds[2][0]-.01), (max(4, 4*extent), max(4, 4*extent), .02), mat('ao ground', (.5, .5, .5)), 0)
     PARTS.remove(ground)
     scene.world = scene.world or bpy.data.worlds.new('ambient occlusion bake')
     scene.world.light_settings.distance = distance
     scene.render.engine = 'CYCLES'
     scene.cycles.samples = samples
     use_device(scene)
-    for group_, clear in ((static, True), (moving, False)):
+    for o in hidden:
+        o.hide_render = True
+    # A mesh that mixes clear and opaque faces (a hood with its hinges) bakes
+    # from a copy without the clear faces, so they shade nothing; the AO UVs
+    # of the opaque faces are the same in the copy.
+    import bmesh
+    swapped = []
+    for o in static + moving:
+        slots = [i for i, s in enumerate(o.material_slots) if s.material and s.material.name in clear]
+        if not slots:
+            continue
+        copy = o.data.copy()
+        bm = bmesh.new(); bm.from_mesh(copy)
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.material_index in slots], context='FACES')
+        bm.to_mesh(copy); bm.free()
+        swapped.append((o, o.data)); o.data = copy
+    for group_, clear_image in ((static, True), (moving, False)):
         if not group_:
             continue
         for o in moving:
@@ -568,9 +637,11 @@ def bake_ao(stem, hardware, floor_z):
         for o in group_:
             o.select_set(True)
         bpy.context.view_layer.objects.active = group_[0]
-        bpy.ops.object.bake(type='AO', margin=4, use_clear=clear, target='IMAGE_TEXTURES')
-    for o in moving:
+        bpy.ops.object.bake(type='AO', margin=4, use_clear=clear_image, target='IMAGE_TEXTURES')
+    for o in moving + hidden:
         o.hide_render = False
+    for o, original in swapped:
+        copy = o.data; o.data = original; bpy.data.meshes.remove(copy)
     bpy.data.objects.remove(ground, do_unlink=True)
     for o in hardware:
         o.data.uv_layers.active = o.data.uv_layers[0]
@@ -581,10 +652,16 @@ def bake_ao(stem, hardware, floor_z):
     saved = bpy.data.images.load(str(path))
     saved.colorspace_settings.name = 'Non-Color'
     saved.pack()
-    for m in {s.material for o in hardware for s in o.material_slots if s.material}:
+    for m in materials:
         m.node_tree.nodes['baked ambient occlusion'].image = saved
     bpy.data.images.remove(image)
-    return {'image': path.name, 'size_px': size, 'jpeg_bytes': path.stat().st_size, 'samples': samples, 'distance_m': distance, 'uv_map': AO_UV, 'texcoord': 1, 'moving_parts_baked_separately': sorted(o.name for o in moving), 'ground_plane': True, 'decals_without_occlusion': sorted(decals)}
+    return {'image': path.name, 'size_px': size, 'jpeg_bytes': path.stat().st_size, 'samples': samples,
+            'distance_m': distance, 'uv_map': AO_UV, 'texcoord': 1, 'ground_plane': True,
+            'moving_parts_baked_separately': sorted(o.name for o in moving),
+            'decal_area_share_below': decal_share, 'decals_without_occlusion': decals,
+            'clear_without_occlusion': clear, 'hidden_while_baking': sorted(o.name for o in hidden),
+            'clear_faces_removed_while_baking': sorted(o.name for o, _ in swapped),
+            'uv_packing': packing, 'uv_coverage': round(coverage, 3)}
 
 
 def finish(model):
@@ -605,8 +682,8 @@ def finish(model):
     scene.unit_settings.system = 'METRIC'
     stem = model if model in ('trs80','pcdual','cor24','macbook') else 'ibm'+model
     ambient_occlusion = None
-    if model in os.environ.get('BAKE_AO', '2741').split(','):
-        ambient_occlusion = bake_ao(stem, hardware, bounds[2][0])
+    if model in os.environ.get('BAKE_AO', '1053,2741,5471,trs80,pcdual,3279,029,cor24,macbook').split(','):
+        ambient_occlusion = bake_ao(stem, hardware, bounds)
     scene['dimension_status'] = 'Provisional photographic proportions. 2741 OEM desk envelope does not constrain desktop shell.'
     bpy.ops.object.select_all(action='DESELECT')
     root.select_set(True)
@@ -714,7 +791,7 @@ def finish(model):
         report['dimension_status']=scene['dimension_status'];report['remaining_mismatches']=['Scale and hidden geometry inferred from references','Exact labels and layouts provisional','Materials and small fittings need measured reference']
     if ambient_occlusion:
         report['ambient_occlusion'] = ambient_occlusion
-        decals = set(ambient_occlusion['decals_without_occlusion'])
-        assert all(('occlusionTexture' in m) == (m['name'] not in decals) for m in gltf['materials']), 'Occlusion must be on every material except printed decals'
+        without = set(ambient_occlusion['decals_without_occlusion']) | set(ambient_occlusion['clear_without_occlusion'])
+        assert all(('occlusionTexture' in m) == (m['name'] not in without) for m in gltf['materials']), 'Occlusion must be on every material except small printed overlays and clear parts'
     (OUTPUT/'report.json').write_text(json.dumps(report,indent=2)+'\n')
     print('CONSOLE_BUILD_COMPLETE',model)

@@ -45,13 +45,18 @@ view:
 view-animate:
     bash scripts/open_viewer.sh http://127.0.0.1:5803/animate.html?model=2741
 
-shading-preview *build:
-    uv run scripts/make_shading_preview.py {{build}}
+shading-preview *args:
+    uv run scripts/make_shading_preview.py {{args}}
 
 shading-serve: shading-preview
     uv run python -m http.server 5804 --bind 0.0.0.0 --directory work/shading-preview
 
-# Refresh the GitHub Pages copy (docs/live) from the accepted 2741 output.
+# Review unaccepted candidates in the same page.
+shading-review:
+    uv run scripts/make_shading_preview.py --candidates
+    uv run python -m http.server 5804 --bind 0.0.0.0 --directory work/shading-preview
+
+# Refresh the GitHub Pages copy (docs/live) from the accepted outputs.
 shading-live:
     uv run scripts/make_shading_preview.py --out docs/live
 

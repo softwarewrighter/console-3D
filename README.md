@@ -44,9 +44,11 @@ The Blender renders below can be viewed directly on GitHub:
 
 ### [softwarewrighter.github.io/console-3D/live](https://softwarewrighter.github.io/console-3D/live/)
 
-The IBM 2741 in the browser with baked ambient occlusion: the same GLB in flat,
-flat + AO, lit and lit + AO shading. Orbit, zoom, and adjust AO strength and
-exposure. See [docs/shading.md](docs/shading.md) for the bake and what a viewer
+All nine models in the browser with baked ambient occlusion: the IBM 2741,
+1053, 5471, 3279 and 029, the dual-monitor IBM PC, the TRS-80 Model I, the
+COR24-TB board and the MacBook Pro. Each is the same GLB in flat, flat + AO,
+lit and lit + AO shading. Pick a model, orbit, zoom, and adjust AO strength
+and exposure. See [docs/shading.md](docs/shading.md) for the bake and what a viewer
 needs to show it.
 
 [<img src="images/live-2741-shading.jpg" width="720" alt="The live demo page: the IBM 2741 lit, with baked ambient occlusion and a soft shadow, under the four shading buttons">](https://softwarewrighter.github.io/console-3D/live/)

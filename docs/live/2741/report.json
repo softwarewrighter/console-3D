@@ -1,11 +1,11 @@
 {
   "model": "2741",
-  "generated_utc": "2026-12-14T16:31:36.179167+00:00",
+  "generated_utc": "2026-12-14T20:34:12.280354+00:00",
   "blender": "5.3.0",
   "mesh_count": 14,
   "triangle_count": 12666,
   "draw_calls": 17,
-  "glb_bytes": 972984,
+  "glb_bytes": 1053236,
   "dimensions_m": [
     0.5720000267028809,
     0.40800000727176666,
@@ -16,20 +16,26 @@
   "ambient_occlusion": {
     "image": "ibm2741-ao.jpg",
     "size_px": 1024,
-    "jpeg_bytes": 102431,
+    "jpeg_bytes": 186242,
     "samples": 512,
-    "distance_m": 0.06,
+    "distance_m": 0.0601,
     "uv_map": "ambient occlusion",
     "texcoord": 1,
+    "ground_plane": true,
     "moving_parts_baked_separately": [
       "moving carrier assembly",
       "type element assembly"
     ],
-    "ground_plane": true,
+    "decal_area_share_below": 0.02,
     "decals_without_occlusion": [
       "2741 printed APL keyboard legends",
       "2741 printed model plate",
       "black printed scale on aluminum"
-    ]
+    ],
+    "clear_without_occlusion": [],
+    "hidden_while_baking": [],
+    "clear_faces_removed_while_baking": [],
+    "uv_packing": "smart_project margin (pack_islands left islands outside the image)",
+    "uv_coverage": 0.711
   }
 }

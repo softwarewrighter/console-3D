@@ -1,0 +1,37 @@
+{
+  "model": "macbook",
+  "generated_utc": "2026-12-14T20:10:11.158078+00:00",
+  "blender": "5.3.0",
+  "mesh_count": 10,
+  "triangle_count": 2678,
+  "draw_calls": 10,
+  "glb_bytes": 355336,
+  "dimensions_m": [
+    0.3570000231266022,
+    0.29344528913497925,
+    0.243973970413208
+  ],
+  "glb_round_trip": "mesh names and bounds passed",
+  "dimension_status": "Photo-led provisional scale and hidden details; dimensions require measured hardware or drawings.",
+  "ambient_occlusion": {
+    "image": "macbook-ao.jpg",
+    "size_px": 1024,
+    "jpeg_bytes": 108271,
+    "samples": 512,
+    "distance_m": 0.0375,
+    "uv_map": "ambient occlusion",
+    "texcoord": 1,
+    "ground_plane": true,
+    "moving_parts_baked_separately": [],
+    "decal_area_share_below": 0.02,
+    "decals_without_occlusion": [
+      "MacBook perforated speaker grille",
+      "MacBook perforated speaker grille.001"
+    ],
+    "clear_without_occlusion": [],
+    "hidden_while_baking": [],
+    "clear_faces_removed_while_baking": [],
+    "uv_packing": "smart_project margin (pack_islands left islands outside the image)",
+    "uv_coverage": 0.822
+  }
+}

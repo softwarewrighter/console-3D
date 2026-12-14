@@ -64,6 +64,7 @@
   "budget": {
     "triangles": 30000,
     "mesh_nodes": 70,
-    "glb_bytes": 1572864
+    "glb_bytes": 2097152,
+    "note": "Raised from 1.5 MiB to 2 MiB on 2026-12-14 for baked ambient occlusion (1024 px JPEG atlas and a second UV set), owner decision; see docs/shading.md"
   }
 }

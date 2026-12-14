@@ -1,22 +1,24 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2741 shading preview · baked AO and lighting</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Console 3D · baked AO and lighting</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/three-addons/"}}</script>
 <script type="module" src="shading.js"></script>
 <style>
 main{padding:12px 32px}h1{font-size:28px;margin:6px 0}.lede{color:var(--muted);font-size:14px;max-width:62rem;margin:6px 0 12px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.bar button{padding:8px 12px;background:var(--panel);color:var(--ink);border:1px solid var(--line);cursor:pointer}.bar button.active{border-color:var(--blue);color:var(--blue)}
 .bar label{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}.bar output{font:12px monospace;color:var(--ink);min-width:3ch}
-#stage{position:relative;height:clamp(320px,calc(100dvh - 300px),720px);background:#222c31;border:1px solid var(--line)}#stage canvas{display:block;width:100%;height:100%;touch-action:none}
-#status{position:absolute;left:14px;top:10px;font-size:12px;color:var(--blue)}#stats{font:12px monospace;color:var(--muted)}#note{font-size:13px;color:var(--muted);max-width:62rem}
+#models button{font-size:13px}
+#stage{position:relative;height:clamp(320px,calc(100dvh - 340px),720px);background:#222c31;border:1px solid var(--line)}#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#status{position:absolute;left:14px;top:10px;font-size:12px;color:var(--blue)}#stats{font:12px monospace;color:var(--muted)}#stats a{color:var(--blue)}#note{font-size:13px;color:var(--muted);max-width:62rem}
 footer{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:4px 0;font-size:12px;line-height:1.6}footer .sep{margin:0 8px}footer a{color:var(--blue)}
 @media(max-width:760px){main{padding:8px}.bar button{padding:6px 8px;font-size:12px}}
-</style></head><body><header><a class="wordmark" href="./">CONSOLE / 3D</a><span class="edition">SHADING PREVIEW · IBM 2741</span></header><main>
-<h1>Baked ambient occlusion and lighting</h1>
-<p class="lede">The same GLB in four shadings. <b>Flat</b> is what the Selectric viewers show today: base color only. <b>Flat + AO</b> multiplies in the occlusion baked in Blender, at the same cost. <b>Lit</b> uses the model's own materials under a studio environment and one key light with a soft shadow; <b>Lit + AO</b> adds the bake.</p>
-<div class="bar" id="modes"><button data-mode="flat">Flat (today)</button><button data-mode="flatAO">Flat + baked AO</button><button data-mode="lit">Lit</button><button data-mode="litAO">Lit + baked AO</button></div>
+</style></head><body><header><a class="wordmark" href="./">CONSOLE / 3D</a><span class="edition">LIVE 3D · BAKED AMBIENT OCCLUSION</span></header><main>
+<h1 id="title">Baked ambient occlusion and lighting</h1>
+<p class="lede">Procedural models of consoles, computers and electronics, each the same GLB in four shadings. <b>Flat</b> is base color only, as simple viewers show it. <b>Flat + AO</b> multiplies in the occlusion baked in Blender, at the same cost. <b>Lit</b> uses the model's own materials under a studio environment and one key light with a soft shadow. <b>Lit + AO</b> adds the bake.</p>
+<div class="bar" id="models" aria-label="Model"></div>
+<div class="bar" id="modes"><button data-mode="flat">Flat</button><button data-mode="flatAO">Flat + baked AO</button><button data-mode="lit">Lit</button><button data-mode="litAO">Lit + baked AO</button></div>
 <div id="stage"><span id="status" role="status">Loading…</span></div>
-<div class="bar" id="cameras"><button data-camera="overview">Overview</button><button data-camera="keyboard">Keyboard</button><button data-camera="mechanism">Mechanism</button><button data-camera="side">Side</button>
+<div class="bar" id="cameras"><button data-camera="overview">Overview</button><button data-camera="front">Front</button><button data-camera="side">Side</button><button data-camera="top">Top</button><button data-camera="close">Close-up</button>
 <label>AO strength <input id="ao" type="range" min="0" max="1.5" step="0.05" value="1"><output id="ao-value">1.00</output></label>
 <label>Exposure <input id="exposure" type="range" min="0.4" max="2" step="0.05" value="1"><output id="exposure-value">1.00</output></label></div>
 <p id="stats"></p>
-<p id="note">Drag to orbit, right-drag or two fingers to pan, wheel or pinch to zoom. Renders only when the view changes. The occlusion is one shared JPEG atlas on a second UV set (<code>occlusionTexture</code>, <code>texCoord 1</code>); viewers that ignore it show the model as before.</p>
+<p id="note">Drag to orbit, right-drag or two fingers to pan, wheel or pinch to zoom. Renders only when the view changes. The occlusion is one shared JPEG atlas per model on a second UV set (<code>occlusionTexture</code>, <code>texCoord 1</code>); viewers that ignore it show the model as before. Small printed overlays and clear parts carry none.</p>
 </main><footer><!-- written by scripts/make_shading_preview.py --></footer></body></html>

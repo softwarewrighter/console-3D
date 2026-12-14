@@ -1,0 +1,39 @@
+{
+  "model": "pcdual",
+  "generated_utc": "2026-12-14T17:56:20.873699+00:00",
+  "blender": "5.3.0",
+  "mesh_count": 27,
+  "triangle_count": 25024,
+  "draw_calls": 27,
+  "glb_bytes": 1999064,
+  "dimensions_m": [
+    0.978439599275589,
+    0.7437760829925537,
+    0.4490000009536743
+  ],
+  "glb_round_trip": "mesh names and bounds passed",
+  "dimension_status": "5150-style chassis nominal 500 x 410 x 142 mm; monitor and keyboard dimensions inferred from supplied photograph and GLB.",
+  "ambient_occlusion": {
+    "image": "pcdual-ao.jpg",
+    "size_px": 1024,
+    "jpeg_bytes": 288036,
+    "samples": 512,
+    "distance_m": 0.1027,
+    "uv_map": "ambient occlusion",
+    "texcoord": 1,
+    "ground_plane": true,
+    "moving_parts_baked_separately": [],
+    "decal_area_share_below": 0.02,
+    "decals_without_occlusion": [
+      "IBM printed metal badges",
+      "PC key legend atlas",
+      "left APL monitor green phosphor",
+      "right graphics monitor green phosphor"
+    ],
+    "clear_without_occlusion": [],
+    "hidden_while_baking": [],
+    "clear_faces_removed_while_baking": [],
+    "uv_packing": "smart_project margin (pack_islands left islands outside the image)",
+    "uv_coverage": 0.55
+  }
+}

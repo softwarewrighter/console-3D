@@ -1,0 +1,74 @@
+[
+  {
+    "id": "2741",
+    "name": "IBM 2741 APL terminal",
+    "glb": "2741/ibm2741.glb",
+    "report": "2741/report.json",
+    "bytes": 1053236,
+    "ambient_occlusion": true
+  },
+  {
+    "id": "1053",
+    "name": "IBM 1053 console printer",
+    "glb": "1053/ibm1053.glb",
+    "report": "1053/report.json",
+    "bytes": 1069088,
+    "ambient_occlusion": true
+  },
+  {
+    "id": "5471",
+    "name": "IBM 5471 printer-keyboard",
+    "glb": "5471/ibm5471.glb",
+    "report": "5471/report.json",
+    "bytes": 1012452,
+    "ambient_occlusion": true
+  },
+  {
+    "id": "3279",
+    "name": "IBM 3279 graphics terminal",
+    "glb": "3279/ibm3279.glb",
+    "report": "3279/report.json",
+    "bytes": 686692,
+    "ambient_occlusion": true
+  },
+  {
+    "id": "029",
+    "name": "IBM 029 keypunch",
+    "glb": "029/ibm029.glb",
+    "report": "029/report.json",
+    "bytes": 1631008,
+    "ambient_occlusion": true
+  },
+  {
+    "id": "pcdual",
+    "name": "IBM PC, two monitors",
+    "glb": "pcdual/pcdual.glb",
+    "report": "pcdual/report.json",
+    "bytes": 1999064,
+    "ambient_occlusion": true
+  },
+  {
+    "id": "trs80",
+    "name": "TRS-80 Model I",
+    "glb": "trs80/trs80.glb",
+    "report": "trs80/report.json",
+    "bytes": 1432936,
+    "ambient_occlusion": true
+  },
+  {
+    "id": "cor24",
+    "name": "COR24-TB board",
+    "glb": "cor24/cor24.glb",
+    "report": "cor24/report.json",
+    "bytes": 660692,
+    "ambient_occlusion": true
+  },
+  {
+    "id": "macbook",
+    "name": "MacBook Pro M1 Max",
+    "glb": "macbook/macbook.glb",
+    "report": "macbook/report.json",
+    "bytes": 355336,
+    "ambient_occlusion": true
+  }
+]

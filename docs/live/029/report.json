@@ -1,0 +1,38 @@
+{
+  "model": "029",
+  "generated_utc": "2026-12-14T20:09:34.687169+00:00",
+  "blender": "5.3.0",
+  "mesh_count": 33,
+  "triangle_count": 17304,
+  "draw_calls": 33,
+  "glb_bytes": 1631008,
+  "dimensions_m": [
+    1.2999999523162842,
+    0.7599999904632568,
+    1.2354899025522172
+  ],
+  "glb_round_trip": "mesh names and bounds passed",
+  "dimension_status": "Photo-led provisional scale and hidden details; dimensions require measured hardware or drawings.",
+  "ambient_occlusion": {
+    "image": "ibm029-ao.jpg",
+    "size_px": 2048,
+    "jpeg_bytes": 572201,
+    "samples": 512,
+    "distance_m": 0.1365,
+    "uv_map": "ambient occlusion",
+    "texcoord": 1,
+    "ground_plane": true,
+    "moving_parts_baked_separately": [],
+    "decal_area_share_below": 0.02,
+    "decals_without_occlusion": [
+      "029 IBM 29 nameplate print",
+      "029 keycap legend atlas",
+      "029 punched card print"
+    ],
+    "clear_without_occlusion": [],
+    "hidden_while_baking": [],
+    "clear_faces_removed_while_baking": [],
+    "uv_packing": "pack_islands",
+    "uv_coverage": 0.374
+  }
+}
