@@ -2,7 +2,7 @@
 
 ### [Live demo: softwarewrighter.github.io/console-3D/live](https://softwarewrighter.github.io/console-3D/live/)
 
-[<img src="images/live-2741-shading.jpg" width="480" alt="The live demo: the IBM 2741 in the browser, lit, with baked ambient occlusion">](https://softwarewrighter.github.io/console-3D/live/)
+[<img src="images/live-all-models.jpg" width="640" alt="All nine models in the live demo, lit with baked ambient occlusion: IBM 2741, 1053, 5471, 3279 and 029, the dual-monitor IBM PC, TRS-80 Model I, COR24-TB board and MacBook Pro">](https://softwarewrighter.github.io/console-3D/live/)
 
 **Three machines. One remarkable mechanism.** Compact procedural models of the
 **IBM 1053 console (used on IBM 1130/1800 systems)**, **IBM 2741 APL terminal**, and **IBM 5471 System/3
@@ -51,7 +51,9 @@ lit and lit + AO shading. Pick a model, orbit, zoom, and adjust AO strength
 and exposure. See [docs/shading.md](docs/shading.md) for the bake and what a viewer
 needs to show it.
 
-[<img src="images/live-2741-shading.jpg" width="720" alt="The live demo page: the IBM 2741 lit, with baked ambient occlusion and a soft shadow, under the four shading buttons">](https://softwarewrighter.github.io/console-3D/live/)
+Open a model directly: [IBM 2741](https://softwarewrighter.github.io/console-3D/live/?model=2741) · [IBM 1053](https://softwarewrighter.github.io/console-3D/live/?model=1053) · [IBM 5471](https://softwarewrighter.github.io/console-3D/live/?model=5471) · [IBM 3279](https://softwarewrighter.github.io/console-3D/live/?model=3279) · [IBM 029](https://softwarewrighter.github.io/console-3D/live/?model=029) · [IBM PC, two monitors](https://softwarewrighter.github.io/console-3D/live/?model=pcdual) · [TRS-80 Model I](https://softwarewrighter.github.io/console-3D/live/?model=trs80) · [COR24-TB](https://softwarewrighter.github.io/console-3D/live/?model=cor24) · [MacBook Pro M1 Max](https://softwarewrighter.github.io/console-3D/live/?model=macbook).
+
+[<img src="images/live-2741-shading.jpg" width="720" alt="The live demo page: the model buttons and four shading buttons above the IBM 2741, lit, with baked ambient occlusion and a soft shadow">](https://softwarewrighter.github.io/console-3D/live/)
 
 [<img src="images/live-2741-flat-vs-ao.jpg" width="720" alt="The 2741 keyboard from the same camera: flat base color on the left, where the deck and keys merge; flat with baked ambient occlusion on the right, where the deck curve, key gaps and well read clearly">](https://softwarewrighter.github.io/console-3D/live/?mode=flatAO)
 
