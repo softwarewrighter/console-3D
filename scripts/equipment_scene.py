@@ -21,7 +21,7 @@ def eq_key(name,loc,w,d,material,angle=0,height=None):
 def build_3279():
     global EQ_ROOT
     EQ_ROOT=bpy.data.objects['IBM 3279 graphics workstation']
-    beige=mat('3279 textured warm beige',(.48,.46,.38),.04,.58);dark=mat('3279 charcoal bezel',(.010,.012,.014),.03,.5)
+    beige=mat('3279 textured warm beige',(.53,.50,.43),.04,.58);dark=mat('3279 charcoal bezel',(.010,.012,.014),.03,.5)
     keywhite=mat('3279 ivory keys',(.74,.72,.64),0,.43);keyblack=mat('3279 dark keys',(.014,.017,.019),.02,.4)
     chart=print_material('3279 graphics screen','3279-area-chart.png');p=chart.node_tree.nodes.get('Principled BSDF');tex=next(n for n in chart.node_tree.nodes if n.type=='TEX_IMAGE');chart.node_tree.links.new(tex.outputs['Color'],p.inputs['Emission Color']);p.inputs['Emission Strength'].default_value=.35;p.inputs['Roughness'].default_value=.28;p.inputs['Coat Weight'].default_value=.30
     badge=print_material('3279 IBM badge','3279-badge.png')
@@ -71,23 +71,35 @@ def build_3279():
     profile('3279 keyboard body',-.290,.290,[(cy-.13,.012),(cy+.13,.012),(cy+.13,.090),(cy+.08,.084),(cy-.13,.032)],beige,.008)
     angle=math.radians(14)
     def kz(y):return .035+(y-(cy-.13))*math.tan(angle)
-    o=box('3279 inset key bed',(0,cy+.018,kz(cy+.018)+.001),(.510,.150,.005),keyblack,.003);o.rotation_euler.x=angle
-    for row in range(4):
-        y=cy+.069-row*.025
-        for col in range(13):
-            x=-.177+col*.023
+    # Spot-the-differences feedback 2026-12-20: each key cluster sits in its own
+    # dark well in the light case, with raised case-colored ribs between the
+    # wells, not on one wide charcoal bed. Left to right: 2x4 program function
+    # keys | main block | 2x4 cursor keys | 3x5 command keys, colored last column.
+    dx=.0315;rows=[cy+.069-r*.025 for r in range(4)];space=cy-.043
+    def well(name,x0,x1,y0,y1):
+        o=box(name,((x0+x1)/2,(y0+y1)/2,kz((y0+y1)/2)+.001),(x1-x0,y1-y0,.005),keyblack,.002);o.rotation_euler.x=angle
+    def rib(x,y0,y1):
+        o=box('3279 case rib between key wells',(x,(y0+y1)/2,kz((y0+y1)/2)+.004),(.006,y1-y0,.011),beige,.002);o.rotation_euler.x=angle
+    top,bottom=rows[0]+.0135,rows[3]-.0135;low=space-.0135
+    left=[-.262+dx,-.241+dx];nav=[.101+dx,.122+dx];cmd=[.1535+dx,.1765+dx,.1995+dx];main=[-.2085+dx+c*.023 for c in range(13)]
+    well('3279 program function key well',left[0]-.0125,left[1]+.0125,bottom,top)
+    well('3279 main key well',main[0]-.0135,main[-1]+.0135,low,top)
+    well('3279 cursor key well',nav[0]-.0125,nav[1]+.0125,bottom,top)
+    well('3279 command key well',cmd[0]-.013,cmd[-1]+.013,low,top)
+    for x in (-.2245+dx,.0865+dx,.1385+dx):rib(x,low-.003,top+.003)
+    for y in rows:
+        for col,x in enumerate(main):
             eq_key('3279 alphanumeric key',(x,y,kz(y)+.003),.021,.022,keywhite if 0<col<12 else keyblack,angle)
-    for row in range(5):
-        for col in range(2):
-            x=-.249+col*.021;y=cy+.069-row*.025
-            eq_key('3279 left command key',(x,y,kz(y)+.003),.019,.022,keyblack,angle)
-    accents=[RED,BLUE,mat('3279 green command key',(.08,.32,.15)),mat('3279 yellow command key',(.64,.49,.04)),BLUE]
-    for row in range(5):
-        for col in range(3):
-            x=.183+col*.023;y=cy+.069-row*.025
+        for name,xs in (('3279 left command key',left),('3279 cursor key',nav)):
+            for x in xs:eq_key(name,(x,y,kz(y)+.003),.019,.022,keyblack,angle)
+    accents=[RED,mat('3279 pink command key',(.62,.18,.34)),mat('3279 green command key',(.08,.32,.15)),mat('3279 yellow command key',(.64,.49,.04)),BLUE]
+    for row,y in enumerate(rows+[space]):
+        for col,x in enumerate(cmd):
             eq_key('3279 right command key',(x,y,kz(y)+.003),.020,.022,accents[row] if col==2 else keyblack,angle)
-    y=cy-.043;eq_key('3279 black space bar',(-.035,y,kz(y)+.003),.235,.021,keyblack,angle)
-    pc_cable('3279 keyboard right wrist seam',[(.158,cy-.13,.033),(.158,cy-.058,kz(cy-.058)+.002)],.00055,keyblack)
+    eq_key('3279 black space row key',(main[0],space,kz(space)+.003),.021,.021,keyblack,angle)
+    eq_key('3279 black space bar',(-.085+dx,space,kz(space)+.003),.22,.021,keyblack,angle)
+    for x in (.0385+dx,.0615+dx):eq_key('3279 black space row key',(x,space,kz(space)+.003),.021,.021,keyblack,angle)
+    pc_cable('3279 keyboard right wrist seam',[(.0865+dx,cy-.13,.033),(.0865+dx,cy-.058,kz(cy-.058)+.002)],.00055,keyblack)
     eq_own(g,start)
     g=eq_group('3279 keyboard lead');start=len(PARTS);pc_cable('3279 black keyboard lead',[(0,cy+.13,.045),(0,-.15,.024),(-.04,-.10,.024),(-.04,.02,.04)],.0035,keyblack);eq_own(g,start)
 
@@ -103,8 +115,13 @@ def build_cor24():
     eq_own(g,start)
     g=eq_group('COR24 FPGA and SRAM');start=len(PARTS)
     box('Lattice FPGA LQFP body',(-.020,-.001,.0029),(.020,.020,.0024),black,.00025)
-    pc_plate('Lattice FPGA markings',(-.020,-.001,.00415),.019,.019,print_material('COR24 FPGA marking','cor24-fpga-label.png'),0)
+    # The marking reads bottom to top on the real chip (feedback 2026-12-20):
+    # the label is turned a quarter turn, LATTICE's L at the bottom.
+    turn=Matrix.Rotation(math.pi/2,4,'Z');loc=Vector((-.020,-.001,.00415))
+    decal('Lattice FPGA markings',[loc+turn@Vector((x,y,0)) for x,y in [(-.0095,-.0095),(.0095,-.0095),(.0095,.0095),(-.0095,.0095)]],print_material('COR24 FPGA marking','cor24-fpga-label.png'))
     cyl('FPGA pin one index',(-.028,-.009,.0042),.00065,.00008,black,(0,0,1),12)
+    # The two larger round mold marks, top left and bottom right, as in the photo.
+    for x,y in ((-.0272,.0062),(-.0128,-.0082)):cyl('FPGA mold mark',(x,y,.00412),.0012,.00006,mat('COR24 FPGA mold mark',(.006,.009,.012),.05,.30),(0,0,1),20)
     for side in (-1,1):
         for i in range(36):
             p=-.00875+i*.0005
@@ -117,13 +134,21 @@ def build_cor24():
     eq_own(g,start)
     g=eq_group('COR24 USB power and switches');start=len(PARTS)
     # Mini USB shell, with an actual hollow front mouth.
-    x=-.038;y=.020
-    box('mini USB top shell',(x,y,.0060),(.0078,.009,.00045),CHROME,.00025)
-    for side in (-1,1):box('mini USB side shell',(x+side*.0038,y,.0040),(.00045,.009,.0040),CHROME,.00012)
+    # The connector overhangs the top edge by about 2 mm, as in the photo.
+    x=-.038;y=.0215
+    box('mini USB top shell',(x,y,.0060),(.0078,.0105,.00045),CHROME,.00025)
+    for side in (-1,1):box('mini USB side shell',(x+side*.0038,y,.0040),(.00045,.0105,.0040),CHROME,.00012)
     box('mini USB black tongue',(x,y+.002,.0038),(.0053,.004,.0010),black,.0001)
     for i in range(5):box('mini USB contact',(x-.0016+i*.0008,y+.0025,.0044),(.0004,.003,.00018),gold,0)
-    box('voltage regulator U3',(-.023,.020,.0025),(.0065,.0035,.0016),black,.0002)
-    for i in range(3):box('regulator terminal',(-.025+i*.002,.0175,.0019),(.0007,.0016,.0003),tin,0)
+    box('voltage regulator U3',(-.0202,.0200,.0025),(.0065,.0035,.0016),black,.0002)
+    box('regulator tab',(-.0202,.0224,.0019),(.0035,.0014,.0003),tin,0)
+    for i in range(3):box('regulator terminal',(-.0222+i*.002,.0168,.0019),(.0007,.0016,.0003),tin,0)
+    # Between the USB and the regulator: a dark capacitor, C1 and R1.
+    box('dark tantalum capacitor by USB',(-.0323,.0204,.0027),(.0029,.0070,.0022),black,.0003)
+    for side in (-1,1):box('tantalum capacitor terminal',(-.0323,.0204+side*.0033,.0019),(.0024,.0010,.0006),tin,0)
+    for name,x in (('C1 capacitor',-.0287),('R1 resistor',-.0257)):
+        for side in (-1,1):box(name+' pad',(x,.0185+side*.0012,.00182),(.0010,.00065,.00025),tin,0)
+        box(name,(x,.0185,.00208),(.0010,.0018,.0006),ceramic if name.startswith('C') else black,.00005)
     for x in (-.006,.011):
         box('pushbutton metal cage',(x,.021,.0028),(.0056,.0036,.002),CHROME,.0003)
         box('pushbutton dark red plunger',(x,.021,.0041),(.0035,.0019,.0009),RED,.0003)
@@ -135,14 +160,20 @@ def build_cor24():
     box('oscillator package',(-.015,-.021,.0025),(.005,.003,.0015),black,.0001)
     bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,radius=1,location=(-.006,-.022,.0031));o=bpy.context.object;o.name='blue resonator X1';o.scale=(.0022,.0014,.0018);register(o,BLUE)
     eq_own(g,start)
-    g=eq_group('COR24 angled pin headers');start=len(PARTS)
-    for name,x,y,n,axis in [('left upper',-.044,.008,4,'y'),('left lower',-.044,-.010,6,'y'),('bottom left',-.033,-.023,6,'x'),('bottom right',.029,-.023,6,'x')]:
+    # Spot-the-differences feedback 2026-12-20, applied to all four headers:
+    # these are straight through-hole headers, pins perpendicular to the board
+    # (in the near-overhead photo they lean outward from its center only by
+    # perspective). Not angled: an earlier model turned them outward above the
+    # body, and a second guess laid them flat. Plastic body on the board, pins
+    # about 6 mm above it and through the board. Positions measured on the
+    # photo: J2 and J3 sit lower with a wider gap, the bottom-left header is at
+    # the corner.
+    g=eq_group('COR24 straight pin headers');start=len(PARTS)
+    for name,x,y,n,axis in [('J2 left upper',-.044,.0027,4,'y'),('J3 left lower',-.044,-.0175,6,'y'),('bottom left',-.0415,-.0232,6,'x'),('J5 bottom right',.0278,-.0232,6,'x')]:
         for i in range(n):
             xx=x+(i*.00254 if axis=='x' else 0);yy=y+(i*.00254 if axis=='y' else 0)
-            box(name+' plastic header',(xx,yy,.0029),(.0025,.0025,.0026),black,.00015)
-            box(name+' gold vertical pin',(xx,yy,.0038),(.00064,.00064,.0044),gold,0)
-            if axis=='x':box(name+' outward pin',(xx,yy-.003,.0057),(.00064,.006,.00064),gold,0)
-            else:box(name+' outward pin',(xx-.003,yy,.0057),(.006,.00064,.00064),gold,0)
+            box(name+' plastic header',(xx,yy,.0016+.00127),(.0025,.0025,.00254),black,.00015)
+            box(name+' straight pin',(xx,yy,.0036),(.00064,.00064,.0130),gold,0)
     eq_own(g,start)
 
 def build_macbook():

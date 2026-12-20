@@ -1,24 +1,24 @@
 {
   "model": "cor24",
-  "generated_utc": "2026-12-14T17:53:53.471080+00:00",
+  "generated_utc": "2026-12-20T18:24:40.549157+00:00",
   "blender": "5.3.0",
-  "mesh_count": 17,
-  "triangle_count": 4498,
-  "draw_calls": 17,
-  "glb_bytes": 660692,
+  "mesh_count": 20,
+  "triangle_count": 4506,
+  "draw_calls": 20,
+  "glb_bytes": 616192,
   "dimensions_m": [
-    0.0949999988079071,
-    0.053999999538064,
-    0.006225000135600567
+    0.09025000035762787,
+    0.051750000566244125,
+    0.012999999802559614
   ],
   "glb_round_trip": "mesh names and bounds passed",
   "dimension_status": "Photo-led provisional scale and hidden details; dimensions require measured hardware or drawings.",
   "ambient_occlusion": {
     "image": "cor24-ao.jpg",
     "size_px": 1024,
-    "jpeg_bytes": 175060,
+    "jpeg_bytes": 131676,
     "samples": 512,
-    "distance_m": 0.01,
+    "distance_m": 0.0095,
     "uv_map": "ambient occlusion",
     "texcoord": 1,
     "ground_plane": true,
@@ -32,6 +32,6 @@
     "hidden_while_baking": [],
     "clear_faces_removed_while_baking": [],
     "uv_packing": "smart_project margin (pack_islands left islands outside the image)",
-    "uv_coverage": 0.532
+    "uv_coverage": 0.537
   }
 }

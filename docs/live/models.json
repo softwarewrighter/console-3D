@@ -28,7 +28,7 @@
     "name": "IBM 3279 graphics terminal",
     "glb": "3279/ibm3279.glb",
     "report": "3279/report.json",
-    "bytes": 686692,
+    "bytes": 734216,
     "ambient_occlusion": true
   },
   {
@@ -44,7 +44,7 @@
     "name": "IBM PC, two monitors",
     "glb": "pcdual/pcdual.glb",
     "report": "pcdual/report.json",
-    "bytes": 1999064,
+    "bytes": 2011800,
     "ambient_occlusion": true
   },
   {
@@ -60,7 +60,7 @@
     "name": "COR24-TB board",
     "glb": "cor24/cor24.glb",
     "report": "cor24/report.json",
-    "bytes": 660692,
+    "bytes": 616192,
     "ambient_occlusion": true
   },
   {

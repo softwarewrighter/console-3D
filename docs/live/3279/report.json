@@ -1,11 +1,11 @@
 {
   "model": "3279",
-  "generated_utc": "2026-12-14T20:08:29.254223+00:00",
+  "generated_utc": "2026-12-20T17:37:41.747998+00:00",
   "blender": "5.3.0",
-  "mesh_count": 20,
-  "triangle_count": 6902,
-  "draw_calls": 20,
-  "glb_bytes": 686692,
+  "mesh_count": 21,
+  "triangle_count": 7460,
+  "draw_calls": 21,
+  "glb_bytes": 734216,
   "dimensions_m": [
     0.5799999833106995,
     0.8801389038562775,
@@ -16,7 +16,7 @@
   "ambient_occlusion": {
     "image": "ibm3279-ao.jpg",
     "size_px": 1024,
-    "jpeg_bytes": 203987,
+    "jpeg_bytes": 214488,
     "samples": 512,
     "distance_m": 0.0924,
     "uv_map": "ambient occlusion",
@@ -31,6 +31,6 @@
     "hidden_while_baking": [],
     "clear_faces_removed_while_baking": [],
     "uv_packing": "smart_project margin (pack_islands left islands outside the image)",
-    "uv_coverage": 0.672
+    "uv_coverage": 0.645
   }
 }

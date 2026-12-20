@@ -4,10 +4,11 @@
 # ///
 """Render the spot-the-differences comparisons and write the app's data.
 
-Usage: spot_render.py [--device METAL|OPTIX|CUDA|CPU] [--samples N] [ONLY ...]
+Usage: spot_render.py [--device METAL|OPTIX|CUDA|CPU] [--samples N] [--candidates] [ONLY ...]
 ONLY is a model id (029) or model/comparison (029/lcm); without it every
 comparison is rendered. Reads spot/comparisons.json and each model's accepted
-work/<stem>/out/<stem>.glb. Writes, under spot/web/data/:
+work/<stem>/out/<stem>.glb, or with --candidates its newest candidate where
+that is newer, to review a revision before accepting it. Writes, under spot/web/data/:
   <model>/<comparison>-photo.jpg   the photo, longest side at most 1400 px
   <model>/<comparison>-model.jpg   our model from the matched camera, same size
                                    (the viewer's placeholder while the GLB loads)
@@ -48,8 +49,16 @@ def camera(c):
     return out
 
 
-def render(model, c, device, samples):
-    glb = ROOT/'work'/model['stem']/'out'/(model['stem']+'.glb')
+def model_glb(model, candidates):
+    out = ROOT/'work'/model['stem']/'out'/(model['stem']+'.glb')
+    if candidates:
+        built = sorted((ROOT/'work'/model['stem']).glob(f"candidate-*/{model['stem']}.glb"))
+        if built and (not out.is_file() or built[-1].stat().st_mtime > out.stat().st_mtime):
+            return built[-1]
+    return out
+
+
+def render(model, c, device, samples, glb):
     photo = Image.open(ROOT/c['photo']).convert('RGB')
     scale = min(1, LONGEST/max(photo.size))
     size = (round(photo.width*scale), round(photo.height*scale))
@@ -94,18 +103,21 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--device', default='METAL')
     p.add_argument('--samples', type=int, default=96)
+    p.add_argument('--candidates', action='store_true')
     p.add_argument('only', nargs='*')
     a = p.parse_args()
     spec = json.loads((ROOT/'spot/comparisons.json').read_text())
     manifest = {'generated_utc': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'models': []}
     for model in spec['models']:
-        glb = ROOT/'work'/model['stem']/'out'/(model['stem']+'.glb')
+        glb = model_glb(model, a.candidates)
         if not glb.is_file():
             print(f"  skip {model['id']}: no {glb.relative_to(ROOT)}")
             continue
         report = json.loads((glb.parent/'report.json').read_text())
         (DATA/model['id']).mkdir(parents=True, exist_ok=True)
         shutil.copyfile(glb, DATA/model['id']/glb.name)
+        if glb.parent.name.startswith('candidate-'):
+            print(f"  {model['id']}: candidate {glb.parent.name}")
         entry = {'id': model['id'], 'name': model['name'], 'glb': f"data/{model['id']}/{glb.name}",
                  'glb_sha256': hashlib.sha256(glb.read_bytes()).hexdigest()[:12],
                  'glb_generated_utc': report.get('generated_utc', ''), 'comparisons': []}
@@ -113,7 +125,7 @@ def main():
             wanted = not a.only or model['id'] in a.only or f"{model['id']}/{c['id']}" in a.only
             files = [DATA/model['id']/f"{c['id']}-{k}" for k in ('photo.jpg', 'model.jpg', 'camera.json')]
             if wanted or not all(f.is_file() for f in files):
-                render(model, c, a.device, a.samples)
+                render(model, c, a.device, a.samples, glb)
             w, h = Image.open(files[0]).size
             original = Image.open(ROOT/c['photo']).size
             entry['comparisons'].append({'id': c['id'], 'photo': f"data/{model['id']}/{c['id']}-photo.jpg",
@@ -122,6 +134,9 @@ def main():
                                          'view': view(files[2])})
         manifest['models'].append(entry)
     (DATA/'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
+    # One rebuild (and one page reload) of a running `just spot-serve`, which
+    # watches the app's sources but not data/.
+    (ROOT/'spot/web/index.html').touch()
     print(f"Manifest: {sum(len(m['comparisons']) for m in manifest['models'])} comparisons -> {(DATA/'manifest.json').relative_to(ROOT)}")
 
 

@@ -34,13 +34,23 @@ def pc_monitor(name,at,yaw,screen_name,cream,black,badge):
     faces=[(j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i) for j in range(3) for i in range(n)]+[tuple(range(3*n,4*n))]
     shell=mesh(name+' rounded CRT housing',verts,faces,cream)
     for face in shell.data.polygons:face.use_smooth=True
-    # Front ring surrounds a real opening; no solid cube behind the glass.
+    # Spot-the-differences feedback 2026-12-20: the front is a raised outer rim
+    # around a recessed panel; the screen opening and the logo/knob strip both
+    # sit on that panel, 14 mm behind the rim face, not on the outermost front.
+    ring=lambda a,b:[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)]
+    recess=.014;panel=-.128+recess
     outer=pc_round_ring(.366,.284,-.128,.151,.014)
-    inner=[(x-.019,y,z) for x,y,z in pc_round_ring(.286,.234,-.128,.151,.008)]
-    mesh(name+' front cream surround',outer+inner,[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)],cream)
-    # Three-dimensional sloped inner bezel, independently rounded at the glass.
-    back=[(x-.019,y,z) for x,y,z in pc_round_ring(.254,.199,-.106,.151,.012)]
-    mesh(name+' deep screen bezel',inner+back,[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)],cream)
+    rim=pc_round_ring(.338,.256,-.128,.151,.010)
+    mesh(name+' front cream rim',outer+rim,ring(outer,rim),cream)
+    rim_back=pc_round_ring(.338,.256,panel,.151,.010)
+    mesh(name+' rim inner wall',rim+rim_back,ring(rim,rim_back),cream)
+    inner=[(x-.019,y,z) for x,y,z in pc_round_ring(.286,.234,panel,.151,.008)]
+    mesh(name+' recessed front panel',rim_back+inner,ring(rim_back,inner),cream)
+    # Sloped screen bezel from the panel back to the glass.
+    back=[(x-.019,y,z) for x,y,z in pc_round_ring(.254,.199,panel+.016,.151,.012)]
+    mesh(name+' deep screen bezel',inner+back,ring(inner,back),cream)
+    # The control strip is a separate panel beside the screen: a seam divides them.
+    box(name+' control strip seam',(.130,panel-.0003,.151),(.0012,.0006,.230),black,0)
     # Textured bowed CRT grid with original schematic screen artwork.
     material=print_material(name+' green phosphor',screen_name)
     bsdf=material.node_tree.nodes.get('Principled BSDF');tex=next(n for n in material.node_tree.nodes if n.type=='TEX_IMAGE')
@@ -50,16 +60,16 @@ def pc_monitor(name,at,yaw,screen_name,cream,black,badge):
         v=j/nz;z=(v-.5)*.198
         for i in range(nx+1):
             u=i/nx;x=(u-.5)*.253
-            verts.append((x-.019,-.109-.006*(1-(x/.1265)**2)*(1-(z/.099)**2),.151+z));uv.append((u,v))
+            verts.append((x-.019,-.109+recess-.006*(1-(x/.1265)**2)*(1-(z/.099)**2),.151+z));uv.append((u,v))
     faces=[(j*(nx+1)+i,j*(nx+1)+i+1,(j+1)*(nx+1)+i+1,(j+1)*(nx+1)+i) for j in range(nz) for i in range(nx)]
     o=mesh(name+' curved luminous CRT',verts,faces,material);layer=o.data.uv_layers.new()
     for loop in o.data.loops:layer.data[loop.index].uv=uv[loop.vertex_index]
     for face in o.data.polygons:face.use_smooth=True
-    pc_plate(name+' IBM badge',(.151,-.130,.249),.022,.026,badge)
+    pc_plate(name+' IBM badge',(.151,panel-.002,.249),.022,.026,badge)
     for z in (.123,.090):
-        cyl(name+' contrast brightness collar',(.151,-.132,z),.008,.004,black,(0,-1,0),24)
-        cyl(name+' contrast brightness knob',(.151,-.135,z),.0055,.009,black,(0,-1,0),24)
-        box(name+' knob white index',(.151,-.140,z+.002),(.001,.0005,.004),WHITE,0)
+        cyl(name+' contrast brightness collar',(.151,panel-.004,z),.008,.004,black,(0,-1,0),24)
+        cyl(name+' contrast brightness knob',(.151,panel-.007,z),.0055,.009,black,(0,-1,0),24)
+        box(name+' knob white index',(.151,panel-.012,z+.002),(.001,.0005,.004),WHITE,0)
     # Vent rows follow the sloped roof rather than floating over it.
     for row in range(2):
         y=.005+row*.041;roofz=.296-(y+.104)*(.014/.199)
