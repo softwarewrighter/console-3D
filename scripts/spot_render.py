@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+# /// script
+# dependencies = ["pillow>=11"]
+# ///
+"""Render the spot-the-differences comparisons and write the app's data.
+
+Usage: spot_render.py [--device METAL|OPTIX|CUDA|CPU] [--samples N] [ONLY ...]
+ONLY is a model id (029) or model/comparison (029/lcm); without it every
+comparison is rendered. Reads spot/comparisons.json and each model's accepted
+work/<stem>/out/<stem>.glb. Writes, under spot/web/data/:
+  <model>/<comparison>-photo.jpg   the photo, longest side at most 1400 px
+  <model>/<comparison>-model.jpg   our model from the matched camera, same size
+                                   (the viewer's placeholder while the GLB loads)
+  <model>/<stem>.glb               the accepted model, for the interactive viewer
+  manifest.json                    the app's list, in comparisons.json order, with
+                                   each matched camera in glTF coordinates (Y up)
+and, for matching the camera, work/spot/<model>-<comparison>-check.jpg: the
+photo, the render, and the two blended.
+"""
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT/'spot/web/data'
+CHECK = ROOT/'work/spot'
+LONGEST = 1400
+BACKGROUND = (201, 205, 208)
+
+
+def camera(c):
+    if 'camera' in c:
+        return c['camera']
+    path, view_id = c['camera_from'].split('#')
+    view = next(v for v in json.loads((ROOT/path).read_text())['views'] if v['id'] == view_id)
+    out = {'location': view['camera_location'], 'lens': view['lens_mm']}
+    if 'camera_rotation_matrix' in view:
+        out['rotation_matrix'] = view['camera_rotation_matrix']
+    else:
+        out['target'] = view['camera_target']
+    return out
+
+
+def render(model, c, device, samples):
+    glb = ROOT/'work'/model['stem']/'out'/(model['stem']+'.glb')
+    photo = Image.open(ROOT/c['photo']).convert('RGB')
+    scale = min(1, LONGEST/max(photo.size))
+    size = (round(photo.width*scale), round(photo.height*scale))
+    photo = photo.resize(size, Image.LANCZOS) if scale < 1 else photo
+    target = DATA/model['id']
+    target.mkdir(parents=True, exist_ok=True)
+    photo.save(target/f"{c['id']}-photo.jpg", quality=90)
+    with tempfile.TemporaryDirectory() as tmp:
+        job = Path(tmp)/'job.json'
+        job.write_text(json.dumps({'width': size[0], 'height': size[1], 'camera': camera(c), 'device': device, 'samples': samples}))
+        png = Path(tmp)/'render.png'
+        run = subprocess.run(['blender', '--background', '--factory-startup', '-noaudio', '--python-exit-code', '1',
+                              '--python', str(ROOT/'scripts/spot_render_blender.py'), '--', str(glb), str(png), str(job)],
+                             capture_output=True, text=True)
+        if run.returncode or not png.is_file():
+            raise SystemExit(f"{model['id']}/{c['id']}: Blender failed\n{run.stdout[-2000:]}\n{run.stderr[-2000:]}")
+        rgba = Image.open(png).convert('RGBA')
+        (target/f"{c['id']}-camera.json").write_text(Path(str(png)+'.camera.json').read_text())
+    flat = Image.new('RGB', size, BACKGROUND)
+    flat.paste(rgba, mask=rgba.split()[3])
+    flat.save(target/f"{c['id']}-model.jpg", quality=90)
+    CHECK.mkdir(parents=True, exist_ok=True)
+    sheet = Image.new('RGB', (size[0]*3, size[1]), 'white')
+    sheet.paste(photo, (0, 0)); sheet.paste(flat, (size[0], 0)); sheet.paste(Image.blend(photo, flat, .5), (size[0]*2, 0))
+    sheet.thumbnail((2400, 900))
+    sheet.save(CHECK/f"{model['id']}-{c['id']}-check.jpg", quality=85)
+    print(f"  {model['id']}/{c['id']}: {size[0]}x{size[1]}")
+
+
+def gltf(v):
+    """Blender (Z up, front -Y) to glTF (Y up, front +Z)."""
+    return [v[0], v[2], -v[1]]
+
+
+def view(path):
+    cam = json.loads(path.read_text())
+    return {'position': gltf(cam['position']), 'target': gltf(cam['target']), 'up': gltf(cam['up']),
+            'fov': cam['fov_vertical_deg'], 'shift': cam['shift']}
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument('--device', default='METAL')
+    p.add_argument('--samples', type=int, default=96)
+    p.add_argument('only', nargs='*')
+    a = p.parse_args()
+    spec = json.loads((ROOT/'spot/comparisons.json').read_text())
+    manifest = {'generated_utc': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'models': []}
+    for model in spec['models']:
+        glb = ROOT/'work'/model['stem']/'out'/(model['stem']+'.glb')
+        if not glb.is_file():
+            print(f"  skip {model['id']}: no {glb.relative_to(ROOT)}")
+            continue
+        report = json.loads((glb.parent/'report.json').read_text())
+        (DATA/model['id']).mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(glb, DATA/model['id']/glb.name)
+        entry = {'id': model['id'], 'name': model['name'], 'glb': f"data/{model['id']}/{glb.name}",
+                 'glb_sha256': hashlib.sha256(glb.read_bytes()).hexdigest()[:12],
+                 'glb_generated_utc': report.get('generated_utc', ''), 'comparisons': []}
+        for c in model['comparisons']:
+            wanted = not a.only or model['id'] in a.only or f"{model['id']}/{c['id']}" in a.only
+            files = [DATA/model['id']/f"{c['id']}-{k}" for k in ('photo.jpg', 'model.jpg', 'camera.json')]
+            if wanted or not all(f.is_file() for f in files):
+                render(model, c, a.device, a.samples)
+            w, h = Image.open(files[0]).size
+            original = Image.open(ROOT/c['photo']).size
+            entry['comparisons'].append({'id': c['id'], 'photo': f"data/{model['id']}/{c['id']}-photo.jpg",
+                                         'model': f"data/{model['id']}/{c['id']}-model.jpg", 'width': w, 'height': h,
+                                         'source_photo': c['photo'], 'source_size': list(original), 'credit': c['credit'],
+                                         'view': view(files[2])})
+        manifest['models'].append(entry)
+    (DATA/'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
+    print(f"Manifest: {sum(len(m['comparisons']) for m in manifest['models'])} comparisons -> {(DATA/'manifest.json').relative_to(ROOT)}")
+
+
+if __name__ == '__main__':
+    main()

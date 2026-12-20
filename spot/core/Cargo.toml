@@ -1,0 +1,12 @@
+[package]
+name = "spot-core"
+description = "Spot the differences: comparisons, navigation, circles and reports, shared by the browser and desktop apps"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+serde_json = "1"

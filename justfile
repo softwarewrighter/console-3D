@@ -62,3 +62,17 @@ shading-live:
 
 view-serve: viewer
     python3 -m http.server 5803 --bind 0.0.0.0 --directory work/preview
+
+# Spot the differences (spot/): render the photo-matched model views, then
+# serve the browser app on port 5805. ONLY: a model id or model/comparison.
+spot-render *only:
+    uv run scripts/spot_render.py {{only}}
+
+spot-test:
+    cd spot && cargo test -p spot-core
+
+spot-serve:
+    cd spot/web && trunk serve --address 0.0.0.0 --port 5805
+
+spot-build:
+    cd spot/web && trunk build --release

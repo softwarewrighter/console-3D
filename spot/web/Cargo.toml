@@ -1,0 +1,19 @@
+[package]
+name = "spot-web"
+description = "Spot the differences in the browser: circle what our model gets wrong in a photo, and download it"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+spot-core = { path = "../core" }
+yew = { version = "0.23", features = ["csr"] }
+serde_json = "1"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = [
+  "Window", "Document", "Element", "HtmlElement", "HtmlImageElement", "HtmlCanvasElement",
+  "HtmlAnchorElement", "HtmlTextAreaElement", "CanvasRenderingContext2d", "DomRect", "PointerEvent",
+  "Request", "RequestInit", "RequestCache", "Response", "Location", "History", "UrlSearchParams", "Url",
+] }
