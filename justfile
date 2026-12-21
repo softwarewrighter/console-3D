@@ -64,7 +64,7 @@ view-serve: viewer
     python3 -m http.server 5803 --bind 0.0.0.0 --directory work/preview
 
 # Spot the differences (spot/): render the photo-matched model views, then
-# serve the browser app on port 5805. ONLY: a model id or model/comparison.
+# serve the browser app. ONLY: a model id or model/comparison.
 spot-render *only:
     uv run scripts/spot_render.py {{only}}
 
@@ -76,3 +76,9 @@ spot-serve:
 
 spot-build:
     cd spot/web && trunk build --release
+
+# Build the published app into docs/spot (GitHub Pages, under /console-3D/spot/):
+# licensed photos only, then the release build for that path.
+spot-publish:
+    uv run scripts/spot_render.py --public none
+    cd spot/web && trunk build --release --public-url /console-3D/spot/ --dist ../../docs/spot

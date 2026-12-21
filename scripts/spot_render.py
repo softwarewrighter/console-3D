@@ -4,7 +4,7 @@
 # ///
 """Render the spot-the-differences comparisons and write the app's data.
 
-Usage: spot_render.py [--device METAL|OPTIX|CUDA|CPU] [--samples N] [--candidates] [ONLY ...]
+Usage: spot_render.py [--device METAL|OPTIX|CUDA|CPU] [--samples N] [--candidates] [--public] [ONLY ...]
 ONLY is a model id (029) or model/comparison (029/lcm); without it every
 comparison is rendered. Reads spot/comparisons.json and each model's accepted
 work/<stem>/out/<stem>.glb, or with --candidates its newest candidate where
@@ -15,6 +15,16 @@ that is newer, to review a revision before accepting it. Writes, under spot/web/
   <model>/<stem>.glb               the accepted model, for the interactive viewer
   manifest.json                    the app's list, in comparisons.json order, with
                                    each matched camera in glTF coordinates (Y up)
+A comparison names its photo either by `source`, a slug in the licensed photo
+catalog references/licensed/photos.json (author, license, file page and changes
+come from there and are shown in the app), or by a `photo` path and a free-text
+`credit` (rights not established: local review only). `crop` [left, top, right,
+bottom] as fractions of the photo keeps one machine of a larger scene; `hide`
+lists model parts the photo does not show. A model with `glb` uses that file
+(spot/external/: a sibling repository's model, provenance in the .json beside it)
+instead of work/<stem>/out/. --public leaves out every comparison
+whose photo has no established license, for a published build.
+
 and, for matching the camera, work/spot/<model>-<comparison>-check.jpg: the
 photo, the render, and the two blended.
 """
@@ -36,6 +46,35 @@ LONGEST = 1400
 BACKGROUND = (201, 205, 208)
 
 
+CATALOG = {e['slug']: e for e in json.loads((ROOT/'references/licensed/photos.json').read_text())['photos']}
+
+
+def source(c):
+    """The photo path and its attribution (None when no license is established)."""
+    if 'source' not in c:
+        return ROOT/c['photo'], None
+    e = CATALOG[c['source']]
+    changes = [e['changes']]
+    if 'crop' in c:
+        changes.append('cropped to the {}'.format(c.get('crop_subject', 'machine compared')))
+    changes.append(f'scaled to at most {LONGEST} px for display')
+    return ROOT/e['local'], {
+        'title': e['commons_file'], 'author': e['author'], 'license': e['license'], 'license_url': e['license_url'],
+        'file_page': e['file_page'], 'changes': '; '.join(changes), 'via': e.get('via', 'Wikimedia Commons'),
+        'share_alike': '-SA' in e['license'].replace(' ', '-')}
+
+
+def crop_box(c, size):
+    l, t, r, b = c.get('crop', [0, 0, 1, 1])
+    return round(l*size[0]), round(t*size[1]), round(r*size[0]), round(b*size[1])
+
+
+def open_photo(c):
+    path, _ = source(c)
+    im = Image.open(path).convert('RGB')
+    return im.crop(crop_box(c, im.size)) if 'crop' in c else im
+
+
 def camera(c):
     if 'camera' in c:
         return c['camera']
@@ -50,6 +89,8 @@ def camera(c):
 
 
 def model_glb(model, candidates):
+    if 'glb' in model:  # a sibling repository's model, copied with its provenance
+        return ROOT/model['glb']
     out = ROOT/'work'/model['stem']/'out'/(model['stem']+'.glb')
     if candidates:
         built = sorted((ROOT/'work'/model['stem']).glob(f"candidate-*/{model['stem']}.glb"))
@@ -59,7 +100,7 @@ def model_glb(model, candidates):
 
 
 def render(model, c, device, samples, glb):
-    photo = Image.open(ROOT/c['photo']).convert('RGB')
+    photo = open_photo(c)
     scale = min(1, LONGEST/max(photo.size))
     size = (round(photo.width*scale), round(photo.height*scale))
     photo = photo.resize(size, Image.LANCZOS) if scale < 1 else photo
@@ -68,7 +109,8 @@ def render(model, c, device, samples, glb):
     photo.save(target/f"{c['id']}-photo.jpg", quality=90)
     with tempfile.TemporaryDirectory() as tmp:
         job = Path(tmp)/'job.json'
-        job.write_text(json.dumps({'width': size[0], 'height': size[1], 'camera': camera(c), 'device': device, 'samples': samples}))
+        job.write_text(json.dumps({'width': size[0], 'height': size[1], 'camera': camera(c), 'device': device, 'samples': samples,
+                                    'hide': c.get('hide', []), 'frame': c.get('frame', [])}))
         png = Path(tmp)/'render.png'
         run = subprocess.run(['blender', '--background', '--factory-startup', '-noaudio', '--python-exit-code', '1',
                               '--python', str(ROOT/'scripts/spot_render_blender.py'), '--', str(glb), str(png), str(job)],
@@ -88,15 +130,19 @@ def render(model, c, device, samples, glb):
     print(f"  {model['id']}/{c['id']}: {size[0]}x{size[1]}")
 
 
+def attribution_text(a):
+    return f"\u201c{a['title']}\u201d by {a['author']}, {a['license']}, via {a['via']}. Changes: {a['changes']}."
+
+
 def gltf(v):
     """Blender (Z up, front -Y) to glTF (Y up, front +Z)."""
     return [v[0], v[2], -v[1]]
 
 
-def view(path):
+def view(path, hide):
     cam = json.loads(path.read_text())
     return {'position': gltf(cam['position']), 'target': gltf(cam['target']), 'up': gltf(cam['up']),
-            'fov': cam['fov_vertical_deg'], 'shift': cam['shift']}
+            'fov': cam['fov_vertical_deg'], 'shift': cam['shift'], 'hide': hide}
 
 
 def main():
@@ -104,6 +150,7 @@ def main():
     p.add_argument('--device', default='METAL')
     p.add_argument('--samples', type=int, default=96)
     p.add_argument('--candidates', action='store_true')
+    p.add_argument('--public', action='store_true')
     p.add_argument('only', nargs='*')
     a = p.parse_args()
     spec = json.loads((ROOT/'spot/comparisons.json').read_text())
@@ -113,7 +160,7 @@ def main():
         if not glb.is_file():
             print(f"  skip {model['id']}: no {glb.relative_to(ROOT)}")
             continue
-        report = json.loads((glb.parent/'report.json').read_text())
+        report = json.loads((glb.with_suffix('.json') if 'glb' in model else glb.parent/'report.json').read_text())
         (DATA/model['id']).mkdir(parents=True, exist_ok=True)
         shutil.copyfile(glb, DATA/model['id']/glb.name)
         if glb.parent.name.startswith('candidate-'):
@@ -122,16 +169,24 @@ def main():
                  'glb_sha256': hashlib.sha256(glb.read_bytes()).hexdigest()[:12],
                  'glb_generated_utc': report.get('generated_utc', ''), 'comparisons': []}
         for c in model['comparisons']:
+            path, attribution = source(c)
+            if a.public and not attribution:
+                continue
             wanted = not a.only or model['id'] in a.only or f"{model['id']}/{c['id']}" in a.only
             files = [DATA/model['id']/f"{c['id']}-{k}" for k in ('photo.jpg', 'model.jpg', 'camera.json')]
             if wanted or not all(f.is_file() for f in files):
                 render(model, c, a.device, a.samples, glb)
             w, h = Image.open(files[0]).size
-            original = Image.open(ROOT/c['photo']).size
+            x0, y0, x1, y1 = crop_box(c, Image.open(path).size)
             entry['comparisons'].append({'id': c['id'], 'photo': f"data/{model['id']}/{c['id']}-photo.jpg",
                                          'model': f"data/{model['id']}/{c['id']}-model.jpg", 'width': w, 'height': h,
-                                         'source_photo': c['photo'], 'source_size': list(original), 'credit': c['credit'],
-                                         'view': view(files[2])})
+                                         'source_photo': str(path.relative_to(ROOT)), 'source_size': [x1-x0, y1-y0], 'source_offset': [x0, y0],
+                                         'photo_sha256': hashlib.sha256(files[0].read_bytes()).hexdigest()[:12],
+                                         'source_slug': c.get('source', ''),
+                                         'credit': attribution_text(attribution) if attribution else c['credit'],
+                                         'attribution': attribution, 'view': view(files[2], c.get('hide', []))})
+        if not entry['comparisons']:
+            continue
         manifest['models'].append(entry)
     (DATA/'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
     # One rebuild (and one page reload) of a running `just spot-serve`, which

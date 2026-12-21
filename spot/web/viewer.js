@@ -107,6 +107,9 @@ export function show(canvas, url, viewJson, width, height, ready) {
       v.scene.add(root);
       stage(v);
     }
+    // Parts the photo does not show (glTF node names, as the loader sanitizes them).
+    const hide = new Set((v.view.hide ?? []).map(n => THREE.PropertyBinding.sanitizeNodeName(n)));
+    root.traverse(o => { if (hide.has(o.name)) o.visible = false; else if (o.name) o.visible = true; });
     match(v);
     ready('');
   }, error => { if (token === v.token) ready(String(error?.message ?? error)); });

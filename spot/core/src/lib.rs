@@ -39,6 +39,33 @@ pub struct View {
     pub fov: f64,
     /// Lens shift, as a fraction of the frame's longer side.
     pub shift: [f64; 2],
+    /// Model parts the photo does not show, hidden in the view.
+    #[serde(default)]
+    pub hide: Vec<String>,
+}
+
+/// Who made a licensed photo, under which license, and what we changed:
+/// what CC BY and CC BY-SA require wherever the photo is shown.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Attribution {
+    /// The file's title on Wikimedia Commons.
+    pub title: String,
+    pub author: String,
+    /// Short license name, such as `CC BY-SA 4.0`.
+    pub license: String,
+    pub license_url: String,
+    /// The Commons file page: source, full license and history.
+    pub file_page: String,
+    /// What we changed, for the license's "indicate changes".
+    pub changes: String,
+    pub share_alike: bool,
+    /// Where the photo is published: Wikimedia Commons, or this repository.
+    #[serde(default = "commons")]
+    pub via: String,
+}
+
+fn commons() -> String {
+    "Wikimedia Commons".into()
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -50,10 +77,23 @@ pub struct Comparison {
     pub model: String,
     pub width: u32,
     pub height: u32,
-    /// The unmodified photo in the repository, and its size.
+    /// The photo in the repository; the size and offset of the part shown
+    /// (all of it unless the comparison crops it).
     pub source_photo: String,
     pub source_size: [u32; 2],
+    #[serde(default)]
+    pub source_offset: [u32; 2],
+    /// The first 12 hex digits of the shown photo's SHA-256: which image the
+    /// circle's pixels refer to.
+    #[serde(default)]
+    pub photo_sha256: String,
+    /// The licensed photo's slug in references/licensed/photos.json.
+    #[serde(default)]
+    pub source_slug: String,
     pub credit: String,
+    /// Present when the photo's license is established.
+    #[serde(default)]
+    pub attribution: Option<Attribution>,
     pub view: View,
 }
 
@@ -175,12 +215,13 @@ pub fn report(model: &Model, comparison: &Comparison, circle: Circle, stamp: Sta
          saved: {stem}\n\
          model: {id} ({name})\n\
          model glb sha256: {sha} (built {built})\n\
-         comparison: {cid}\n\
-         photo: {photo} ({w} x {h} px shown)\n\
-         source photo: {source} ({sw} x {sh} px)\n\
+         photo id: {id}/{cid}\n\
+         photo: {photo} ({w} x {h} px shown, sha256 {psha})\n\
+         source photo: {source}{slug} ({sw} x {sh} px{offset})\n\
          credit: {credit}\n\
-         circle (shown photo px): x {x:.0}, y {y:.0}, radius {r:.0}\n\
-         circle (source photo px): x {ox:.0}, y {oy:.0}, radius {or:.0}\n\
+         {license}\
+         circle center and radius (shown photo px): x {x:.0}, y {y:.0}, radius {r:.0}\n\
+         circle center and radius (source photo px): x {ox:.0}, y {oy:.0}, radius {or:.0}\n\
          circle (fraction of width, height): x {fx:.4}, y {fy:.4}, radius {fr:.4}\n\
          note: {note}\n",
         stem = stamp.file_stem(),
@@ -193,14 +234,24 @@ pub fn report(model: &Model, comparison: &Comparison, circle: Circle, stamp: Sta
         w = comparison.width,
         h = comparison.height,
         source = comparison.source_photo,
+        psha = if comparison.photo_sha256.is_empty() { "unknown" } else { &comparison.photo_sha256 },
+        slug = if comparison.source_slug.is_empty() { String::new() } else { format!(" [{}]", comparison.source_slug) },
+        offset = match comparison.source_offset {
+            [0, 0] => String::new(),
+            [x, y] => format!(", cropped at {x}, {y}"),
+        },
         sw = comparison.source_size[0],
         sh = comparison.source_size[1],
         credit = comparison.credit,
+        license = match &comparison.attribution {
+            Some(a) => format!("license: {} ({})\nphoto file page: {}\n", a.license, a.license_url, a.file_page),
+            None => "license: not established (local review only)\n".to_string(),
+        },
         x = circle.x,
         y = circle.y,
         r = circle.r,
-        ox = circle.x * scale_x,
-        oy = circle.y * scale_y,
+        ox = comparison.source_offset[0] as f64 + circle.x * scale_x,
+        oy = comparison.source_offset[1] as f64 + circle.y * scale_y,
         or = circle.r * scale_x,
         fx = circle.x / comparison.width as f64,
         fy = circle.y / comparison.height as f64,
@@ -222,8 +273,12 @@ mod tests {
             height: 1050,
             source_photo: format!("references/{id}.jpg"),
             source_size: [2800, 2100],
+            source_offset: [0, 0],
+            photo_sha256: "0123456789ab".into(),
+            source_slug: String::new(),
             credit: "test".into(),
-            view: View { position: [0.0, 1.0, 2.0], target: [0.0; 3], up: [0.0, 1.0, 0.0], fov: 30.0, shift: [0.0; 2] },
+            attribution: None,
+            view: View { position: [0.0, 1.0, 2.0], target: [0.0; 3], up: [0.0, 1.0, 0.0], fov: 30.0, shift: [0.0; 2], hide: vec![] },
         }
     }
 
@@ -299,15 +354,39 @@ mod tests {
         assert!(text.contains("saved: 20261220-153012\n"));
         assert!(text.contains("model: a (Model a)\n"));
         assert!(text.contains("model glb sha256: abc123"));
-        assert!(text.contains("comparison: c1\n"));
-        assert!(text.contains("circle (shown photo px): x 700, y 525, radius 40\n"));
-        assert!(text.contains("circle (source photo px): x 1400, y 1050, radius 80\n"));
+        assert!(text.contains("photo id: a/c1\n"));
+        assert!(text.contains("circle center and radius (shown photo px): x 700, y 525, radius 40\n"));
+        assert!(text.contains("circle center and radius (source photo px): x 1400, y 1050, radius 80\n"));
         assert!(text.contains("x 0.5000, y 0.5000, radius 0.0286"));
         assert!(text.ends_with("note: (none)\n"));
         let noted = report(model, comparison, Circle { x: 1.0, y: 1.0, r: 9.0 }, stamp, "  knob is round, not square \n");
         assert!(noted.ends_with("note: knob is round, not square\n"));
         let lines = report(model, comparison, Circle { x: 1.0, y: 1.0, r: 9.0 }, stamp, "pins bent\r\ncloser to the corner\n");
         assert!(lines.ends_with("note: pins bent\n  closer to the corner\n"));
+        assert!(text.contains("license: not established (local review only)\n"));
+    }
+
+    #[test]
+    fn a_licensed_cropped_photo_reports_its_license_and_the_circle_in_the_whole_photo() {
+        let mut c = comparison("c");
+        c.source_offset = [1000, 500];
+        c.attribution = Some(Attribution {
+            title: "IBM 3279-S3G.jpg".into(),
+            author: "Patrick Finnegan".into(),
+            license: "CC BY 2.0".into(),
+            license_url: "https://creativecommons.org/licenses/by/2.0".into(),
+            file_page: "https://commons.wikimedia.org/wiki/File:IBM_3279-S3G.jpg".into(),
+            changes: "cropped".into(),
+            share_alike: false,
+            via: commons(),
+        });
+        let m = Manifest { models: vec![Model { comparisons: vec![c], ..manifest().models[0].clone() }], ..manifest() };
+        let (model, comparison) = m.get(Step { model: 0, comparison: 0 }).unwrap();
+        let stamp = Stamp { year: 2026, month: 12, day: 20, hour: 15, minute: 30, second: 12 };
+        let text = report(model, comparison, Circle { x: 700.0, y: 525.0, r: 40.0 }, stamp, "");
+        assert!(text.contains("license: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0)\n"));
+        assert!(text.contains("photo file page: https://commons.wikimedia.org/wiki/File:IBM_3279-S3G.jpg\n"));
+        assert!(text.contains("circle center and radius (source photo px): x 2400, y 1550, radius 80\n"));
     }
 
     #[test]

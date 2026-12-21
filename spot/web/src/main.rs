@@ -2,9 +2,10 @@
 //!
 //! One photo of real equipment beside our model rendered from a matching
 //! camera. Press on the photo to start a circle; drag to size it; describe
-//! the difference. Download saves the circled photo as `<timestamp>.png` and
-//! a report, with the description, as `<timestamp>.txt`. Prev and Next step through each model's photos, then on
-//! to the next model.
+//! the difference. Download saves one small text file, `<timestamp>.txt`: the
+//! photo's ID and hash, the circle's center and radius, and the description,
+//! enough to redraw the circle on the same photo without sending the image.
+//! Prev and Next step through each model's photos, then on to the next model.
 
 use std::rc::Rc;
 
@@ -13,7 +14,7 @@ use wasm_bindgen::prelude::*;
 use wasm_bindgen::{JsCast, JsValue};
 use wasm_bindgen_futures::JsFuture;
 use web_sys::{
-    CanvasRenderingContext2d, HtmlAnchorElement, HtmlCanvasElement, HtmlImageElement, HtmlTextAreaElement,
+    HtmlAnchorElement, HtmlCanvasElement, HtmlImageElement, HtmlTextAreaElement,
     PointerEvent, Request, RequestCache, RequestInit, Response,
 };
 use yew::prelude::*;
@@ -78,26 +79,6 @@ fn save(href: &str, name: &str) -> Result<(), String> {
     a.set_download(name);
     a.click();
     Ok(())
-}
-
-/// Draw the photo at its own size with the circle on it; PNG as a data URL.
-fn circled_png(photo: &HtmlImageElement, width: u32, height: u32, circle: Circle) -> Result<String, String> {
-    let document = web_sys::window().and_then(|w| w.document()).ok_or("no document")?;
-    let canvas: HtmlCanvasElement = document.create_element("canvas").map_err(js)?.unchecked_into();
-    canvas.set_width(width);
-    canvas.set_height(height);
-    let g: CanvasRenderingContext2d = canvas.get_context("2d").map_err(js)?.ok_or("no 2d context")?.unchecked_into();
-    g.draw_image_with_html_image_element_and_dw_and_dh(photo, 0.0, 0.0, width as f64, height as f64).map_err(js)?;
-    let stroke = Circle::stroke(width, height);
-    // A thin dark halo keeps the red ring visible on red or busy photos.
-    for (color, line) in [("rgba(0,0,0,.55)", stroke + 2.0), (RING, stroke)] {
-        g.begin_path();
-        g.arc(circle.x, circle.y, circle.r, 0.0, std::f64::consts::TAU).map_err(js)?;
-        g.set_stroke_style_str(color);
-        g.set_line_width(line);
-        g.stroke();
-    }
-    canvas.to_data_url_with_type("image/png").map_err(js)
 }
 
 /// Keep a panel exactly the photo's shape: as wide as it may be, but no
@@ -269,20 +250,15 @@ fn App() -> Html {
         })
     };
     let on_download = {
-        let (circle, saved, error, photo_ref, note) =
-            (circle.clone(), saved.clone(), error.clone(), photo_ref.clone(), note.clone());
+        let (circle, saved, error, note) = (circle.clone(), saved.clone(), error.clone(), note.clone());
         let (model, comparison) = (model.clone(), comparison.clone());
         Callback::from(move |_: MouseEvent| {
-            let (Some(c), Some(photo)) = (*circle, photo_ref.cast::<HtmlImageElement>()) else { return };
+            let Some(c) = *circle else { return };
             let stamp = now();
             let stem = stamp.file_stem();
             let text = report(&model, &comparison, c, stamp, &note);
-            let result = circled_png(&photo, comparison.width, comparison.height, c)
-                .and_then(|png| save(&png, &format!("{stem}.png")))
-                .and_then(|_| {
-                    let uri = format!("data:text/plain;charset=utf-8,{}", js_sys::encode_uri_component(&text));
-                    save(&uri, &format!("{stem}.txt"))
-                });
+            let uri = format!("data:text/plain;charset=utf-8,{}", js_sys::encode_uri_component(&text));
+            let result = save(&uri, &format!("{stem}.txt"));
             match result {
                 Ok(()) => saved.set(Some(stem)),
                 Err(e) => error.set(Some(e)),
@@ -304,12 +280,13 @@ fn App() -> Html {
     let photo_count = model.comparisons.len();
     let status = match (&*saved, &*error) {
         (_, Some(e)) => format!("Error: {e}"),
-        (Some(stem), _) => format!("Downloaded {stem}.png and {stem}.txt."),
+        (Some(stem), _) => format!("Downloaded {stem}.txt."),
         (None, _) if circle.is_some() => "Describe the difference, drag again to resize, or press elsewhere to start over; then Download.".into(),
         _ => "Press on the photo where the model differs, and drag to size the circle.".into(),
     };
 
     html! {
+        <>
         <main>
             <header>
                 <h1>{ "Spot the differences" }</h1>
@@ -345,7 +322,7 @@ fn App() -> Html {
                             alt={format!("Photo of the {}", model.name)} draggable="false" />
                         <svg viewBox={format!("0 0 {w} {h}")} preserveAspectRatio="none" aria-hidden="true">{ for ring }</svg>
                     </div>
-                    <p class="credit">{ format!("Photo: {}", comparison.credit) }</p>
+                    { credit(comparison) }
                 </figure>
                 <figure>
                     <figcaption>
@@ -358,9 +335,50 @@ fn App() -> Html {
                 </figure>
             </section>
         </main>
+        { footer() }
+        </>
+    }
+}
+
+const REPO: &str = "https://github.com/softwarewrighter/console-3D";
+
+/// App and models are the repository's (MIT); each photo keeps its own
+/// license, credited beside it and listed in full in the repository.
+fn footer() -> Html {
+    html! {
+        <footer>
+            <span>{ "App and models: Copyright (c) 2026 Michael A. Wright, " }
+                <a href={format!("{REPO}/blob/main/LICENSE")}>{ "MIT License" }</a></span>
+            <span class="sep">{ "\u{00b7}" }</span>
+            <span>{ "Photos: each under its own license, credited beside it \u{2014} " }
+                <a href={format!("{REPO}/blob/main/references/licensed/README.md")}>{ "all photo credits and licenses" }</a></span>
+            <span class="sep">{ "\u{00b7}" }</span>
+            <a href={REPO.to_string()}>{ "GitHub" }</a>
+        </footer>
     }
 }
 
 fn main() {
     yew::Renderer::<App>::new().render();
 }
+
+/// The photo credit. A licensed photo names its title, author, license and
+/// Commons file page, and what we changed: what CC BY and BY-SA ask for.
+fn credit(comparison: &spot_core::Comparison) -> Html {
+    match &comparison.attribution {
+        Some(a) => html! {
+            <p class="credit">
+                { "Photo: \u{201c}" }<a href={a.file_page.clone()} target="_blank" rel="noopener">{ a.title.clone() }</a>
+                { format!("\u{201d} by {}, licensed under ", a.author) }
+                <a href={a.license_url.clone()} target="_blank" rel="license noopener">{ a.license.clone() }</a>
+                { format!(", via {}. ", a.via) }
+                { format!("Changes: {}.", a.changes) }
+                if a.share_alike { { " This adapted photo is shared under the same license." } }
+            </p>
+        },
+        None => html! {
+            <p class="credit">{ format!("Photo: {} \u{2014} license not established; local review only.", comparison.credit) }</p>
+        },
+    }
+}
+

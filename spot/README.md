@@ -2,9 +2,11 @@
 
 A photo of the real equipment beside our latest model, opened at a camera
 matched to the photo. Circle what the model lacks or gets wrong, say what is
-different, and download: `<timestamp>.png` (the photo with the circle) and
-`<timestamp>.txt` (model revision, photo, circle in shown and source pixels,
-and the note). Send those back to fix in the next model revision.
+different, and download one small text file, `<timestamp>.txt`: the model
+revision, the photo's ID (`model/comparison`) and hash, the circle's center and
+radius in shown and source pixels, and the note. That is enough to redraw the
+circle on the same photo, so no image is sent. Send the files back to fix in
+the next model revision.
 
 - `core/`: shared logic (manifest, Prev/Next order, circle, report), unit tested;
   the later Tauri desktop app reuses it.
@@ -18,7 +20,7 @@ and the note). Send those back to fix in the next model revision.
 
 ```sh
 just spot-render            # all; or: just spot-render 029/lcm
-just spot-serve             # http://localhost:5805/
+just spot-serve             # serve the app locally
 just spot-test
 ```
 
@@ -26,5 +28,17 @@ Camera forms are documented in `scripts/spot_render_blender.py`. To tune a
 view, edit its camera, re-render that model and reload; the check image
 `work/spot/<model>-<comparison>-check.jpg` shows photo, render and a blend.
 
-The photos are reference evidence, not covered by this repository's license,
-and most have no established license: keep the app local unless that changes.
+## Photos and licenses
+
+Every photo comes from the licensed catalog `references/licensed/photos.json`,
+built by `scripts/licensed_photos.py`: Wikimedia Commons photos whose author,
+license and SHA-1 were read from each file page (the photo index PDF beside it
+was only the finding aid), and the repository owner's COR24-TB photo under this
+repository's MIT license. A comparison names its photo by catalog slug; the app
+shows each photo's title, author, license and file page links, and our changes
+(resizing, cropping), as CC BY and CC BY-SA require, and the downloaded text
+repeats them. Licensed derivatives in `references/licensed/` stay under their
+source photo's license (see `references/licensed/README.md`), not this
+repository's. A comparison may still name a `photo` and free-text `credit`
+for local review; `spot_render.py --public` leaves those out of a published
+build.

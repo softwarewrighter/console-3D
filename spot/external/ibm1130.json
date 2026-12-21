@@ -1,0 +1,8 @@
+{
+ "source_repo": "softwarewrighter/s1130-3D",
+ "commit": "f6301d7",
+ "path": "work/ibm1130/out/ibm1130.glb",
+ "sha256": "fd712aa35a47bdc71a62bd01a68980a42f725fd3db58c0ffce5b6473f404cefc",
+ "generated_utc": "2026-10-31T14:57:13+00:00",
+ "note": "Copied read-only from the sibling repository for the spot app; that repository owns the model."
+}

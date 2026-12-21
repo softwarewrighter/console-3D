@@ -1,0 +1,8 @@
+{
+ "source_repo": "softwarewrighter/s5100-3D",
+ "commit": "50ab29c",
+ "path": "docs/live/5100/ibm5100.glb",
+ "sha256": "949be8644c7530890622e678fe322ffed79a33a2b8825fbc455b51e87f4a0f5d",
+ "generated_utc": "2026-12-15T02:43:48+00:00",
+ "note": "Copied read-only from the sibling repository for the spot app; that repository owns the model."
+}

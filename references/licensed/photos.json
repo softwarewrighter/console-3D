@@ -1,0 +1,480 @@
+{
+ "about": "Openly licensed reference photos. License, author and SHA-1 come from each Commons file page; the photo index PDF is only the finding aid. Credit the author, link the file page and license, and state the changes when showing a photo.",
+ "photos": [
+  {
+   "slug": "2741-nierstrasz",
+   "machine": "IBM 2741 communications terminal",
+   "model": "2741",
+   "commons_file": "IBM 2741 Communications Terminal.jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:IBM_2741_Communications_Terminal.jpg",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/IBM_2741_Communications_Terminal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "original_size": [
+    3264,
+    2448
+   ],
+   "original_sha1": "d27ef0c9895ae139cf6c242b3733470fe2d1f0f2",
+   "author": "Oscar.nierstrasz",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution_required": true,
+   "found_via": "references/README.md",
+   "via": "Wikimedia Commons",
+   "metadata_checked": "2026-12-20",
+   "local": "references/licensed/2741-nierstrasz.jpg",
+   "local_size": [
+    2400,
+    1800
+   ],
+   "changes": "Resized from 3264x2448 to 2400x1800"
+  },
+  {
+   "slug": "pc5150-rijcke",
+   "machine": "IBM PC 5150",
+   "model": "pcdual",
+   "commons_file": "Ibm pc 5150.jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Ibm_pc_5150.jpg",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Ibm_pc_5150.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "original_size": [
+    1920,
+    1784
+   ],
+   "original_sha1": "25d6fd57919257c2ab8e0e14d365126712d391a8",
+   "author": "Ruben de Rijcke",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "attribution_required": true,
+   "found_via": "references/licensed/vintage-computer-photo-index-2026-12-20.pdf",
+   "via": "Wikimedia Commons",
+   "metadata_checked": "2026-12-20",
+   "local": "references/licensed/pc5150-rijcke.jpg",
+   "local_size": [
+    1920,
+    1784
+   ],
+   "changes": "Re-encoded as JPEG, not resized"
+  },
+  {
+   "slug": "pc5150-boffy",
+   "machine": "IBM PC 5150",
+   "model": "pcdual",
+   "commons_file": "IBM PC 5150.jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:IBM_PC_5150.jpg",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/69/IBM_PC_5150.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "original_size": [
+    962,
+    708
+   ],
+   "original_sha1": "e371a9aa5c20416b0d52309ff3b62324692020de",
+   "author": "Boffy b",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "attribution_required": true,
+   "found_via": "references/licensed/vintage-computer-photo-index-2026-12-20.pdf",
+   "via": "Wikimedia Commons",
+   "metadata_checked": "2026-12-20",
+   "local": "references/licensed/pc5150-boffy.jpg",
+   "local_size": [
+    962,
+    708
+   ],
+   "changes": "Re-encoded as JPEG, not resized"
+  },
+  {
+   "slug": "5151-steverenouk",
+   "machine": "IBM 5151 monochrome monitor",
+   "model": "no model yet",
+   "commons_file": "5151 monochrome monitor.jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:5151_monochrome_monitor.jpg",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/5151_monochrome_monitor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "original_size": [
+    640,
+    480
+   ],
+   "original_sha1": "8dd9ad6a821edc7787805c7fe93824ae7485811c",
+   "author": "steverenouk",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "attribution_required": true,
+   "found_via": "references/licensed/vintage-computer-photo-index-2026-12-20.pdf",
+   "via": "Wikimedia Commons",
+   "metadata_checked": "2026-12-20"
+  },
+  {
+   "slug": "5153-xt-ethan-long",
+   "machine": "IBM 5153 color monitor",
+   "model": "no model yet",
+   "commons_file": "IBM Personal Computer XT with 5153 Color Monitor (53998049768).jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:IBM_Personal_Computer_XT_with_5153_Color_Monitor_(53998049768).jpg",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/IBM_Personal_Computer_XT_with_5153_Color_Monitor_%2853998049768%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "original_size": [
+    6000,
+    4000
+   ],
+   "original_sha1": "a65041bf4853746c489e161e1de71431b7036b1a",
+   "author": "Ethan Long",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "attribution_required": true,
+   "found_via": "references/licensed/vintage-computer-photo-index-2026-12-20.pdf",
+   "via": "Wikimedia Commons",
+   "metadata_checked": "2026-12-20"
+  },
+  {
+   "slug": "5151-5153-5154-lgr",
+   "machine": "IBM 5151, 5153, 5154 monitors",
+   "model": "no model yet",
+   "commons_file": "IBM 5151, 5153, 5154 monitors.jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:IBM_5151,_5153,_5154_monitors.jpg",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/25/IBM_5151%2C_5153%2C_5154_monitors.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "original_size": [
+    5312,
+    2988
+   ],
+   "original_sha1": "4b589d6e33832eab9c4e8ff2629534fc036df0d6",
+   "author": "phreakindee (LGR)",
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "attribution_required": false,
+   "found_via": "references/licensed/vintage-computer-photo-index-2026-12-20.pdf",
+   "via": "Wikimedia Commons",
+   "metadata_checked": "2026-12-20"
+  },
+  {
+   "slug": "029-mabel",
+   "machine": "IBM 029 card punch",
+   "model": "029",
+   "commons_file": "LCM - IBM 029 Card Punch 01.jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:LCM_-_IBM_029_Card_Punch_01.jpg",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/LCM_-_IBM_029_Card_Punch_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "original_size": [
+    4288,
+    2848
+   ],
+   "original_sha1": "91988f308b13bbf4c0372440b190388e25bfea95",
+   "author": "Joe Mabel",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "attribution_required": true,
+   "found_via": "references/licensed/vintage-computer-photo-index-2026-12-20.pdf",
+   "via": "Wikimedia Commons",
+   "metadata_checked": "2026-12-20",
+   "local": "references/licensed/029-mabel.jpg",
+   "local_size": [
+    2400,
+    1594
+   ],
+   "changes": "Resized from 4288x2848 to 2400x1594"
+  },
+  {
+   "slug": "029-waelder",
+   "machine": "IBM 029 card punch",
+   "model": "029",
+   "commons_file": "IBM card punch 029.JPG",
+   "file_page": "https://commons.wikimedia.org/wiki/File:IBM_card_punch_029.JPG",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/IBM_card_punch_029.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "original_size": [
+    2272,
+    1704
+   ],
+   "original_sha1": "8f1ca4c2dc21d1bd7829d159aa042e33b038a743",
+   "author": "waelder",
+   "license": "CC BY 2.5",
+   "license_url": "https://creativecommons.org/licenses/by/2.5",
+   "attribution_required": true,
+   "found_via": "references/licensed/vintage-computer-photo-index-2026-12-20.pdf",
+   "via": "Wikimedia Commons",
+   "metadata_checked": "2026-12-20",
+   "local": "references/licensed/029-waelder.jpg",
+   "local_size": [
+    2272,
+    1704
+   ],
+   "changes": "Re-encoded as JPEG, not resized"
+  },
+  {
+   "slug": "5100-mfk-bern",
+   "machine": "IBM 5100",
+   "model": "5100",
+   "commons_file": "IBM 5100 - MfK Bern.jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:IBM_5100_-_MfK_Bern.jpg",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/IBM_5100_-_MfK_Bern.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "original_size": [
+    3306,
+    2421
+   ],
+   "original_sha1": "5e5a09a51a64122696a2c86f1f6ad9ed0a5d7562",
+   "author": "Sandstein",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "attribution_required": true,
+   "found_via": "references/licensed/vintage-computer-photo-index-2026-12-20.pdf",
+   "via": "Wikimedia Commons",
+   "metadata_checked": "2026-12-20",
+   "local": "references/licensed/5100-mfk-bern.jpg",
+   "local_size": [
+    2400,
+    1758
+   ],
+   "changes": "Resized from 3306x2421 to 2400x1758"
+  },
+  {
+   "slug": "5100-norsk-teknisk",
+   "machine": "IBM 5100",
+   "model": "5100",
+   "commons_file": "IBM 5100 (photo from Norsk Teknisk Museum collection) (1).jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:IBM_5100_(photo_from_Norsk_Teknisk_Museum_collection)_(1).jpg",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/IBM_5100_%28photo_from_Norsk_Teknisk_Museum_collection%29_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "original_size": [
+    923,
+    1240
+   ],
+   "original_sha1": "7d34f0c75b231dd09b5bc288e6c79b9dca4b7dfc",
+   "author": "Norsk Teknisk Museum",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution_required": true,
+   "found_via": "references/licensed/vintage-computer-photo-index-2026-12-20.pdf",
+   "via": "Wikimedia Commons",
+   "metadata_checked": "2026-12-20",
+   "local": "references/licensed/5100-norsk-teknisk.jpg",
+   "local_size": [
+    923,
+    1240
+   ],
+   "changes": "Re-encoded as JPEG, not resized"
+  },
+  {
+   "slug": "5110-ridai",
+   "machine": "IBM 5110",
+   "model": "no model yet",
+   "commons_file": "IBM 5110 computer - Ridai Museum of Modern Science, Tokyo - DSC07664.JPG",
+   "file_page": "https://commons.wikimedia.org/wiki/File:IBM_5110_computer_-_Ridai_Museum_of_Modern_Science,_Tokyo_-_DSC07664.JPG",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/IBM_5110_computer_-_Ridai_Museum_of_Modern_Science%2C_Tokyo_-_DSC07664.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "original_size": [
+    3648,
+    3326
+   ],
+   "original_sha1": "8ac553dbc0fe88bde9e58307ddaf8f441d47f539",
+   "author": "Daderot",
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "attribution_required": false,
+   "found_via": "references/licensed/vintage-computer-photo-index-2026-12-20.pdf",
+   "via": "Wikimedia Commons",
+   "metadata_checked": "2026-12-20"
+  },
+  {
+   "slug": "5120-grossi-1",
+   "machine": "IBM 5120",
+   "model": "no model yet",
+   "commons_file": "IBM 5120 foto1.jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:IBM_5120_foto1.jpg",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/IBM_5120_foto1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "original_size": [
+    6000,
+    4000
+   ],
+   "original_sha1": "e4594d245ed445c81a9a7cc67394d432f58750b8",
+   "author": "Piergiovanna Grossi",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution_required": true,
+   "found_via": "references/licensed/vintage-computer-photo-index-2026-12-20.pdf",
+   "via": "Wikimedia Commons",
+   "metadata_checked": "2026-12-20"
+  },
+  {
+   "slug": "5120-grossi-4",
+   "machine": "IBM 5120",
+   "model": "no model yet",
+   "commons_file": "IBM 5120 foto4.jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:IBM_5120_foto4.jpg",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/IBM_5120_foto4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "original_size": [
+    6000,
+    4000
+   ],
+   "original_sha1": "acc4781c141da9a175394a00098474c86e0ca7d1",
+   "author": "Piergiovanna Grossi",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution_required": true,
+   "found_via": "references/licensed/vintage-computer-photo-index-2026-12-20.pdf",
+   "via": "Wikimedia Commons",
+   "metadata_checked": "2026-12-20"
+  },
+  {
+   "slug": "1130-chm-2022",
+   "machine": "IBM 1130 (with 1053 console printer)",
+   "model": "1130 and 1053",
+   "commons_file": "IBM 1130 at CHM 2022.agr.jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:IBM_1130_at_CHM_2022.agr.jpg",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/IBM_1130_at_CHM_2022.agr.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "original_size": [
+    4032,
+    3024
+   ],
+   "original_sha1": "0e9803a2fe52909ec05053e390f95ced4c4e3870",
+   "author": "ArnoldReinhold",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution_required": true,
+   "found_via": "references/licensed/vintage-computer-photo-index-2026-12-20.pdf",
+   "via": "Wikimedia Commons",
+   "metadata_checked": "2026-12-20",
+   "local": "references/licensed/1130-chm-2022.jpg",
+   "local_size": [
+    2400,
+    1800
+   ],
+   "changes": "Resized from 4032x3024 to 2400x1800"
+  },
+  {
+   "slug": "1130-chm",
+   "machine": "IBM 1130 (with 1053 console printer)",
+   "model": "1130 and 1053",
+   "commons_file": "IBM 1130 at CHM.agr.JPG",
+   "file_page": "https://commons.wikimedia.org/wiki/File:IBM_1130_at_CHM.agr.JPG",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/IBM_1130_at_CHM.agr.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "original_size": [
+    3264,
+    2448
+   ],
+   "original_sha1": "338857dc68953477b0dea5823b529f2d52f61a52",
+   "author": "ArnoldReinhold",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "attribution_required": true,
+   "found_via": "references/licensed/vintage-computer-photo-index-2026-12-20.pdf",
+   "via": "Wikimedia Commons",
+   "metadata_checked": "2026-12-20",
+   "local": "references/licensed/1130-chm.jpg",
+   "local_size": [
+    2400,
+    1800
+   ],
+   "changes": "Resized from 3264x2448 to 2400x1800"
+  },
+  {
+   "slug": "3279-s3g-finnegan",
+   "machine": "IBM 3279-S3G",
+   "model": "3279",
+   "commons_file": "IBM 3279-S3G.jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:IBM_3279-S3G.jpg",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/16/IBM_3279-S3G.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "original_size": [
+    4608,
+    3072
+   ],
+   "original_sha1": "be33d4854c2d41bdf692daaa58cd2251d5fede14",
+   "author": "Patrick Finnegan",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "attribution_required": true,
+   "found_via": "references/licensed/vintage-computer-photo-index-2026-12-20.pdf",
+   "via": "Wikimedia Commons",
+   "metadata_checked": "2026-12-20",
+   "local": "references/licensed/3279-s3g-finnegan.jpg",
+   "local_size": [
+    2400,
+    1600
+   ],
+   "changes": "Resized from 4608x3072 to 2400x1600"
+  },
+  {
+   "slug": "3279-rcsri",
+   "machine": "IBM 3279 (subtype unconfirmed)",
+   "model": "3279",
+   "commons_file": "IBM-3279.jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:IBM-3279.jpg",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/IBM-3279.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "original_size": [
+    1744,
+    1940
+   ],
+   "original_sha1": "4d73c5c11b3427209145dc784bd9b29d16b5a7a7",
+   "author": "Retro-Computing Society of Rhode Island",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "attribution_required": true,
+   "found_via": "references/licensed/vintage-computer-photo-index-2026-12-20.pdf",
+   "via": "Wikimedia Commons",
+   "metadata_checked": "2026-12-20",
+   "local": "references/licensed/3279-rcsri.jpg",
+   "local_size": [
+    1744,
+    1940
+   ],
+   "changes": "Re-encoded as JPEG, not resized"
+  },
+  {
+   "slug": "trs80-binarysequence",
+   "machine": "TRS-80 Model I",
+   "model": "trs80",
+   "commons_file": "Radio Shack Tandy TRS-80 Model I.JPG",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Radio_Shack_Tandy_TRS-80_Model_I.JPG",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Radio_Shack_Tandy_TRS-80_Model_I.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "original_size": [
+    3618,
+    2141
+   ],
+   "original_sha1": "2e35cad0ab87e8059ca8be2253b1e6cf43378ac1",
+   "author": "Binarysequence",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution_required": true,
+   "found_via": "references/licensed/vintage-computer-photo-index-2026-12-20.pdf",
+   "via": "Wikimedia Commons",
+   "metadata_checked": "2026-12-20",
+   "local": "references/licensed/trs80-binarysequence.jpg",
+   "local_size": [
+    2400,
+    1420
+   ],
+   "changes": "Resized from 3618x2141 to 2400x1420"
+  },
+  {
+   "slug": "trs80-flominator",
+   "machine": "TRS-80 Model I",
+   "model": "trs80",
+   "commons_file": "TRS-80 Model I - Rechnermuseum HFU 2192.jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:TRS-80_Model_I_-_Rechnermuseum_HFU_2192.jpg",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/TRS-80_Model_I_-_Rechnermuseum_HFU_2192.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "original_size": [
+    1334,
+    2002
+   ],
+   "original_sha1": "407dd739f1bfe2aa75d8580548e1e815f0773992",
+   "author": "Flominator",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "attribution_required": true,
+   "found_via": "references/licensed/vintage-computer-photo-index-2026-12-20.pdf",
+   "via": "Wikimedia Commons",
+   "metadata_checked": "2026-12-20",
+   "local": "references/licensed/trs80-flominator.jpg",
+   "local_size": [
+    1334,
+    2002
+   ],
+   "changes": "Re-encoded as JPEG, not resized"
+  },
+  {
+   "slug": "cor24-wright",
+   "machine": "COR24-TB board",
+   "model": "cor24",
+   "local": "references/cor24-photo.jpg",
+   "author": "Michael A. Wright",
+   "license": "MIT",
+   "license_url": "https://github.com/softwarewrighter/console-3D/blob/main/LICENSE",
+   "file_page": "https://github.com/softwarewrighter/console-3D/blob/main/references/cor24-photo.jpg",
+   "commons_file": "cor24-photo.jpg",
+   "via": "the console-3D repository",
+   "changes": "Unmodified",
+   "local_size": [
+    1376,
+    768
+   ]
+  }
+ ]
+}

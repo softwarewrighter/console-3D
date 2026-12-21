@@ -1,7 +1,12 @@
 """Blender side of the spot-the-differences renders: one GLB, one photo-matched camera.
 
 blender --background --factory-startup --python spot_render_blender.py -- GLB OUT.png JOB.json
-JOB.json: {"width", "height", "camera", "device", "samples"}. The camera is either
+JOB.json: {"width", "height", "camera", "device", "samples", "hide"}. `hide` lists
+named parts (glTF nodes) to leave out, with everything under them, when the
+photo shows less than the model: they are neither rendered nor framed.
+`frame` optionally lists the parts the camera frames, when merged meshes
+make hiding alone leave the framing box too large. The
+camera is either
 
   explicit:  {"location": [x,y,z], "rotation_matrix": 3x3 | "target": [x,y,z], "lens": mm}
   orbit:     {"azimuth": deg, "elevation": deg, "lens": mm, "roll": deg,
@@ -32,7 +37,30 @@ spec = job['camera']
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=glb)
-meshes = [o for o in bpy.context.scene.objects if o.type == 'MESH']
+hide = set(job.get('hide', []))
+def hidden(o):
+    while o:
+        if o.name in hide:
+            return True
+        o = o.parent
+    return False
+missing = hide - {o.name for o in bpy.context.scene.objects}
+if missing:
+    raise SystemExit(f'hide: no part named {sorted(missing)}')
+for o in bpy.context.scene.objects:
+    if hidden(o):
+        o.hide_render = True
+frame = set(job.get('frame', []))
+def framed(o):
+    while o:
+        if o.name in frame:
+            return True
+        o = o.parent
+    return not frame
+missing = frame - {o.name for o in bpy.context.scene.objects}
+if missing:
+    raise SystemExit(f'frame: no part named {sorted(missing)}')
+meshes = [o for o in bpy.context.scene.objects if o.type == 'MESH' and not o.hide_render and framed(o)]
 corners = [o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
 low = Vector([min(c[i] for c in corners) for i in range(3)])
 high = Vector([max(c[i] for c in corners) for i in range(3)])

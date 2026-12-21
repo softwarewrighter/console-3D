@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Spot the differences · Console 3D</title>
+  <link rel="icon" href="data:,">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/three-addons/"}}</script>
+  <link rel="stylesheet" href="/console-3D/spot/style-1322e1542f6032e.css" integrity="sha384-qw+C2cPeG2yM8BpT4JQ5H/LdAtB29WbYacX9n6tXJfmal0AesaJokPO1Htl25isq"/>
+  
+  
+  
+<script type="module">
+import init, * as bindings from '/console-3D/spot/spot-web-ad41011fcbc9152.js';
+const wasm = await init({ module_or_path: '/console-3D/spot/spot-web-ad41011fcbc9152_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+<link rel="modulepreload" href="/console-3D/spot/spot-web-ad41011fcbc9152.js" crossorigin="anonymous" integrity="sha384-0VSC6Sb3LIuImpeixevfXWq2MKhvPe+QBH5xgowiAdZhVwUYud8N4BkR5PFD1HRZ"><link rel="modulepreload" href="/console-3D/spot/snippets/spot-web-a46cd0268647d628/viewer.js" crossorigin="anonymous" integrity="sha384-91wBH3MjbhQzH0XJAPflRNeW+ikwF36MN3S0kxJL8TMzcONr2B7wmFYvWMkVCISs"><link rel="preload" href="/console-3D/spot/spot-web-ad41011fcbc9152_bg.wasm" crossorigin="anonymous" integrity="sha384-XRLk33yiZMS4CmKtbGWA6X+/lmosdotBOU65Nx6KbWzWmUlhvopWl5R7rEyHSUKG" as="fetch" type="application/wasm"></head>
+<body></body>
+</html>
