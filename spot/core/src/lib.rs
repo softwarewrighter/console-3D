@@ -202,60 +202,31 @@ impl Stamp {
     }
 }
 
-/// The text report saved beside the circled photo: what was circled, on
-/// which photo, against which model revision. `note` is the user's own
-/// description, empty until the app asks for one.
+/// The text the app downloads: which photo (its ID and the shown image's
+/// hash), the circle's center and radius in that image's pixels, and the
+/// user's note, against which model revision. Enough to redraw the circle;
+/// no image is sent.
 pub fn report(model: &Model, comparison: &Comparison, circle: Circle, stamp: Stamp, note: &str) -> String {
-    let scale_x = comparison.source_size[0] as f64 / comparison.width as f64;
-    let scale_y = comparison.source_size[1] as f64 / comparison.height as f64;
     // A note of several lines keeps them, each indented under `note:`.
     let note = note.trim().lines().map(str::trim_end).collect::<Vec<_>>().join("\n  ");
     format!(
         "spot the differences\n\
          saved: {stem}\n\
-         model: {id} ({name})\n\
-         model glb sha256: {sha} (built {built})\n\
-         photo id: {id}/{cid}\n\
-         photo: {photo} ({w} x {h} px shown, sha256 {psha})\n\
-         source photo: {source}{slug} ({sw} x {sh} px{offset})\n\
-         credit: {credit}\n\
-         {license}\
-         circle center and radius (shown photo px): x {x:.0}, y {y:.0}, radius {r:.0}\n\
-         circle center and radius (source photo px): x {ox:.0}, y {oy:.0}, radius {or:.0}\n\
-         circle (fraction of width, height): x {fx:.4}, y {fy:.4}, radius {fr:.4}\n\
+         model: {id} ({name}), glb sha256 {sha}\n\
+         photo id: {id}/{cid} ({w} x {h} px, sha256 {psha})\n\
+         circle: x {x:.0}, y {y:.0}, radius {r:.0}\n\
          note: {note}\n",
         stem = stamp.file_stem(),
         id = model.id,
         name = model.name,
         sha = model.glb_sha256,
-        built = model.glb_generated_utc,
         cid = comparison.id,
-        photo = comparison.photo,
         w = comparison.width,
         h = comparison.height,
-        source = comparison.source_photo,
         psha = if comparison.photo_sha256.is_empty() { "unknown" } else { &comparison.photo_sha256 },
-        slug = if comparison.source_slug.is_empty() { String::new() } else { format!(" [{}]", comparison.source_slug) },
-        offset = match comparison.source_offset {
-            [0, 0] => String::new(),
-            [x, y] => format!(", cropped at {x}, {y}"),
-        },
-        sw = comparison.source_size[0],
-        sh = comparison.source_size[1],
-        credit = comparison.credit,
-        license = match &comparison.attribution {
-            Some(a) => format!("license: {} ({})\nphoto file page: {}\n", a.license, a.license_url, a.file_page),
-            None => "license: not established (local review only)\n".to_string(),
-        },
         x = circle.x,
         y = circle.y,
         r = circle.r,
-        ox = comparison.source_offset[0] as f64 + circle.x * scale_x,
-        oy = comparison.source_offset[1] as f64 + circle.y * scale_y,
-        or = circle.r * scale_x,
-        fx = circle.x / comparison.width as f64,
-        fy = circle.y / comparison.height as f64,
-        fr = circle.r / comparison.width as f64,
         note = if note.is_empty() { "(none)" } else { &note },
     )
 }
@@ -346,47 +317,21 @@ mod tests {
     }
 
     #[test]
-    fn the_report_names_the_model_revision_photo_and_circle_in_both_scales() {
+    fn the_report_names_the_photo_the_circle_and_the_note_once() {
         let m = manifest();
         let (model, comparison) = m.get(Step { model: 0, comparison: 1 }).unwrap();
         let stamp = Stamp { year: 2026, month: 12, day: 20, hour: 15, minute: 30, second: 12 };
         let text = report(model, comparison, Circle { x: 700.0, y: 525.0, r: 40.0 }, stamp, "");
-        assert!(text.contains("saved: 20261220-153012\n"));
-        assert!(text.contains("model: a (Model a)\n"));
-        assert!(text.contains("model glb sha256: abc123"));
-        assert!(text.contains("photo id: a/c1\n"));
-        assert!(text.contains("circle center and radius (shown photo px): x 700, y 525, radius 40\n"));
-        assert!(text.contains("circle center and radius (source photo px): x 1400, y 1050, radius 80\n"));
-        assert!(text.contains("x 0.5000, y 0.5000, radius 0.0286"));
-        assert!(text.ends_with("note: (none)\n"));
+        assert_eq!(
+            text,
+            "spot the differences\nsaved: 20261220-153012\nmodel: a (Model a), glb sha256 abc123\n\
+             photo id: a/c1 (1400 x 1050 px, sha256 0123456789ab)\ncircle: x 700, y 525, radius 40\nnote: (none)\n"
+        );
         let noted = report(model, comparison, Circle { x: 1.0, y: 1.0, r: 9.0 }, stamp, "  knob is round, not square \n");
         assert!(noted.ends_with("note: knob is round, not square\n"));
         let lines = report(model, comparison, Circle { x: 1.0, y: 1.0, r: 9.0 }, stamp, "pins bent\r\ncloser to the corner\n");
         assert!(lines.ends_with("note: pins bent\n  closer to the corner\n"));
-        assert!(text.contains("license: not established (local review only)\n"));
-    }
-
-    #[test]
-    fn a_licensed_cropped_photo_reports_its_license_and_the_circle_in_the_whole_photo() {
-        let mut c = comparison("c");
-        c.source_offset = [1000, 500];
-        c.attribution = Some(Attribution {
-            title: "IBM 3279-S3G.jpg".into(),
-            author: "Patrick Finnegan".into(),
-            license: "CC BY 2.0".into(),
-            license_url: "https://creativecommons.org/licenses/by/2.0".into(),
-            file_page: "https://commons.wikimedia.org/wiki/File:IBM_3279-S3G.jpg".into(),
-            changes: "cropped".into(),
-            share_alike: false,
-            via: commons(),
-        });
-        let m = Manifest { models: vec![Model { comparisons: vec![c], ..manifest().models[0].clone() }], ..manifest() };
-        let (model, comparison) = m.get(Step { model: 0, comparison: 0 }).unwrap();
-        let stamp = Stamp { year: 2026, month: 12, day: 20, hour: 15, minute: 30, second: 12 };
-        let text = report(model, comparison, Circle { x: 700.0, y: 525.0, r: 40.0 }, stamp, "");
-        assert!(text.contains("license: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0)\n"));
-        assert!(text.contains("photo file page: https://commons.wikimedia.org/wiki/File:IBM_3279-S3G.jpg\n"));
-        assert!(text.contains("circle center and radius (source photo px): x 2400, y 1550, radius 80\n"));
+        assert_eq!(text.matches("circle").count(), 1);
     }
 
     #[test]

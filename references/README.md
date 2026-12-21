@@ -3,6 +3,14 @@
 Original source photographs are stored without modification. They are evidence,
 not rendered project output, and are not covered by the project's MIT license.
 
+**Only photos with an explicit license are in this repository:** the 2741
+photo (CC BY-SA 4.0), the 029 Living Computer Museum photo (CC BY-SA 3.0),
+the COR24-TB photo (the owner's, MIT), and the catalog in
+[`licensed/`](licensed/README.md). The other photos listed below have no
+established license; they were removed from the repository on 2026-12-20 and
+are kept only locally for modeling (ignored by git, see `.gitignore`). Their
+sources and notes stay here as provenance.
+
 | Local file | Source | Credit / rights | What it establishes |
 |---|---|---|---|
 | `ibm1130-console.jpg` | [Supplied photograph](https://apaacini.com/IBM-1130_Consola.jpg) | Photographer/license not established; supplied as a modeling reference | Front appearance of the 1053 installation within the IBM 1131 console; transparent hood, turquoise controls, data switches |

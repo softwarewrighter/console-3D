@@ -30,7 +30,6 @@ corrections. See [build commands, provenance and limitations](docs/equipment-pre
 The Blender renders below can be viewed directly on GitHub:
 
 - [Dual-monitor IBM PC render](images/pcdual-render.png)
-- [Photo / detailed GLB / compact PC comparison](images/pcdual-three-way.jpg)
 - [TRS-80 Model I render](images/trs80-render.png)
 - [IBM 1053 render](images/ibm1053-render.png)
 - [IBM 2741 render](images/ibm2741-render.png)
@@ -201,8 +200,6 @@ model builds without it.
 ### Dual-monitor IBM PC
 
 ![Compact Blender render of the dual-monitor IBM PC workstation](images/pcdual-render.png)
-
-![Original photograph, supplied detailed GLB, and compact Blender model](images/pcdual-three-way.jpg)
 
 The first pass includes two green CRTs at different heights, the dual-drive
 system unit, a detached 83-cap keyboard, and interconnect cables. The original

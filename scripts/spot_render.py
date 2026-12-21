@@ -189,6 +189,22 @@ def main():
             continue
         manifest['models'].append(entry)
     (DATA/'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
+    # Keep data/ to what the manifest uses: trunk copies the whole folder, so a
+    # left-over photo from a dropped comparison would otherwise be published.
+    used = {'manifest.json'}
+    for m in manifest['models']:
+        used.add(m['glb'][len('data/'):])
+        for c in m['comparisons']:
+            for f in (c['photo'], c['model']):
+                used.add(f[len('data/'):])
+            used.add(c['photo'][len('data/'):].replace('-photo.jpg', '-camera.json'))
+    for f in sorted(DATA.rglob('*')):
+        if f.is_file() and str(f.relative_to(DATA)) not in used:
+            f.unlink()
+            print(f'  removed unused data/{f.relative_to(DATA)}')
+    for folder in sorted(DATA.iterdir()):
+        if folder.is_dir() and not any(folder.iterdir()):
+            folder.rmdir()
     # One rebuild (and one page reload) of a running `just spot-serve`, which
     # watches the app's sources but not data/.
     (ROOT/'spot/web/index.html').touch()
