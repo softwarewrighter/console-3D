@@ -4,7 +4,7 @@
     "name": "IBM 2741 APL terminal",
     "glb": "2741/ibm2741.glb",
     "report": "2741/report.json",
-    "bytes": 1053236,
+    "bytes": 1119584,
     "ambient_occlusion": true
   },
   {

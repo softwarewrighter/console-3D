@@ -346,7 +346,14 @@ def build_2741(width, depth):
     profile('2741 low keyboard deck',-.25,.25,[(-.205,.017),(-.055,.017),(-.055,.047),(-.205,.029)],CREAM,.008)
     box('2741 rounded palm edge',(0,-.194,.025),(.53,.028,.027),CREAM,.010)
     profile('2741 nameplate shoulder',-.25,.25,[(-.058,.047),(-.042,.077),(.038,.112),(.060,.112),(-.025,.075)],CREAM,.006)
-    o=box('2741 keyboard well',(0,-.122,.043),(.354,.110,.008),BLACK,.004);o.rotation_euler.x=.12
+    # Spot-the-differences feedback 2026-12-20 ("keyboard keys differ"): the
+    # keys fill a recess just larger than the packed rows, and the tall keys
+    # at either side sit in their own slots in the light cover.
+    o=box('2741 keyboard well',(.0066,-.1075,.0445),(.333,.102,.008),BLACK,.004);o.rotation_euler.x=.12
+    o=box('2741 space bar slot',(.0046,-.1695,.0375),(.209,.025,.007),BLACK,.002);o.rotation_euler.x=.12
+    for name,x,y,w,d in [('left margin',-.1783,-.071,.023,.027),('index',-.1794,-.120,.022,.064),
+                         ('attention',.1872,-.071,.025,.027),('power rocker',.1863,-.120,.023,.064)]:
+        o=box(f'2741 {name} key slot',(x,y,.035+(y+.20)*.12+.0005),(w,d,.006),BLACK,.002);o.rotation_euler.x=.12
     mechanism(width,.080,.100,CHROME,-.06,agile=True,carrier_y=.074)
     atlas=print_material('2741 printed APL keyboard legends','2741-apl-keyboard.png',True)
     keys=json.loads((ROOT/'models/2741-keyboard.json').read_text())['keys']

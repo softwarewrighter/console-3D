@@ -1,12 +1,12 @@
 {
-  "generated_utc": "2026-12-21T03:43:09+00:00",
+  "generated_utc": "2026-12-21T04:09:00+00:00",
   "models": [
     {
       "id": "2741",
       "name": "IBM 2741 APL terminal",
       "glb": "data/2741/ibm2741.glb",
-      "glb_sha256": "bb93b6f8607a",
-      "glb_generated_utc": "2026-12-14T20:34:12.280354+00:00",
+      "glb_sha256": "bc86ee8e2951",
+      "glb_generated_utc": "2026-12-21T03:50:02.277662+00:00",
       "comparisons": [
         {
           "id": "front",

@@ -29,19 +29,7 @@ d.line([(0,0),(2047,0),(2047,63),(0,63),(0,0)],fill=(215,220,215),width=2)
 image.save(OUT/'1053-carrier-scale.png',optimize=True)
 print('Wrote deterministic print textures to '+str(OUT))
 
-image=Image.new('RGBA',(1024,1024),(0,0,0,0));d=ImageDraw.Draw(image)
-symbol=ImageFont.truetype('/usr/share/fonts/gnu-free/FreeSans.otf',34)
-italic=ImageFont.truetype('/usr/share/fonts/gnu-free/FreeSerifItalic.otf',36)
-for i,key in enumerate(json.loads((ROOT/'models/2741-keyboard.json').read_text())['keys']):
-    x=(i%8)*128+64;y=(i//8)*128+64
-    lines=key['legend'].splitlines()
-    if len(lines)==2:
-        d.text((x,y-22),lines[0],font=symbol,fill=(231,229,215,255),anchor='mm')
-        d.text((x,y+23),lines[1],font=italic,fill=(231,229,215,255),anchor='mm')
-    elif lines:
-        font=ImageFont.truetype('/usr/share/fonts/gnu-free/FreeSans.otf',23 if len(lines[0])>2 else 36)
-        d.text((x,y),lines[0],font=font,fill=(231,229,215,255),anchor='mm')
-image.save(OUT/'2741-apl-keyboard.png',optimize=True)
+import make_2741_legends; make_2741_legends.main()  # its own file: fonts for Linux or macOS
 
 image=Image.new('RGBA',(1024,1024),(0,0,0,0));d=ImageDraw.Draw(image)
 for i,key in enumerate(json.loads((ROOT/'models/5471-keyboard.json').read_text())['keys']):
