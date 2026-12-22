@@ -251,8 +251,9 @@ def main():
         if folder.is_dir() and not any(folder.iterdir()):
             folder.rmdir()
     # One rebuild (and one page reload) of a running `just spot-serve`, which
-    # watches the app's sources but not data/.
-    (ROOT/'spot/web/index.html').touch()
+    # watches the app's sources and rebuild.stamp but not data/.
+    # Real content, not a touch: the watcher has missed bare mtime changes.
+    (ROOT/'spot/web/rebuild.stamp').write_text(manifest['generated_utc']+'\n')
     print(f"Manifest: {sum(len(m['comparisons']) for m in manifest['models'])} comparisons -> {(DATA/'manifest.json').relative_to(ROOT)}")
 
 

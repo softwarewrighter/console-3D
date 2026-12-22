@@ -1,9 +1,9 @@
 # Watch only the app's own sources. data/ (photos, renders, GLBs) is copied at
-# build time; scripts/spot_render.py touches index.html once when it is done,
+# build time; scripts/spot_render.py rewrites rebuild.stamp once when it is done,
 # which rebuilds and reloads the page a single time. Watching data/ itself
 # let a burst of writes keep trunk rebuilding and reloading in a loop.
 [watch]
-watch = ["src", "index.html", "style.css", "viewer.js", "Cargo.toml", "../core/src"]
+watch = ["src", "index.html", "style.css", "viewer.js", "Cargo.toml", "../core/src", "rebuild.stamp"]
 
 # Never let the browser keep an older model, photo or manifest while reviewing.
 [serve.headers]

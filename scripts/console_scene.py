@@ -228,16 +228,17 @@ def decal(name, verts, material):
     return o
 
 
-def printed_ruler(y,z,tilt,height=.020):
+def printed_ruler(y,z,tilt,height=.020,dark=False):
     from mathutils import Matrix
     o=box('carrier scale recessed surround',(0,y+.0008,z),(.438,.004,height+.003),BLACK,.0012)
     o.rotation_euler.x=tilt
-    o=box('carrier scale metal frame',(0,y,z),(.43,.003,height),CHROME,.0006)
+    o=box('carrier scale metal frame',(0,y,z),(.43,.003,height),BLACK if dark else CHROME,.0006)
     o.rotation_euler.x=tilt
     pivot=Vector((0,y,z));rotation=Matrix.Rotation(tilt,4,'X')
     h=height/2-.0008
     verts=[pivot+rotation@Vector((x,-.0018,dz)) for x,dz in [(-.213,-h),(.213,-h),(.213,h),(-.213,h)]]
-    decal('carrier scale printed graduations',verts,print_material('black printed scale on aluminum','1053-carrier-scale.png'))
+    decal('carrier scale printed graduations',verts,print_material('white printed scale on black','1053-carrier-scale-dark.png') if dark
+          else print_material('black printed scale on aluminum','1053-carrier-scale.png'))
 
 
 def arrow_legend(name,x,y,z,tilt,direction=1,tab=False):
@@ -267,12 +268,13 @@ def build_1053(width, depth):
         return -.095+(z-.012)*(.031/.143)-.004
     yz = [(-.095, .012), (.13, .012), (.13, .145), (.115, .155), (-.064, .155)]
     cabinet=mat('1053 charcoal gray cabinet enamel',(.09,.105,.105),.18,.43)
+    end_panel=mat('1053 light gray end panel enamel',(.40,.41,.40),.10,.45)
     top_paint=mat('1053 satin gray cover ledge',(.21,.23,.22),.20,.38)
     hood_material=mat('1053 lightly smoked clear acrylic',(.60,.66,.66),0,.10,.30)
     hood_material.node_tree.nodes.get('Principled BSDF').inputs['Transmission Weight'].default_value=.90
     for side in (-1, 1):
         x0, x1 = sorted((side*.28, side*.235))
-        o=profile(f'1053 side enclosure {side}', x0, x1, yz, cabinet)
+        o=profile(f'1053 side enclosure {side}', x0, x1, yz, end_panel)
         o.data.materials.append(top_paint)
         for p in o.data.polygons:
             if p.normal.z>.4:p.material_index=1
@@ -300,11 +302,20 @@ def build_1053(width, depth):
     # no chrome surround and no legend.
     o=box('tab set clear bezel', (-.242, front_y(.090), .090), (.016, .004, .019), BLACK, .001);o.rotation_euler.x=tilt
     o=box('blue tab set clear control', (-.242, front_y(.090)-.007, .090), (.012, .012, .016), BLUE, .0012);o.rotation_euler.x=tilt
-    printed_ruler(front_y(.085),.085,tilt)
+    # Feedback 2026-12-22 ("fix more differences"): both photos show a dark
+    # scale with white marks, light gray end panels and labelled keys.
+    printed_ruler(front_y(.085),.085,tilt,dark=True)
+    labels=print_material('1053 white key labels','1053-key-labels.png',True)
     o=box('1053 three-key recessed bezel',(0,front_y(.035)-.001,.035),(.094,.005,.028),BLACK,.0015);o.rotation_euler.x=tilt
-    for name, x, glyph in [('space', -.029, '→'), ('tab', 0, '⇥'), ('return', .029, '←')]:
+    for name, x, glyph in [('tab', -.029, '⇥'), ('space', 0, '→'), ('return', .029, '←')]:
         o=box('1053 '+name+' key', (x, front_y(.035)-.006, .035), (.027, .018, .022), BLUE, .002);o.rotation_euler.x=tilt
-        arrow_legend(name+' key legend',x,front_y(.035)-.016,.035,tilt,-1 if name=='return' else 1,name=='tab')
+        from mathutils import Matrix
+        rotation=Matrix.Rotation(tilt,4,'X');cell={'tab':0,'space':1,'return':2}[name]
+        centre=Vector((x,front_y(.035)-.0153,.035))
+        verts=[centre+rotation@Vector((u,0,v)) for u,v in [(-.0115,-.0058),(.0115,-.0058),(.0115,.0058),(-.0115,.0058)]]
+        o=decal(name+' key legend',verts,labels)
+        uv=[(cell/3,.27),((cell+1)/3,.27),((cell+1)/3,.73),(cell/3,.73)]
+        for loop in o.data.loops:o.data.uv_layers.active.data[loop.index].uv=uv[loop.vertex_index]
     mechanism(width, .060, .132, BLUE,agile=True)
     # A thin, hollow formed hood with a front slope and rear paper deflector.
     cover_start = len(PARTS)
