@@ -1,6 +1,6 @@
 number = 32
 slug = "pcdual-more"
-status = "pending"
+status = "completed"
 description = """
 # Dual PC: further differences from the photos
 
@@ -8,4 +8,5 @@ Asked by the user 2026-12-22,..."""
 role = "production"
 context_files = []
 created_at = "2026-12-22T14:14:55"
-commits = []
+completed_at = "2026-12-22T14:25:10"
+commits = ["204c9168c234d82f18b2a4a51192e640e23be161"]
