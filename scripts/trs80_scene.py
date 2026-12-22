@@ -64,25 +64,54 @@ def build_trs80():
 
     # Keyboard/CPU, museum width 424 mm, depth 205 mm, rear height 85 mm.
     group=trs_group('keyboard CPU assembly');start=len(PARTS);cy=-.235
-    profile('CPU silver wedge',-.212,.212,[(cy-.1025,.012),(cy+.1025,.012),(cy+.1025,.070),(cy+.085,.070),(cy-.1025,.028)],silver,.005)
-    box('CPU lower dark seam',(0,cy,.013),(.420,.200,.008),charcoal,.003)
-    angle=math.radians(10)
-    def deck(y):return .032+(y-(cy-.1025))*math.tan(angle)
-    o=box('CPU inset black keyboard surround',(0,cy+.006,deck(cy+.006)+.001),(.385,.151,.008),charcoal,.005);o.rotation_euler.x=angle
-    # Main keyboard bed and the numeric keypad's own recessed well (binarysequence photo).
-    o=box('keyboard recessed key bed',(-.042,cy+.009,deck(cy+.009)+.006),(.280,.131,.003),dark,.002);o.rotation_euler.x=angle
-    o=box('keypad recessed key bed',(.1475,cy+.011,deck(cy+.011)+.006),(.067,.091,.003),dark,.002);o.rotation_euler.x=angle
+    # Case after the binarysequence photo: a tall front with a large rounded nose
+    # (upper shell over a lower shell, dark seam between), a narrow silver rim
+    # round a recessed black well, and a top rising gently to a flat rear strip.
+    f=cy-.1025;angle=math.radians(10)
+    def deck(y):return .036+(y-f)*math.tan(angle)
+    def top(y):return .056+(y-f-.014)*(.024/.172)
+    nose=[(f,.042),(f+.0019,.049),(f+.007,.0541),(f+.014,.056)]
+    rear=[(f,.012),(f+.205,.012),(f+.205,.072),(f+.2025,.0775),(f+.197,.080),(f+.186,.080)]
+    wy0,wy1,wx=f+.020,f+.180,.1925
+    outer=rear+[(wy1,top(wy1)),(wy0,top(wy0))]+list(reversed(nose))
+    for x0,x1 in [(-.212,-wx),(wx,.212)]:profile('CPU silver case end',x0,x1,outer,silver,.004)
+    well=rear+[(wy1,top(wy1)),(wy1,deck(wy1)-.003),(wy0,deck(wy0)-.003),(wy0,top(wy0))]+list(reversed(nose))
+    profile('CPU silver case',-wx,wx,well,silver,.002)
+    box('CPU lower dark seam',(0,cy,.031),(.4252,.2062,.0012),charcoal,0)
+    # Black well walls from the silver rim down to the well floor.
+    # A closed 1 mm ring, so recalculated normals face into the well.
+    ring=[]
+    for inset in (0,.001):
+        corners=[(-wx+inset,wy0+inset),(wx-inset,wy0+inset),(wx-inset,wy1-inset),(-wx+inset,wy1-inset)]
+        ring+=[(x,y,top(y)) for x,y in corners]+[(x,y,deck(y)+.003) for x,y in corners]
+    faces=[]
+    for i in range(4):
+        j=(i+1)%4
+        faces+=[(i,j,j+4,i+4),(8+i,8+i+4,8+j+4,8+j),(i,8+i,8+j,j),(i+4,j+4,8+j+4,8+i+4)]
+    mesh('CPU black well walls',ring,faces,charcoal)
+    def deck_box(name,x0,x1,y0,y1,top_offset,thick,material,bevel=.001):
+        y=(y0+y1)/2;o=box(name,((x0+x1)/2,y,deck(y)+top_offset-thick/2),(x1-x0,(y1-y0)/math.cos(angle),thick),material,bevel);o.rotation_euler.x=angle
+    deck_box('CPU inset black keyboard surround',-wx,wx,wy0,wy1,.005,.008,charcoal,.002)
+    # Key beds sunk below a raised plateau: the main bed is L-shaped (a step
+    # right of the space bar, under the right SHIFT); the keypad has its own.
+    deck_box('keyboard recessed key bed',-.182,.098,f+.0715,f+.168,.0055,.001,dark,0)
+    deck_box('keyboard space bar bed',-.182,.044,f+.0403,f+.0725,.0055,.001,dark,0)
+    deck_box('keypad recessed key bed',.114,.181,f+.060,f+.155,.0055,.001,dark,0)
+    for x0,x1,y0,y1 in [(-wx,-.182,wy0,wy1),(-.182,wx,wy0,f+.0403),(-.182,wx,f+.168,wy1),(.044,.098,f+.0403,f+.0715),
+                        (.098,.114,f+.0403,f+.168),(.114,.181,f+.0403,f+.060),(.114,.181,f+.155,f+.168),(.181,wx,f+.0403,f+.168)]:
+        deck_box('CPU keyboard well plateau',x0,x1,y0,y1,.010,.005,charcoal,0)
     # Stock Model I layout and legends, key by key from the photos: models/trs80-keyboard.json.
     layout=json.loads((ROOT/'models/trs80-keyboard.json').read_text())
     pitch=layout['pitch_m'];row_pitch=layout['row_pitch_m']
     for i,k in enumerate(layout['keys']):
-        x=k['col']*pitch;y=cy+.059-k['row']*row_pitch
+        x=k['col']*pitch;y=cy+.053-k['row']*row_pitch
         name=('keypad ' if k['group']=='keypad' else 'CPU ')+k['label']+' key '+str(i)
         trs_key(name,x,y,deck(y)+.008,k['width']*pitch-.002,k.get('cell'),atlas,k['ivory'])
-    # Small Radio Shack | TRS-80 | MICROCOMPUTER SYSTEM strip behind the number row.
-    trs_plate('CPU model badge',(.009,cy+.079,.0702),.110,.012,badges['cpu'],(math.radians(12),0,0))
-    cyl('CPU power LED',(.090,cy-.026,deck(cy-.026)+.0078),.0034,.002,RED,(0,-math.sin(angle),math.cos(angle)),24)
-    for i in range(38):box('CPU rear vent '+str(i),(-.142+i*.0078,cy+.091,.071),(.0021,.013,.0007),dark,.0002)
+    # Small Radio Shack | TRS-80 | MICROCOMPUTER SYSTEM strip on the rim behind the number row.
+    by=f+.184;slope=math.atan(.024/.172)
+    trs_plate('CPU model badge',(.009,by,top(by)+.0007),.110,.012,badges['cpu'],(slope,0,0))
+    cyl('CPU power LED',(.085,f+.058,deck(f+.058)+.0105),.0034,.002,RED,(0,-math.sin(angle),math.cos(angle)),24)
+    for i in range(38):box('CPU rear vent '+str(i),(-.142+i*.0078,f+.1965,.0799),(.0021,.009,.0007),dark,0)
     for x in (-.18,.18):
         for y in (cy-.07,cy+.07):cyl('CPU rubber foot',(x,y,.006),.010,.010,RUBBER,(0,0,1),20)
     # DIN sockets on the back, observed in the museum object description.
@@ -97,12 +126,17 @@ def build_trs80():
     profile('EI enclosure',-.212,.212,[(.005,.009),(.212,.009),(.212,.110),(.105,.110),(.105,.066),(.005,.066)],silver,.004)
     box('EI bottom seam',(0,.108,.012),(.420,.200,.005),charcoal,.001)
     box('EI front fascia',(0,.003,.037),(.408,.004,.047),silver,.002)
-    for x,w in [(-.154,.085),(-.021,.108)]:
-        box('EI removable connector cover',(x,-.0005,.038),(w,.003,.032),silver,.0008)
-        for side in (-1,1):box('EI cover seam',(x+side*w/2,-.002,.038),(.0007,.001,.030),charcoal,0)
+    # Front after flominator: a cover at the left, a round hole, and a central
+    # opening with the black card-edge connector inside.
+    x,w=-.155,.096
+    box('EI removable connector cover',(x,-.0005,.038),(w,.003,.032),silver,.0008)
+    for side in (-1,1):box('EI cover seam',(x+side*w/2,-.002,.038),(.0007,.001,.030),charcoal,0)
+    cyl('EI front round hole',(-.074,.0005,.032),.004,.002,dark,(0,-1,0),20)
+    box('EI front connector opening',(0,.0005,.034),(.089,.002,.025),dark,0)
+    box('EI front card edge connector',(0,-.0002,.031),(.074,.003,.013),charcoal,.0005)
+    for i in range(18):box('EI connector contact',(-.0306+i*.0036,-.0018,.031),(.0016,.0005,.004),CHROME,0)
     for i in range(32):box('EI top ventilation slot '+str(i),(-.145+i*.008,.068,.0666),(.0023,.044,.001),dark,.0003)
-    trs_plate('EI front badge',(.151,-.0005,.037),.043,.047,badges['expansion'])
-    cyl('EI connector cover screw',(-.072,-.0025,.031),.0024,.0015,CHROME,(0,-1,0),16)
+    trs_plate('EI front badge',(.148,-.0005,.037),.052,.048,badges['expansion'])
     for side in (-1,1):
         box('EI side port surround',(side*.213,.137,.055),(.002,.045,.020),charcoal,.001)
         box('EI card edge connector',(side*.214,.137,.055),(.001,.035,.005),dark,0)
@@ -133,16 +167,16 @@ def build_trs80():
     for y,w,bottom,top,r in sections[1:]:verts.extend([(-w/2+.018,y,z0+top+.0005),(w/2-.018,y,z0+top+.0005)])
     mesh('monitor recessed sloping roof insert',verts,[(2*j,2*j+1,2*j+3,2*j+2) for j in range(len(sections)-2)],roof)
     box('monitor bottom silver rail',(0,.025,z0+.013),(.388,.031,.026),silver,.004)
-    box('monitor thin upper lip',(0,.015,z0+.274),(.378,.008,.008),charcoal,.0018)
-    # Lower front speaker/vent grille. Individual recesses produce real shadows.
-    box('monitor lower fascia',(0,.008,z0+.032),(.386,.012,.046),silver,.002)
-    for i in range(37):
-        x=-.147+i*.0056
-        for zz in (.024,.036):box('monitor lower grille slot',(x,.0012,z0+zz),(.0022,.001,.009),dark,.0007)
-    # Black fascia with separate CRT opening and right badge/control column.
-    box('monitor right control fascia',(.153,.011,z0+.162),(.061,.010,.214),charcoal,.002)
-    for name,x,z,w,h in [('CRT left border',-.181,.163,.013,.218),('CRT right border',.112,.163,.018,.218),('CRT top border',-.039,.264,.282,.016),('CRT bottom border',-.039,.061,.282,.017)]:
-        box(name,(x,.009,z0+z),(w,.016,h),charcoal,.003)
+    # Front (flominator, jueden): a silver frame round one black face panel that
+    # holds the CRT and the badge column; below it a silver strip with one row of
+    # tall grille slots and the controls.
+    ring_pts=cabinet_ring(.012,.400,0,.280,.008)+cabinet_ring(.012,.374,.040,.262,.004)
+    mesh('monitor silver front frame',ring_pts,[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)],silver)
+    box('monitor lower fascia',(0,.008,z0+.020),(.386,.012,.040),silver,.002)
+    for i in range(37):box('monitor lower grille slot',(-.125+i*.0051,.0012,z0+.020),(.0022,.001,.018),dark,.0005)
+    box('monitor right control fascia',(.142,.011,z0+.151),(.084,.010,.222),charcoal,.002)
+    for name,x,z,w,h in [('CRT left border',-.1805,.151,.015,.224),('CRT right border',.098,.151,.006,.224),('CRT top border',-.039,.2595,.274,.007),('CRT bottom border',-.039,.0425,.274,.007)]:
+        box(name,(x,.009,z0+z),(w,.016,h),charcoal,.001)
     # Rounded-rectangle rings form the actual deep, sloping CRT bezel.
     def ring(w,h,y,z,r=5,n=64):
         points=[]
@@ -153,50 +187,56 @@ def build_trs80():
     n=64;outer=[]
     for i in range(n):
         a=math.tau*i/n;c=math.cos(a);ss=math.sin(a);r=max(abs(c),abs(ss))
-        outer.append((-.039+.146*c/r,.003,z0+.163+.109*ss/r))
-    inner=ring(.252,.179,.026,z0+.163,r=3.8)
+        outer.append((-.039+.135*c/r,.003,z0+.151+.108*ss/r))
+    inner=ring(.245,.200,.026,z0+.151,r=3.8)
     o=mesh('deep rounded CRT bezel',outer+inner,[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)],charcoal)
     for face in o.data.polygons:face.use_smooth=True
     # Glass rings bow forward smoothly. No emissive image: source screen is off.
-    verts=[(-.039,.009,z0+.163)];rings=12
+    verts=[(-.039,.009,z0+.151)];rings=12
     for j in range(1,rings+1):
-        t=j/rings;verts.extend(ring(.251*t,.178*t,.009+.017*t*t,z0+.163,r=3.8))
+        t=j/rings;verts.extend(ring(.244*t,.199*t,.009+.017*t*t,z0+.151,r=3.8))
     faces=[(0,1+i,1+(i+1)%n) for i in range(n)]
     for j in range(rings-1):
         a=1+j*n;b=a+n;faces.extend([(a+i,b+i,b+(i+1)%n,a+(i+1)%n) for i in range(n)])
     glass=mesh('convex smoked CRT glass',verts,faces,screen)
     for face in glass.data.polygons:face.use_smooth=True
-    trs_plate('monitor model badge',(.153,.004,z0+.187),.045,.067,badges['monitor'])
-    cyl('monitor power button bezel',(.153,.003,z0+.253),.007,.005,edge_silver,(0,-1,0),32)
-    cyl('monitor red power button',(.153,-.0002,z0+.253),.0048,.004,RED,(0,-1,0),32)
+    trs_plate('monitor model badge',(.140,.0055,z0+.160),.056,.070,badges['monitor'])
+    cyl('monitor power button bezel',(.140,.003,z0+.226),.007,.005,edge_silver,(0,-1,0),32)
+    cyl('monitor red power button',(.140,-.0002,z0+.226),.0048,.004,RED,(0,-1,0),32)
     for x in (.118,.142):
-        cyl('monitor control bezel',(x,-.0005,z0+.030),.0062,.003,CHROME,(0,-1,0),24)
-        cyl('monitor black control knob',(x,-.003,z0+.030),.0042,.007,charcoal,(0,-1,0),24)
-        box('monitor knob index',(x,-.007,z0+.032),(.0007,.0005,.003),WHITE,0)
-    cyl('monitor front video socket',(.168,-.0005,z0+.030),.0043,.004,CHROME,(0,-1,0),24)
+        cyl('monitor control bezel',(x,-.0005,z0+.020),.0062,.003,CHROME,(0,-1,0),24)
+        cyl('monitor black control knob',(x,-.003,z0+.020),.0042,.007,charcoal,(0,-1,0),24)
+        box('monitor knob index',(x,-.007,z0+.022),(.0007,.0005,.003),WHITE,0)
+    cyl('monitor front video socket',(.168,-.0005,z0+.020),.0043,.004,CHROME,(0,-1,0),24)
     for side in (-1,1):
-        for i in range(12):box('monitor side cooling slot',(side*(.1995-max(0,.15+i*.009-.180)*.033),.15+i*.009,z0+.205),(.0007,.003,.016),dark,.0003)
-    for i in range(25):box('monitor rear ventilation',( -.15+i*.012,.3105,z0+.160),(.004,.0008,.032),dark,.0003)
+        for i in range(12):box('monitor side cooling slot',(side*(.1995-max(0,.15+i*.009-.180)*.033),.15+i*.009,z0+.205),(.0007,.003,.016),dark,0)
+    for i in range(25):box('monitor rear ventilation',( -.15+i*.012,.3105,z0+.160),(.004,.0008,.032),dark,0)
     for x in (-.14,.14):box('monitor foot',(x,.09,z0-.004),(.045,.05,.010),RUBBER,.003)
     trs_own(group,start);group.location.y=-.040
 
-    # One vertically mounted 5.25-inch mini-disk beside the interface.
-    # Museum enclosure 325 x 155 x 90 mm, rotated onto its narrow side.
-    group=trs_group('mini disk drive assembly');start=len(PARTS);dx=.300;dy=.098
-    box('disk silver enclosure',(dx,dy,.084),(.090,.325,.155),silver,.002)
-    box('disk black front bezel',(dx,dy-.165,.084),(.085,.009,.150),charcoal,.002)
-    box('disk inset drive mechanism',(dx+.010,dy-.170,.105),(.053,.002,.103),dark,.001)
-    box('disk vertical media opening',(dx+.014,dy-.172,.102),(.003,.003,.096),dark,.0006)
-    for side in (-1,1):box('disk insertion guide',(dx+.014+side*.003,dy-.174,.102),(.001,.003,.094),charcoal,.0003)
-    box('disk door latch hub',(dx+.015,dy-.175,.102),(.011,.008,.013),charcoal,.001)
-    box('disk closed latch handle',(dx+.025,dy-.180,.102),(.027,.006,.007),charcoal,.001)
-    cyl('disk activity LED',(dx-.025,dy-.173,.132),.0023,.002,RED,(0,-1,0),16)
-    trs_plate('disk model badge',(dx-.020,dy-.173,.039),.033,.041,badges['disk'])
-    for i in range(9):box('disk top ventilation slot',(dx-.030+i*.0075,dy+.125,.162),(.0025,.044,.001),dark,.0004)
-    box('disk rear face',(dx,dy+.164,.084),(.085,.004,.148),charcoal,.001)
-    box('disk ribbon port',(dx,dy+.167,.085),(.050,.002,.007),dark,0)
-    for x in (dx-.030,dx+.030):
-        for y in (dy-.13,dy+.13):box('disk rubber foot',(x,y,.004),(.012,.018,.007),RUBBER,.001)
+    # Radio Shack Mini Disk drives standing upright left of the interface and
+    # monitor, as on the keypad Model I in the jueden photo (the user's machine
+    # has a 5.25-inch floppy). Museum enclosure 325 x 155 x 90 mm on its narrow
+    # side. Front from the photo: dark body with a thin bright edge, black front,
+    # full-height media slot, door recess with a vertical latch, LED top left,
+    # badge bottom left.
+    group=trs_group('mini disk drive assembly');start=len(PARTS);dy=.168
+    def mini_disk(dx):
+        box('disk dark enclosure',(dx,dy,.084),(.090,.325,.155),charcoal,.002)
+        box('disk bright front edge',(dx,dy-.1625,.084),(.0885,.004,.1535),edge_silver,0)
+        box('disk black front bezel',(dx,dy-.165,.084),(.085,.009,.150),dark,.001)
+        f=dy-.1695
+        def X(u):return dx-.0425+u*.085
+        def Z(v):return .159-v*.150
+        box('disk vertical media opening',(X(.565),f-.0003,.084),(.005,.002,.135),RUBBER,0)
+        box('disk door recess',(X(.56),f-.0004,Z(.49)),(.058,.002,.036),RUBBER,0)
+        box('disk closed latch handle',(X(.85),f-.003,Z(.465)),(.004,.006,.026),charcoal,.0008)
+        cyl('disk activity LED',(X(.30),f-.0005,Z(.23)),.0023,.002,RED,(0,-1,0),16)
+        trs_plate('disk model badge',(X(.245),f-.0008,Z(.815)),.038,.050,badges['disk'])
+        box('disk ribbon port',(dx,dy+.1630,.085),(.050,.002,.007),dark,0)
+        for x in (dx-.030,dx+.030):
+            for y in (dy-.13,dy+.13):box('disk rubber foot',(x,y,.004),(.012,.018,.007),RUBBER,0)
+    for dx in (-.272,-.367):mini_disk(dx)
     trs_own(group,start);group.location.y=-.040
 
     # Visible ribbon and two loose cable runs, following the photo, not its glare.
@@ -204,6 +244,6 @@ def build_trs80():
     verts=[]
     for x,y,z in [(-.160,-.128,.068),(-.162,-.090,.035),(-.163,-.042,.024),(-.164,-.030,.042)]:verts.extend([(x-.022,y,z),(x+.022,y,z)])
     mesh('CPU to expansion flat ribbon',verts,[(i*2,i*2+1,i*2+3,i*2+2) for i in range(3)],mat('ribbon gray PVC',(.38,.40,.39),0,.7))
-    trs_cable('monitor signal cable',[(.168,-.044,z0+.029),(.167,-.065,.085),(.148,-.075,.02),(.13,-.13,.014),(.17,-.16,.045),(.18,-.132,.043)],.0026,charcoal)
-    trs_cable('expansion to disk cable',[(.214,.097,.055),(.239,.091,.035),(.250,.18,.019),(.270,.245,.026),(.300,.227,.085)],.0035,charcoal)
+    trs_cable('monitor signal cable',[(.168,-.044,z0+.020),(.167,-.065,.085),(.148,-.075,.02),(.13,-.13,.014),(.17,-.16,.045),(.18,-.132,.043)],.0026,charcoal)
+    trs_cable('expansion to disk cable',[(-.214,.097,.055),(-.232,.110,.030),(-.240,.230,.015),(-.262,.320,.030),(-.272,.296,.085)],.0035,charcoal)
     trs_own(group,start)

@@ -64,7 +64,9 @@ def legend_cell(text, width_m, ivory):
     elif len(text) > 1:
         d.text((w / 2, CELL / 2 - 14 if not ivory else CELL / 2 - 20), text, font=font(BOLD, 26), fill=fill, anchor='mm')
     else:
-        d.text((w / 2, CELL / 2), text, font=font(BOLD, 50), fill=fill, anchor='mm')
+        # Keypad digits (and the shared slashed zero) are printed larger, as on the photo.
+        size = 72 if text.isdigit() or text == 'Ø' else 50
+        d.text((w / 2, CELL / 2), text, font=font(BOLD, size), fill=fill, anchor='mm')
     # Solid legend color everywhere, shape in alpha only: smaller PNG, no dark fringes.
     alpha = im.resize((CELL, CELL), Image.LANCZOS).getchannel('A')
     cell = Image.new('RGBA', (CELL, CELL), fill)
@@ -83,7 +85,8 @@ def legends():
         done.add(key['cell'])
         cell = legend_cell(key['legend'], key['width'] * pitch - .002, key['ivory'])
         atlas.paste(cell, ((key['cell'] % 8) * CELL, (key['cell'] // 8) * CELL))
-    atlas.save(OUT / 'trs80-key-legends.png', optimize=True)
+    # Two legend colors times alpha levels: a 32-color palette PNG keeps the GLB in budget.
+    atlas.quantize(colors=32, method=Image.Quantize.FASTOCTREE).save(OUT / 'trs80-key-legends.png', optimize=True)
 
 
 def badge_strip():
