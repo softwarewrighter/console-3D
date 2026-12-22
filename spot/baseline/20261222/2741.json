@@ -1,0 +1,8 @@
+{
+ "model": "2741",
+ "name": "IBM 2741 APL terminal",
+ "sha256": "bc86ee8e295111f3f018470f7cae9185025a0cc140321dc52390aeab45988654",
+ "glb_generated_utc": "2026-12-21T03:50:02.277662+00:00",
+ "source": "spot app manifest of 2026-12-22, the model the tester saw",
+ "feedback": "spot/feedback/20261222/"
+}

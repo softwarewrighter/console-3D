@@ -1,0 +1,8 @@
+{
+ "model": "cor24",
+ "name": "COR24-TB board",
+ "sha256": "bd1274adb1716522a4bd16dbe69dcbd5f340c566266c4d6e30561d0843c35666",
+ "glb_generated_utc": "2026-12-20T18:24:40.549157+00:00",
+ "source": "spot app manifest of 2026-12-22, the model the tester saw",
+ "feedback": "spot/feedback/20261222/"
+}

@@ -1,7 +1,7 @@
 """Blender side of the spot-the-differences renders: one GLB, one photo-matched camera.
 
 blender --background --factory-startup --python spot_render_blender.py -- GLB OUT.png JOB.json
-JOB.json: {"width", "height", "camera", "device", "samples", "hide"}. `hide` lists
+JOB.json: {"width", "height", "camera", "device", "samples", "hide", "lenient"}. `hide` lists
 named parts (glTF nodes) to leave out, with everything under them, when the
 photo shows less than the model: they are neither rendered nor framed.
 `frame` optionally lists the parts the camera frames, when merged meshes
@@ -12,6 +12,9 @@ camera is either
   orbit:     {"azimuth": deg, "elevation": deg, "lens": mm, "roll": deg,
               "fill": .85, "fill_axis": "width"|"height", "at": [u, v],
               "target": [dx,dy,dz]}
+
+  exact:     {"exact": <OUT.png.camera.json of an earlier render>}, the same
+             camera again, for the same view of another revision of the model
 
 in Blender coordinates (Z up, the model's front toward -Y). Orbit azimuth 0
 looks at the front; positive moves the camera toward the model's right-hand
@@ -44,8 +47,9 @@ def hidden(o):
             return True
         o = o.parent
     return False
+# lenient: an older revision may lack a part named for the newer one.
 missing = hide - {o.name for o in bpy.context.scene.objects}
-if missing:
+if missing and not job.get('lenient'):
     raise SystemExit(f'hide: no part named {sorted(missing)}')
 for o in bpy.context.scene.objects:
     if hidden(o):
@@ -58,7 +62,7 @@ def framed(o):
         o = o.parent
     return not frame
 missing = frame - {o.name for o in bpy.context.scene.objects}
-if missing:
+if missing and not job.get('lenient'):
     raise SystemExit(f'frame: no part named {sorted(missing)}')
 meshes = [o for o in bpy.context.scene.objects if o.type == 'MESH' and not o.hide_render and framed(o)]
 corners = [o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
@@ -83,7 +87,16 @@ cam = bpy.data.objects.new('photo match', data)
 scene.collection.objects.link(cam)
 scene.camera = cam
 
-if 'location' in spec:
+if 'exact' in spec:
+    e = spec['exact']
+    cam.location = e['position']
+    forward = (Vector(e['target'])-Vector(e['position'])).normalized()
+    right = forward.cross(Vector(e['up'])).normalized()
+    cam.rotation_euler = Matrix((right, right.cross(forward), -forward)).transposed().to_euler()
+    horizontal = 2*math.atan(math.tan(math.radians(e['fov_vertical_deg'])/2)*job['width']/job['height'])
+    data.lens = data.sensor_width/2/math.tan(horizontal/2)
+    data.shift_x, data.shift_y = e['shift']
+elif 'location' in spec:
     cam.location = spec['location']
     if 'rotation_matrix' in spec:
         cam.rotation_euler = Matrix(spec['rotation_matrix']).to_euler()
@@ -130,7 +143,9 @@ else:
 bpy.context.view_layer.update()
 rotation = cam.matrix_world.to_3x3()
 forward, up = -(rotation @ Vector((0, 0, 1))), rotation @ Vector((0, 1, 0))
-if 'location' not in spec:
+if 'exact' in spec:
+    orbit_target = Vector(spec['exact']['target'])
+elif 'location' not in spec:
     orbit_target = aim
 else:
     orbit_target = cam.location + forward*(center-cam.location).dot(forward)

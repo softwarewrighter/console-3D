@@ -1,4 +1,5 @@
 {
+ "baseline": "spot/baseline/20261222",
  "about": "Spot-the-differences comparisons: each photo of real equipment and the camera that renders our accepted model to match it. Order here is the app's order. Cameras are in Blender coordinates (Z up, the model's front toward -Y); see scripts/spot_render_blender.py. Edit, then: just spot-render.",
  "models": [
   {

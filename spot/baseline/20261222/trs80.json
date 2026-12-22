@@ -1,0 +1,8 @@
+{
+ "model": "trs80",
+ "name": "TRS-80 Model I",
+ "sha256": "ea03ae2040b380a8aacedbd7d53b92829f1f9e7298179714409a61014513ee70",
+ "glb_generated_utc": "2026-12-14T17:55:35.936922+00:00",
+ "source": "spot app manifest of 2026-12-22, the model the tester saw",
+ "feedback": "spot/feedback/20261222/"
+}

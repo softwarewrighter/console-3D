@@ -1,0 +1,8 @@
+{
+ "model": "1053",
+ "name": "IBM 1053 console printer",
+ "sha256": "618db2167b0699b9b377a1241991c901580e1be9eacfb7e93c308d08b4acb642",
+ "glb_generated_utc": "2026-12-14T20:07:17.623918+00:00",
+ "source": "spot app manifest of 2026-12-22, the model the tester saw",
+ "feedback": "spot/feedback/20261222/"
+}

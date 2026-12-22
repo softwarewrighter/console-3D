@@ -1,7 +1,8 @@
 //! Spot the differences, in the browser.
 //!
 //! One photo of real equipment beside our model rendered from a matching
-//! camera. Press on the photo to start a circle; drag to size it; describe
+//! camera: the recent revision (the one the last feedback was given on, a
+//! still) and the latest (interactive), so a fix can be judged against both. Press on the photo to start a circle; drag to size it; describe
 //! the difference. Download saves one small text file, `<timestamp>.txt`: the
 //! photo's ID and hash, the circle's center and radius, and the description,
 //! enough to redraw the circle on the same photo without sending the image.
@@ -267,7 +268,7 @@ fn App() -> Html {
     };
 
     let stroke = Circle::stroke(w, h);
-    let ring = circle.map(|c| {
+    let ring = move |circle: Option<Circle>| circle.map(|c| {
         html! {
             <>
                 <circle cx={c.x.to_string()} cy={c.y.to_string()} r={c.r.to_string()} fill="none"
@@ -313,25 +314,41 @@ fn App() -> Html {
                     placeholder="e.g. the pins should be straight, not bent, and closer to the corner" />
             </label>
             <p class="status" role="status">{ status }</p>
-            <section class="pair">
+            <section class={classes!("pair", comparison.before.is_some().then_some("three"))}>
                 <figure>
                     <figcaption>{ "Photo: circle what the model lacks or gets wrong" }</figcaption>
                     <div class="photo" style={fit(w, h)} onpointerdown={on_down} onpointermove={on_move}
                         onpointerup={on_up.clone()} onpointercancel={on_up}>
                         <img ref={photo_ref} src={comparison.photo.clone()} width={w.to_string()} height={h.to_string()}
                             alt={format!("Photo of the {}", model.name)} draggable="false" />
-                        <svg viewBox={format!("0 0 {w} {h}")} preserveAspectRatio="none" aria-hidden="true">{ for ring }</svg>
+                        <svg viewBox={format!("0 0 {w} {h}")} preserveAspectRatio="none" aria-hidden="true">{ for ring(*circle) }</svg>
                     </div>
                     { credit(comparison) }
                 </figure>
+                if let (Some(before), Some(sha)) = (&comparison.before, &model.before_sha256) {
+                    <figure>
+                        <figcaption>{ "Recent model: the revision the last feedback was given on" }</figcaption>
+                        <div class="still" style={fit(w, h)}>
+                            <img src={before.clone()} width={w.to_string()} height={h.to_string()}
+                                alt={format!("Our recent model of the {}", model.name)} draggable="false" />
+                            <svg viewBox={format!("0 0 {w} {h}")} preserveAspectRatio="none" aria-hidden="true">{ for ring(*circle) }</svg>
+                        </div>
+                        <p class="credit">{ format!("Revision {sha}{}", if *sha == model.glb_sha256 { " · unchanged since" } else { " · baseline" }) }
+                            { model.baseline.as_ref().map(|b| format!(" {b}")).unwrap_or_default() }</p>
+                    </figure>
+                }
                 <figure>
                     <figcaption>
-                        { "Our model, from a matching camera: drag to orbit, right-drag to pan, wheel to zoom " }
+                        { if comparison.before.is_some() { "Latest model: drag to orbit, right-drag to pan, wheel to zoom " }
+                          else { "Our model, from a matching camera: drag to orbit, right-drag to pan, wheel to zoom " } }
                         <button class="small" onclick={Callback::from(|_: MouseEvent| reset())}>{ "Reset view" }</button>
                     </figcaption>
-                    <ModelView glb={model.glb.clone()} poster={comparison.model.clone()} name={model.name.clone()}
-                        view={serde_json::to_string(&comparison.view).unwrap_or_default()} width={w} height={h} />
-                    <p class="credit">{ format!("Model revision {} · built {}", model.glb_sha256, model.glb_generated_utc) }</p>
+                    <div class="latest">
+                        <ModelView glb={model.glb.clone()} poster={comparison.model.clone()} name={model.name.clone()}
+                            view={serde_json::to_string(&comparison.view).unwrap_or_default()} width={w} height={h} />
+                        <svg viewBox={format!("0 0 {w} {h}")} preserveAspectRatio="none" aria-hidden="true" style={fit(w, h)}>{ for ring(*circle) }</svg>
+                    </div>
+                    <p class="credit">{ format!("Revision {} · built {}", model.glb_sha256, model.glb_generated_utc) }</p>
                 </figure>
             </section>
         </main>

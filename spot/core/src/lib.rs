@@ -24,6 +24,12 @@ pub struct Model {
     pub glb_generated_utc: String,
     /// The model itself, for the interactive viewer.
     pub glb: String,
+    /// The revision the last round of feedback was given on (the baseline
+    /// folder's model), first 12 hex digits of its SHA-256, and the folder.
+    #[serde(default)]
+    pub before_sha256: Option<String>,
+    #[serde(default)]
+    pub baseline: Option<String>,
     pub comparisons: Vec<Comparison>,
 }
 
@@ -75,6 +81,9 @@ pub struct Comparison {
     pub photo: String,
     /// Our model rendered from the matching camera, the same size.
     pub model: String,
+    /// The baseline revision from the same camera, the same size.
+    #[serde(default)]
+    pub before: Option<String>,
     pub width: u32,
     pub height: u32,
     /// The photo in the repository; the size and offset of the part shown
@@ -204,8 +213,8 @@ impl Stamp {
 
 /// The text the app downloads: which photo (its ID and the shown image's
 /// hash), the circle's center and radius in that image's pixels, and the
-/// user's note, against which model revision. Enough to redraw the circle;
-/// no image is sent.
+/// user's note, against which model revision (the latest, and the recent
+/// baseline shown beside it). Enough to redraw the circle; no image is sent.
 pub fn report(model: &Model, comparison: &Comparison, circle: Circle, stamp: Stamp, note: &str) -> String {
     // A note of several lines keeps them, each indented under `note:`.
     let note = note.trim().lines().map(str::trim_end).collect::<Vec<_>>().join("\n  ");
@@ -213,6 +222,7 @@ pub fn report(model: &Model, comparison: &Comparison, circle: Circle, stamp: Sta
         "spot the differences\n\
          saved: {stem}\n\
          model: {id} ({name}), glb sha256 {sha}\n\
+         {recent}\
          photo id: {id}/{cid} ({w} x {h} px, sha256 {psha})\n\
          circle: x {x:.0}, y {y:.0}, radius {r:.0}\n\
          note: {note}\n",
@@ -220,6 +230,10 @@ pub fn report(model: &Model, comparison: &Comparison, circle: Circle, stamp: Sta
         id = model.id,
         name = model.name,
         sha = model.glb_sha256,
+        recent = match (&model.before_sha256, &model.baseline) {
+            (Some(b), Some(folder)) => format!("recent model: baseline {folder}, glb sha256 {b}\n"),
+            _ => String::new(),
+        },
         cid = comparison.id,
         w = comparison.width,
         h = comparison.height,
@@ -240,6 +254,7 @@ mod tests {
             id: id.into(),
             photo: format!("data/m/{id}-photo.jpg"),
             model: format!("data/m/{id}-model.jpg"),
+            before: None,
             width: 1400,
             height: 1050,
             source_photo: format!("references/{id}.jpg"),
@@ -260,6 +275,8 @@ mod tests {
             glb_sha256: "abc123".into(),
             glb_generated_utc: "2026-12-14".into(),
             glb: format!("data/{id}/{id}.glb"),
+            before_sha256: None,
+            baseline: None,
             comparisons: (0..n).map(|i| comparison(&format!("c{i}"))).collect(),
         };
         Manifest { generated_utc: "now".into(), models: vec![model("a", 2), model("b", 0), model("c", 1)] }
@@ -332,6 +349,17 @@ mod tests {
         let lines = report(model, comparison, Circle { x: 1.0, y: 1.0, r: 9.0 }, stamp, "pins bent\r\ncloser to the corner\n");
         assert!(lines.ends_with("note: pins bent\n  closer to the corner\n"));
         assert_eq!(text.matches("circle").count(), 1);
+    }
+
+    #[test]
+    fn the_report_names_the_recent_baseline_beside_the_latest_model() {
+        let mut m = manifest();
+        m.models[0].before_sha256 = Some("bc86ee8e2951".into());
+        m.models[0].baseline = Some("20261222".into());
+        let (model, comparison) = m.get(Step { model: 0, comparison: 0 }).unwrap();
+        let stamp = Stamp { year: 2026, month: 12, day: 22, hour: 9, minute: 0, second: 0 };
+        let text = report(model, comparison, Circle { x: 1.0, y: 2.0, r: 9.0 }, stamp, "x");
+        assert!(text.contains("model: a (Model a), glb sha256 abc123\nrecent model: baseline 20261222, glb sha256 bc86ee8e2951\nphoto id"));
     }
 
     #[test]

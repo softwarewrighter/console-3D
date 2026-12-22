@@ -1,0 +1,8 @@
+{
+ "model": "029",
+ "name": "IBM 029 keypunch",
+ "sha256": "fd06d57cd0c738c1c142d38a07ba923dc66dae21f8354d831cfdaa861e1c18f0",
+ "glb_generated_utc": "2026-12-14T20:09:34.687169+00:00",
+ "source": "spot app manifest of 2026-12-22, the model the tester saw",
+ "feedback": "spot/feedback/20261222/"
+}

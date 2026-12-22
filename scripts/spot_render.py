@@ -12,6 +12,8 @@ that is newer, to review a revision before accepting it. Writes, under spot/web/
   <model>/<comparison>-photo.jpg   the photo, longest side at most 1400 px
   <model>/<comparison>-model.jpg   our model from the matched camera, same size
                                    (the viewer's placeholder while the GLB loads)
+  <model>/<comparison>-before.jpg  the baseline model (the revision the last round
+                                   of feedback was given on) from the same camera
   <model>/<stem>.glb               the accepted model, for the interactive viewer
   manifest.json                    the app's list, in comparisons.json order, with
                                    each matched camera in glTF coordinates (Y up)
@@ -22,7 +24,9 @@ come from there and are shown in the app), or by a `photo` path and a free-text
 bottom] as fractions of the photo keeps one machine of a larger scene; `hide`
 lists model parts the photo does not show. A model with `glb` uses that file
 (spot/external/: a sibling repository's model, provenance in the .json beside it)
-instead of work/<stem>/out/. --public leaves out every comparison
+instead of work/<stem>/out/. A top-level `baseline` folder holds <model>.glb
+for each model as the tester saw it: the app shows photo | recent | latest.
+--public leaves out every comparison
 whose photo has no established license, for a published build.
 
 and, for matching the camera, work/spot/<model>-<comparison>-check.jpg: the
@@ -99,7 +103,26 @@ def model_glb(model, candidates):
     return out
 
 
-def render(model, c, device, samples, glb):
+def blender(glb, png, job):
+    run = subprocess.run(['blender', '--background', '--factory-startup', '-noaudio', '--python-exit-code', '1',
+                          '--python', str(ROOT/'scripts/spot_render_blender.py'), '--', str(glb), str(png), str(job)],
+                         capture_output=True, text=True)
+    if run.returncode or not Path(png).is_file():
+        raise SystemExit(f"{glb.name}: Blender failed\n{run.stdout[-2000:]}\n{run.stderr[-2000:]}")
+    return Image.open(png).convert('RGBA')
+
+
+def flatten(rgba, size):
+    flat = Image.new('RGB', size, BACKGROUND)
+    flat.paste(rgba, mask=rgba.split()[3])
+    return flat
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def render(model, c, device, samples, glb, before):
     photo = open_photo(c)
     scale = min(1, LONGEST/max(photo.size))
     size = (round(photo.width*scale), round(photo.height*scale))
@@ -112,16 +135,18 @@ def render(model, c, device, samples, glb):
         job.write_text(json.dumps({'width': size[0], 'height': size[1], 'camera': camera(c), 'device': device, 'samples': samples,
                                     'hide': c.get('hide', []), 'frame': c.get('frame', [])}))
         png = Path(tmp)/'render.png'
-        run = subprocess.run(['blender', '--background', '--factory-startup', '-noaudio', '--python-exit-code', '1',
-                              '--python', str(ROOT/'scripts/spot_render_blender.py'), '--', str(glb), str(png), str(job)],
-                             capture_output=True, text=True)
-        if run.returncode or not png.is_file():
-            raise SystemExit(f"{model['id']}/{c['id']}: Blender failed\n{run.stdout[-2000:]}\n{run.stderr[-2000:]}")
-        rgba = Image.open(png).convert('RGBA')
-        (target/f"{c['id']}-camera.json").write_text(Path(str(png)+'.camera.json').read_text())
-    flat = Image.new('RGB', size, BACKGROUND)
-    flat.paste(rgba, mask=rgba.split()[3])
-    flat.save(target/f"{c['id']}-model.jpg", quality=90)
+        rgba = blender(glb, png, job)
+        cam = Path(str(png)+'.camera.json').read_text()
+        (target/f"{c['id']}-camera.json").write_text(cam)
+        flat = flatten(rgba, size)
+        flat.save(target/f"{c['id']}-model.jpg", quality=90)
+        if before and sha(before) == sha(glb):
+            flat.save(target/f"{c['id']}-before.jpg", quality=90)
+        elif before:  # the same camera, so the two revisions line up
+            job2 = Path(tmp)/'before.json'
+            job2.write_text(json.dumps({'width': size[0], 'height': size[1], 'camera': {'exact': json.loads(cam)}, 'device': device,
+                                        'samples': samples, 'hide': c.get('hide', []), 'lenient': True}))
+            flatten(blender(before, Path(tmp)/'before.png', job2), size).save(target/f"{c['id']}-before.jpg", quality=90)
     CHECK.mkdir(parents=True, exist_ok=True)
     sheet = Image.new('RGB', (size[0]*3, size[1]), 'white')
     sheet.paste(photo, (0, 0)); sheet.paste(flat, (size[0], 0)); sheet.paste(Image.blend(photo, flat, .5), (size[0]*2, 0))
@@ -154,9 +179,11 @@ def main():
     p.add_argument('only', nargs='*')
     a = p.parse_args()
     spec = json.loads((ROOT/'spot/comparisons.json').read_text())
+    baseline = ROOT/spec['baseline'] if 'baseline' in spec else None
     manifest = {'generated_utc': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'models': []}
     for model in spec['models']:
         glb = model_glb(model, a.candidates)
+        before = baseline/f"{model['id']}.glb" if baseline and (baseline/f"{model['id']}.glb").is_file() else None
         if not glb.is_file():
             print(f"  skip {model['id']}: no {glb.relative_to(ROOT)}")
             continue
@@ -167,19 +194,22 @@ def main():
             print(f"  {model['id']}: candidate {glb.parent.name}")
         entry = {'id': model['id'], 'name': model['name'], 'glb': f"data/{model['id']}/{glb.name}",
                  'glb_sha256': hashlib.sha256(glb.read_bytes()).hexdigest()[:12],
-                 'glb_generated_utc': report.get('generated_utc', ''), 'comparisons': []}
+                 'glb_generated_utc': report.get('generated_utc', ''),
+                 'before_sha256': sha(before)[:12] if before else None,
+                 'baseline': baseline.name if before else None, 'comparisons': []}
         for c in model['comparisons']:
             path, attribution = source(c)
             if a.public and not attribution:
                 continue
             wanted = not a.only or model['id'] in a.only or f"{model['id']}/{c['id']}" in a.only
-            files = [DATA/model['id']/f"{c['id']}-{k}" for k in ('photo.jpg', 'model.jpg', 'camera.json')]
+            files = [DATA/model['id']/f"{c['id']}-{k}" for k in ('photo.jpg', 'model.jpg', 'camera.json')+(('before.jpg',) if before else ())]
             if wanted or not all(f.is_file() for f in files):
-                render(model, c, a.device, a.samples, glb)
+                render(model, c, a.device, a.samples, glb, before)
             w, h = Image.open(files[0]).size
             x0, y0, x1, y1 = crop_box(c, Image.open(path).size)
             entry['comparisons'].append({'id': c['id'], 'photo': f"data/{model['id']}/{c['id']}-photo.jpg",
-                                         'model': f"data/{model['id']}/{c['id']}-model.jpg", 'width': w, 'height': h,
+                                         'model': f"data/{model['id']}/{c['id']}-model.jpg",
+                                         'before': f"data/{model['id']}/{c['id']}-before.jpg" if before else None, 'width': w, 'height': h,
                                          'source_photo': str(path.relative_to(ROOT)), 'source_size': [x1-x0, y1-y0], 'source_offset': [x0, y0],
                                          'photo_sha256': hashlib.sha256(files[0].read_bytes()).hexdigest()[:12],
                                          'source_slug': c.get('source', ''),
@@ -195,8 +225,9 @@ def main():
     for m in manifest['models']:
         used.add(m['glb'][len('data/'):])
         for c in m['comparisons']:
-            for f in (c['photo'], c['model']):
-                used.add(f[len('data/'):])
+            for f in (c['photo'], c['model'], c['before']):
+                if f:
+                    used.add(f[len('data/'):])
             used.add(c['photo'][len('data/'):].replace('-photo.jpg', '-camera.json'))
     for f in sorted(DATA.rglob('*')):
         if f.is_file() and str(f.relative_to(DATA)) not in used:

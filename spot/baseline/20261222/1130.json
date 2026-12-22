@@ -1,0 +1,8 @@
+{
+ "model": "1130",
+ "name": "IBM 1130 computing system",
+ "sha256": "fd712aa35a47bdc71a62bd01a68980a42f725fd3db58c0ffce5b6473f404cefc",
+ "glb_generated_utc": "2026-10-31T14:57:13+00:00",
+ "source": "spot app manifest of 2026-12-22, the model the tester saw",
+ "feedback": "spot/feedback/20261222/"
+}

@@ -1,0 +1,8 @@
+{
+ "model": "3279",
+ "name": "IBM 3279 graphics terminal",
+ "sha256": "32704ce80438c2ce11bd1cdd9a2aec2ed38dde9c58adfce37db311194b1ceb20",
+ "glb_generated_utc": "2026-12-20T17:37:41.747998+00:00",
+ "source": "spot app manifest of 2026-12-22, the model the tester saw",
+ "feedback": "spot/feedback/20261222/"
+}
