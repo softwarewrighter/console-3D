@@ -306,9 +306,9 @@
       "video monitor assembly"
      ],
      "camera": {
-      "azimuth": 25,
-      "elevation": 35,
-      "lens": 50,
+      "azimuth": 33,
+      "elevation": 36,
+      "lens": 42,
       "fill": 0.95,
       "at": [
        0.5,

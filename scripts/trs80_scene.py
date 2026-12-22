@@ -42,6 +42,7 @@ def trs_key(name,x,y,z,width,legend,atlas,ivory=False):
     faces.extend([(8+i,8+(i+1)%4,12) for i in range(4)])
     angle=math.radians(10);rot=Matrix.Rotation(angle,4,'X');center=Vector((x,y,z))
     o=mesh(name,[center+rot@Vector(v) for v in verts],faces,WHITE if ivory else bpy.data.materials['TRS-80 black keycaps'],.0005);o['keycap']=True
+    if legend is None:return
     w=width-.004;d=depth-.004
     o=decal(name+' legend',[center+rot@Vector(v) for v in [(-w/2,-d/2,h+.00015),(w/2,-d/2,h+.00015),(w/2,d/2,h+.00015),(-w/2,d/2,h+.00015)]],atlas)
     layer=o.data.uv_layers.active;col=legend%8;row=legend//8
@@ -68,20 +69,19 @@ def build_trs80():
     angle=math.radians(10)
     def deck(y):return .032+(y-(cy-.1025))*math.tan(angle)
     o=box('CPU inset black keyboard surround',(0,cy+.006,deck(cy+.006)+.001),(.385,.151,.008),charcoal,.005);o.rotation_euler.x=angle
-    o=box('keyboard recessed key bed',(-.047,cy+.009,deck(cy+.009)+.006),(.282,.131,.003),dark,.002);o.rotation_euler.x=angle
-    rows=[list('1234567890')+[': *','- =','BREAK'],list('QWERTYUIOP')+['@','↑','↓'],list('ASDFGHJKL')+['; +','ENTER'],['SHIFT']+list('ZXCVBNM')+[', <','. >','/ ?','SHIFT'],['←','SPACE','→']]
-    index=0
-    for row,labels in enumerate(rows):
-        y=cy+.059-row*.024
-        if row==4:
-            layout=[(-.162,.024),(-.065,.145),(.043,.024)]
-        else:layout=[(-.173+j*.019+(0 if row<2 else .004 if row==2 else 0),.017 if label not in ('SHIFT','ENTER') else .020) for j,label in enumerate(labels)]
-        for (x,w),label in zip(layout,labels):
-            trs_key('CPU '+label+' key '+str(index),x+(.009 if label=='ENTER' else 0),y,deck(y)+.008,.033 if label=='ENTER' else w,index,atlas,label=='ENTER');index+=1
-    # The separate CLEAR key is above the contrasting ENTER key.
-    trs_key('CPU CLEAR key',.076,cy+.017,deck(cy+.017)+.008,.017,52,atlas)
-    trs_plate('CPU model badge',(.153,cy+.006,deck(cy+.006)+.008),.059,.074,badges['cpu'],(angle,0,0))
-    cyl('CPU power LED',(.122,cy-.050,deck(cy-.050)+.006),.0034,.002,RED,(0,-math.sin(angle),math.cos(angle)),24)
+    # Main keyboard bed and the numeric keypad's own recessed well (binarysequence photo).
+    o=box('keyboard recessed key bed',(-.042,cy+.009,deck(cy+.009)+.006),(.280,.131,.003),dark,.002);o.rotation_euler.x=angle
+    o=box('keypad recessed key bed',(.1475,cy+.011,deck(cy+.011)+.006),(.067,.091,.003),dark,.002);o.rotation_euler.x=angle
+    # Stock Model I layout and legends, key by key from the photos: models/trs80-keyboard.json.
+    layout=json.loads((ROOT/'models/trs80-keyboard.json').read_text())
+    pitch=layout['pitch_m'];row_pitch=layout['row_pitch_m']
+    for i,k in enumerate(layout['keys']):
+        x=k['col']*pitch;y=cy+.059-k['row']*row_pitch
+        name=('keypad ' if k['group']=='keypad' else 'CPU ')+k['label']+' key '+str(i)
+        trs_key(name,x,y,deck(y)+.008,k['width']*pitch-.002,k.get('cell'),atlas,k['ivory'])
+    # Small Radio Shack | TRS-80 | MICROCOMPUTER SYSTEM strip behind the number row.
+    trs_plate('CPU model badge',(.009,cy+.079,.0702),.110,.012,badges['cpu'],(math.radians(12),0,0))
+    cyl('CPU power LED',(.090,cy-.026,deck(cy-.026)+.0078),.0034,.002,RED,(0,-math.sin(angle),math.cos(angle)),24)
     for i in range(38):box('CPU rear vent '+str(i),(-.142+i*.0078,cy+.091,.071),(.0021,.013,.0007),dark,.0002)
     for x in (-.18,.18):
         for y in (cy-.07,cy+.07):cyl('CPU rubber foot',(x,y,.006),.010,.010,RUBBER,(0,0,1),20)
