@@ -15,6 +15,7 @@ that is newer, to review a revision before accepting it. Writes, under spot/web/
   <model>/<comparison>-before.jpg  the baseline model (the revision the last round
                                    of feedback was given on) from the same camera
   <model>/<stem>.glb               the accepted model, for the interactive viewer
+  <model>/prior-<stem>.glb         the baseline model, interactive beside it
   manifest.json                    the app's list, in comparisons.json order, with
                                    each matched camera in glTF coordinates (Y up)
 A comparison names its photo either by `source`, a slug in the licensed photo
@@ -192,7 +193,10 @@ def main():
         shutil.copyfile(glb, DATA/model['id']/glb.name)
         if glb.parent.name.startswith('candidate-'):
             print(f"  {model['id']}: candidate {glb.parent.name}")
+        if before:  # the prior revision, interactive beside the latest
+            shutil.copyfile(before, DATA/model['id']/f'prior-{glb.name}')
         entry = {'id': model['id'], 'name': model['name'], 'glb': f"data/{model['id']}/{glb.name}",
+                 'before_glb': f"data/{model['id']}/prior-{glb.name}" if before else None,
                  'glb_sha256': hashlib.sha256(glb.read_bytes()).hexdigest()[:12],
                  'glb_generated_utc': report.get('generated_utc', ''),
                  'before_sha256': sha(before)[:12] if before else None,
@@ -224,6 +228,8 @@ def main():
     used = {'manifest.json'}
     for m in manifest['models']:
         used.add(m['glb'][len('data/'):])
+        if m['before_glb']:
+            used.add(m['before_glb'][len('data/'):])
         for c in m['comparisons']:
             for f in (c['photo'], c['model'], c['before']):
                 if f:

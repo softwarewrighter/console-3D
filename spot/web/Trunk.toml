@@ -4,3 +4,9 @@
 # let a burst of writes keep trunk rebuilding and reloading in a loop.
 [watch]
 watch = ["src", "index.html", "style.css", "viewer.js", "Cargo.toml", "../core/src"]
+
+# Never let the browser keep an older model, photo or manifest while reviewing.
+[serve.headers]
+"Cache-Control" = "no-store, no-cache, must-revalidate, max-age=0"
+"Pragma" = "no-cache"
+"Expires" = "0"

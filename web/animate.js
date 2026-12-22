@@ -64,6 +64,7 @@ async function loadModel(model){
  const response=await fetch(`${model}/mechanism.json`,{cache:'no-store'});if(!response.ok)throw new Error('Mechanism rig is not built for '+model);
  const config=await response.json(),gltf=await new GLTFLoader().loadAsync(`${model}/ibm${model}.glb`);
  if(token!==generation){free(gltf.scene);return;}
+ gltf.scene.traverse(o=>{if(o.userData.hidden)o.visible=false;});// optional parts shipped hidden, such as loaded paper
  const nodes=Object.fromEntries(Object.entries(config.nodes).map(([role,name])=>[role,gltf.scene.getObjectByName(name)]));
  if(Object.values(nodes).some(node=>!node)){free(gltf.scene);throw new Error('Missing mechanism pivot');}
  // Animation prioritizes responsive motion: textured diffuse shading avoids the

@@ -43,12 +43,12 @@ repository's. A comparison may still name a `photo` and free-text `credit`
 for local review; `spot_render.py --public` leaves those out of a published
 build.
 
-## Recent and latest
+## Latest and prior
 
 `spot/comparisons.json` names a `baseline` folder (now `spot/baseline/20261222/`)
 holding each model as it was when the last round of feedback was written. The app
-shows three panes: the photo, that recent model (a still from the same camera)
-and the latest model (interactive), with the circle drawn on all three. The
+shows three panes: the photo, the latest model (interactive) and that prior
+model (a still from the same camera), with the circle drawn on all three. The
 downloaded text names both revisions. `scripts/spot_feedback_crop.py` makes the
 same three-way crop around a saved note's circle for review. A new round of
 feedback starts a new baseline folder.

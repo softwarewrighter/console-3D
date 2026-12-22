@@ -2,8 +2,8 @@
 # requires-python = ">=3.11"
 # dependencies = ["pillow"]
 # ///
-"""Crop a spot-the-differences note: the photo, the recent model (the baseline
-the note was written on) and the latest model, side by side around the circle,
+"""Crop a spot-the-differences note: the photo, the latest model and the prior model (the baseline
+the note was written on), side by side around the circle,
 with the circle drawn on each.
 
   uv run scripts/spot_feedback_crop.py spot/feedback/20261222/20261222-115245.txt
@@ -37,7 +37,7 @@ def main():
         pad = max(r*1.6, 120)
         box = (int(max(x-pad, 0)), int(max(y-pad, 0)), int(x+pad), int(y+pad))
         tiles = []
-        for kind in [k for k in ('photo', 'before', 'model') if (data/f'{photo}-{k}.jpg').is_file()]:
+        for kind in [k for k in ('photo', 'model', 'before') if (data/f'{photo}-{k}.jpg').is_file()]:
             im = Image.open(data/f'{photo}-{kind}.jpg').convert('RGB')
             ImageDraw.Draw(im).ellipse((x-r, y-r, x+r, y+r), outline=(255, 40, 40), width=3)
             tiles.append(im.crop((box[0], box[1], min(box[2], im.width), min(box[3], im.height))))

@@ -373,6 +373,11 @@ def build_2741(width, depth):
         verts.extend([(-.193,y,z),(.193,y,z)])
     sheet=mesh('2741 loaded paper sheet',verts,[(i*2,i*2+1,i*2+3,i*2+2) for i in range(8)],paper)
     solid=sheet.modifiers.new('paper thickness','SOLIDIFY');solid.thickness=.00018
+    # Spot-the-differences feedback 2026-12-22 ("remove paper"): the photo shows
+    # the bare platen. The sheet stays a named node for viewers that print on
+    # it (sw-apl) but is hidden by default: glTF extras {"hidden": true}, which
+    # every viewer here honours; it is also left out of the AO bake.
+    sheet['hidden']=True
     for x in (-.22,.22):
         for y in (-.16,.16):
             cyl(f'2741 rubber foot {x} {y}', (x,y,.004), .014,.008,RUBBER,(0,0,1))
@@ -461,6 +466,8 @@ def compact_1053(root):
             key='data bit '+match.group(1)+' actuator'
         elif o.get('assembly')=='removable printer hood':
             key='removable acrylic hood'
+        elif o.get('hidden'):
+            key=o.name
         elif o.name.startswith('platen knob '):
             key=' '.join(o.name.split()[:3])
         elif any(token in o.name for token in ('space key','tab key','return key')):
@@ -567,7 +574,7 @@ def bake_ao(stem, hardware, bounds):
     decals = sorted(m.name for m in materials if m.name not in clear
                     and any(n.type == 'TEX_IMAGE' for n in m.node_tree.nodes) and areas.get(m.name, 0) < decal_share*total)
     carrier = bpy.data.objects.get('selectric_carrier')
-    hidden = [o for o in hardware if o.material_slots and all(s.material and s.material.name in clear for s in o.material_slots)]
+    hidden = [o for o in hardware if o.get('hidden') or (o.material_slots and all(s.material and s.material.name in clear for s in o.material_slots))]
     moving = [o for o in hardware if carrier and o in carrier.children_recursive and o not in hidden]
     static = [o for o in hardware if o not in moving and o not in hidden]
     for o in hardware:

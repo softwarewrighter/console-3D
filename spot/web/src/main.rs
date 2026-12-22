@@ -1,8 +1,9 @@
 //! Spot the differences, in the browser.
 //!
 //! One photo of real equipment beside our model rendered from a matching
-//! camera: the recent revision (the one the last feedback was given on, a
-//! still) and the latest (interactive), so a fix can be judged against both. Press on the photo to start a circle; drag to size it; describe
+//! camera: the latest revision (interactive, with fixes) and, right of it, the
+//! prior revision the last feedback was given on, also interactive; the two
+//! views orbit together. Press on the photo to start a circle; drag to size it; describe
 //! the difference. Download saves one small text file, `<timestamp>.txt`: the
 //! photo's ID and hash, the circle's center and radius, and the description,
 //! enough to redraw the circle on the same photo without sending the image.
@@ -22,6 +23,20 @@ use yew::prelude::*;
 
 const RING: &str = "#ff2d2d";
 
+thread_local! {
+    /// When this page loaded, epoch milliseconds: added to every data URL.
+    static LOADED_MS: u64 = js_sys::Date::now() as u64;
+}
+
+/// `url?v=<revision>&ts=<epoch-ms>`. A file keeps its name across revisions
+/// (`ibm2741.glb`), so a browser or proxy cache could show an older model or
+/// photo; the revision and the page-load time make each URL new. (The local
+/// server also sends no-cache headers, spot/web/Trunk.toml.)
+fn fresh(url: &str, revision: &str) -> String {
+    let ts = LOADED_MS.with(|t| *t);
+    format!("{url}?v={revision}&ts={ts}")
+}
+
 // The interactive model view (viewer.js, three.js).
 #[wasm_bindgen(module = "/viewer.js")]
 extern "C" {
@@ -33,7 +48,7 @@ async fn load_manifest() -> Result<Manifest, String> {
     let window = web_sys::window().ok_or("no window")?;
     let init = RequestInit::new();
     init.set_cache(RequestCache::NoStore);
-    let request = Request::new_with_str_and_init("data/manifest.json", &init).map_err(js)?;
+    let request = Request::new_with_str_and_init(&fresh("data/manifest.json", "0"), &init).map_err(js)?;
     let response: Response = JsFuture::from(window.fetch_with_request(&request)).await.map_err(js)?.unchecked_into();
     if !response.ok() {
         return Err(format!("data/manifest.json: HTTP {} (run just spot-render)", response.status()));
@@ -101,7 +116,8 @@ struct ModelViewProps {
     height: u32,
 }
 
-/// Our model in three.js (viewer.js), opening at the photo's camera.
+/// Our model in three.js (viewer.js), opening at the photo's camera. The GLB
+/// and poster URLs come from [`fresh`].
 #[function_component]
 fn ModelView(p: &ModelViewProps) -> Html {
     let canvas_ref = use_node_ref();
@@ -319,37 +335,38 @@ fn App() -> Html {
                     <figcaption>{ "Photo: circle what the model lacks or gets wrong" }</figcaption>
                     <div class="photo" style={fit(w, h)} onpointerdown={on_down} onpointermove={on_move}
                         onpointerup={on_up.clone()} onpointercancel={on_up}>
-                        <img ref={photo_ref} src={comparison.photo.clone()} width={w.to_string()} height={h.to_string()}
+                        <img ref={photo_ref} src={fresh(&comparison.photo, &comparison.photo_sha256)} width={w.to_string()} height={h.to_string()}
                             alt={format!("Photo of the {}", model.name)} draggable="false" />
                         <svg viewBox={format!("0 0 {w} {h}")} preserveAspectRatio="none" aria-hidden="true">{ for ring(*circle) }</svg>
                     </div>
                     { credit(comparison) }
                 </figure>
-                if let (Some(before), Some(sha)) = (&comparison.before, &model.before_sha256) {
-                    <figure>
-                        <figcaption>{ "Recent model: the revision the last feedback was given on" }</figcaption>
-                        <div class="still" style={fit(w, h)}>
-                            <img src={before.clone()} width={w.to_string()} height={h.to_string()}
-                                alt={format!("Our recent model of the {}", model.name)} draggable="false" />
-                            <svg viewBox={format!("0 0 {w} {h}")} preserveAspectRatio="none" aria-hidden="true">{ for ring(*circle) }</svg>
-                        </div>
-                        <p class="credit">{ format!("Revision {sha}{}", if *sha == model.glb_sha256 { " · unchanged since" } else { " · baseline" }) }
-                            { model.baseline.as_ref().map(|b| format!(" {b}")).unwrap_or_default() }</p>
-                    </figure>
-                }
                 <figure>
                     <figcaption>
-                        { if comparison.before.is_some() { "Latest model: drag to orbit, right-drag to pan, wheel to zoom " }
+                        { if comparison.before.is_some() { "Latest model, with fixes: drag to orbit, right-drag to pan, wheel to zoom " }
                           else { "Our model, from a matching camera: drag to orbit, right-drag to pan, wheel to zoom " } }
                         <button class="small" onclick={Callback::from(|_: MouseEvent| reset())}>{ "Reset view" }</button>
                     </figcaption>
                     <div class="latest">
-                        <ModelView glb={model.glb.clone()} poster={comparison.model.clone()} name={model.name.clone()}
+                        <ModelView glb={fresh(&model.glb, &model.glb_sha256)} poster={fresh(&comparison.model, &model.glb_sha256)} name={model.name.clone()}
                             view={serde_json::to_string(&comparison.view).unwrap_or_default()} width={w} height={h} />
                         <svg viewBox={format!("0 0 {w} {h}")} preserveAspectRatio="none" aria-hidden="true" style={fit(w, h)}>{ for ring(*circle) }</svg>
                     </div>
                     <p class="credit">{ format!("Revision {} · built {}", model.glb_sha256, model.glb_generated_utc) }</p>
                 </figure>
+                if let (Some(before), Some(sha)) = (&comparison.before, &model.before_sha256) {
+                    <figure>
+                        <figcaption>{ "Prior model: the version you gave feedback on (moves with the latest)" }</figcaption>
+                        <div class="latest">
+                            <ModelView glb={fresh(model.before_glb.as_deref().unwrap_or_default(), sha)} poster={fresh(before, sha)}
+                                name={format!("{} (prior)", model.name)}
+                                view={serde_json::to_string(&comparison.view).unwrap_or_default()} width={w} height={h} />
+                            <svg viewBox={format!("0 0 {w} {h}")} preserveAspectRatio="none" aria-hidden="true" style={fit(w, h)}>{ for ring(*circle) }</svg>
+                        </div>
+                        <p class="credit">{ format!("Revision {sha}{}", if *sha == model.glb_sha256 { " · unchanged since" } else { " · baseline" }) }
+                            { model.baseline.as_ref().map(|b| format!(" {b}")).unwrap_or_default() }</p>
+                    </figure>
+                }
             </section>
         </main>
         { footer() }

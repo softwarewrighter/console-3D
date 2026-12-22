@@ -28,6 +28,9 @@ pub struct Model {
     /// folder's model), first 12 hex digits of its SHA-256, and the folder.
     #[serde(default)]
     pub before_sha256: Option<String>,
+    /// That baseline model, for a second interactive view.
+    #[serde(default)]
+    pub before_glb: Option<String>,
     #[serde(default)]
     pub baseline: Option<String>,
     pub comparisons: Vec<Comparison>,
@@ -213,7 +216,7 @@ impl Stamp {
 
 /// The text the app downloads: which photo (its ID and the shown image's
 /// hash), the circle's center and radius in that image's pixels, and the
-/// user's note, against which model revision (the latest, and the recent
+/// user's note, against which model revision (the latest, and the prior
 /// baseline shown beside it). Enough to redraw the circle; no image is sent.
 pub fn report(model: &Model, comparison: &Comparison, circle: Circle, stamp: Stamp, note: &str) -> String {
     // A note of several lines keeps them, each indented under `note:`.
@@ -231,7 +234,7 @@ pub fn report(model: &Model, comparison: &Comparison, circle: Circle, stamp: Sta
         name = model.name,
         sha = model.glb_sha256,
         recent = match (&model.before_sha256, &model.baseline) {
-            (Some(b), Some(folder)) => format!("recent model: baseline {folder}, glb sha256 {b}\n"),
+            (Some(b), Some(folder)) => format!("prior model: baseline {folder}, glb sha256 {b}\n"),
             _ => String::new(),
         },
         cid = comparison.id,
@@ -276,6 +279,7 @@ mod tests {
             glb_generated_utc: "2026-12-14".into(),
             glb: format!("data/{id}/{id}.glb"),
             before_sha256: None,
+            before_glb: None,
             baseline: None,
             comparisons: (0..n).map(|i| comparison(&format!("c{i}"))).collect(),
         };
@@ -352,14 +356,14 @@ mod tests {
     }
 
     #[test]
-    fn the_report_names_the_recent_baseline_beside_the_latest_model() {
+    fn the_report_names_the_prior_baseline_beside_the_latest_model() {
         let mut m = manifest();
         m.models[0].before_sha256 = Some("bc86ee8e2951".into());
         m.models[0].baseline = Some("20261222".into());
         let (model, comparison) = m.get(Step { model: 0, comparison: 0 }).unwrap();
         let stamp = Stamp { year: 2026, month: 12, day: 22, hour: 9, minute: 0, second: 0 };
         let text = report(model, comparison, Circle { x: 1.0, y: 2.0, r: 9.0 }, stamp, "x");
-        assert!(text.contains("model: a (Model a), glb sha256 abc123\nrecent model: baseline 20261222, glb sha256 bc86ee8e2951\nphoto id"));
+        assert!(text.contains("model: a (Model a), glb sha256 abc123\nprior model: baseline 20261222, glb sha256 bc86ee8e2951\nphoto id"));
     }
 
     #[test]

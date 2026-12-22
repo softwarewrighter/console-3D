@@ -52,7 +52,8 @@ missing = hide - {o.name for o in bpy.context.scene.objects}
 if missing and not job.get('lenient'):
     raise SystemExit(f'hide: no part named {sorted(missing)}')
 for o in bpy.context.scene.objects:
-    if hidden(o):
+    # glTF extras {"hidden": true} (optional parts such as loaded paper) import as a custom property.
+    if hidden(o) or o.get('hidden'):
         o.hide_render = True
 frame = set(job.get('frame', []))
 def framed(o):
