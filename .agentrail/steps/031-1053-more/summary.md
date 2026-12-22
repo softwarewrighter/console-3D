@@ -1,0 +1,1 @@
+Dark scale with white marks, light gray end panels, TAB/SPACE/RETURN labels.
