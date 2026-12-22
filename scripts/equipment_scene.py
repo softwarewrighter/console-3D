@@ -23,54 +23,77 @@ def build_3279():
     EQ_ROOT=bpy.data.objects['IBM 3279 graphics workstation']
     beige=mat('3279 textured warm beige',(.53,.50,.43),.04,.58);dark=mat('3279 charcoal bezel',(.010,.012,.014),.03,.5)
     keywhite=mat('3279 ivory keys',(.74,.72,.64),0,.43);keyblack=mat('3279 dark keys',(.014,.017,.019),.02,.4)
-    chart=print_material('3279 graphics screen','3279-area-chart.png');p=chart.node_tree.nodes.get('Principled BSDF');tex=next(n for n in chart.node_tree.nodes if n.type=='TEX_IMAGE');chart.node_tree.links.new(tex.outputs['Color'],p.inputs['Emission Color']);p.inputs['Emission Strength'].default_value=.35;p.inputs['Roughness'].default_value=.28;p.inputs['Coat Weight'].default_value=.30
+    # Blank screen (spot feedback 2026-12-22, user decision): dark, slightly
+    # glossy, non-emissive glass. The CRT mesh, its name, its material name and
+    # its UVs are kept so a viewer can texture the screen at run time.
+    glass=mat('3279 graphics screen',(.016,.020,.022),0,.16);glass.node_tree.nodes.get('Principled BSDF').inputs['Coat Weight'].default_value=.35
     badge=print_material('3279 IBM badge','3279-badge.png')
+    # Spot feedback 2026-12-22 (notes 114539, 114719, 115149): the front is
+    # wider and lower than before, 1.43:1 as measured on the frontal rcsri
+    # photo, and the monitor sits low on a short base set back under it.
+    # W x H is the dark front; top is its upper edge; controls are placed from
+    # the bezel edges as measured on that photo.
+    W,H,zc=.528,.370,.262;top=zc+H/2;sz=zc-.006
     g=eq_group('3279 display cabinet');start=len(PARTS)
-    sections=[(-.040,.460,.420,.330,.022),(-.012,.462,.422,.330,.025),(.255,.450,.405,.327,.042),(.420,.415,.355,.315,.046)];n=24
+    sections=[(-.040,W+.004,H+.004,zc,.022),(-.012,W+.006,H+.006,zc,.025),(.255,W-.008,H-.010,zc-.003,.042),(.420,W-.048,H-.055,zc-.013,.046)];n=24
     verts=[v for y,w,h,z,r in sections for v in pc_round_ring(w,h,y,z,r)]
     faces=[(j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i) for j in range(3) for i in range(n)]+[tuple(range(72,96))]
     o=mesh('3279 deep rounded beige cabinet',verts,faces,beige)
     for f in o.data.polygons:f.use_smooth=True
-    outer=pc_round_ring(.458,.416,-.046,.330,.022);inner=pc_round_ring(.328,.306,-.047,.330,.014)
+    outer=pc_round_ring(W,H,-.046,zc,.022);inner=pc_round_ring(.365,.258,-.047,sz,.020)
     mesh('3279 dark front surround',outer+inner,[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)],dark)
-    back=pc_round_ring(.296,.267,-.023,.330,.018)
+    back=pc_round_ring(.334,.248,-.023,sz,.018)
     o=mesh('3279 sculpted inner bezel',inner+back,[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)],dark)
     for f in o.data.polygons:f.use_smooth=True
     verts=[];uv=[];nx=28;nz=24
     for j in range(nz+1):
         v=j/nz
         for i in range(nx+1):
-            u=i/nx;x=(u-.5)*.295;z=(v-.5)*.266
-            verts.append((x,-.024-.007*(1-(2*u-1)**2)*(1-(2*v-1)**2),.330+z));uv.append((u,v))
-    o=mesh('3279 convex color CRT',verts,[(j*(nx+1)+i,j*(nx+1)+i+1,(j+1)*(nx+1)+i+1,(j+1)*(nx+1)+i) for j in range(nz) for i in range(nx)],chart);layer=o.data.uv_layers.new()
+            u=i/nx;x=(u-.5)*.332;z=(v-.5)*.246
+            verts.append((x,-.024-.007*(1-(2*u-1)**2)*(1-(2*v-1)**2),sz+z));uv.append((u,v))
+    o=mesh('3279 convex color CRT',verts,[(j*(nx+1)+i,j*(nx+1)+i+1,(j+1)*(nx+1)+i+1,(j+1)*(nx+1)+i) for j in range(nz) for i in range(nx)],glass);layer=o.data.uv_layers.new()
     for loop in o.data.loops:layer.data[loop.index].uv=uv[loop.vertex_index]
     for f in o.data.polygons:f.use_smooth=True
-    pc_plate('3279 IBM bezel badge',(0,-.048,.518),.027,.018,badge)
-    box('3279 red power rocker bezel',(-.201,-.049,.202),(.022,.005,.054),keyblack,.003)
-    box('3279 red power rocker',(-.201,-.053,.202),(.014,.006,.039),RED,.002)
-    text('3279 power I','I',(-.201,-.057,.214),.010,WHITE);text('3279 power O','O',(-.201,-.057,.191),.009,WHITE)
-    box('3279 upper right control recess',(.196,-.049,.416),(.026,.004,.118),keyblack,.003)
+    pc_plate('3279 IBM bezel badge',(0,-.048,top-.037),.029,.019,badge)
+    # Lower ID plate under the screen (model / serial labels in the photos).
+    box('3279 lower ID plate recess',(0,-.048,top-.344),(.032,.004,.026),keyblack,.001)
+    idgray=mat('3279 ID label',(.20,.20,.19),0,.5)
+    for i,z in enumerate((top-.337,top-.345,top-.353)):box('3279 lower ID label',(0,-.0505,z),(.026 if i!=1 else .020,.001,.0055),WHITE if i==1 else idgray,0)
+    # Note 115245: status lamps upper left, in a small dark recess; two lit
+    # red in the finnegan photo, the third (below them) unlit.
+    lit=mat('3279 lit red status lamp',(.85,.05,.03),0,.3);p=lit.node_tree.nodes.get('Principled BSDF');p.inputs['Emission Color'].default_value=(1,.08,.04,1);p.inputs['Emission Strength'].default_value=6
+    unlit=mat('3279 unlit status lamp',(.10,.012,.010),0,.35)
+    box('3279 status lamp recess',(-W/2+.034,-.049,top-.083),(.021,.004,.044),keyblack,.002)
+    for i in range(3):cyl('3279 status lamp',(-W/2+.032,-.052,top-.071-i*.012),.0022,.003,lit if i<2 else unlit,(0,-1,0),16)
+    box('3279 red power rocker bezel',(-W/2+.043,-.049,top-.288),(.023,.005,.056),keyblack,.003)
+    box('3279 red power rocker',(-W/2+.043,-.053,top-.288),(.015,.006,.038),RED,.002)
+    text('3279 power I','I',(-W/2+.043,-.057,top-.277),.010,WHITE);text('3279 power O','O',(-W/2+.043,-.057,top-.300),.009,WHITE)
+    box('3279 upper right control recess',(W/2-.041,-.049,top-.117),(.026,.004,.107),keyblack,.003)
     for i in range(3):
-        box('3279 blue control button',(.196,-.052,.456-i*.038),(.015,.005,.013),BLUE,.001)
-        cyl('3279 control indicator',(.196,-.055,.441-i*.038),.0017,.001,WHITE,(0,-1,0),12)
-    box('3279 brightness control recess',(.196,-.050,.220),(.028,.004,.091),keyblack,.003)
-    for z in (.190,.248):cyl('3279 brightness dial',(.196,-.054,z),.007,.005,keyblack,(0,-1,0),24)
+        box('3279 blue control button',(W/2-.041,-.052,top-.084-i*.033),(.015,.005,.013),BLUE,.001)
+        cyl('3279 control indicator',(W/2-.041,-.055,top-.099-i*.033),.0017,.001,WHITE,(0,-1,0),12)
+    # Two separate round knobs on the bezel (no recess), as both photos show.
+    for z in (top-.263,top-.314):cyl('3279 brightness dial',(W/2-.047,-.051,z),.009,.006,keyblack,(0,-1,0),24)
     for side in (-1,1):
         for i in range(25):
-            y=.16+i*.0075;x=side*(.228-max(0,y-.255)*.10)
-            box('3279 side cooling slit',(x,y,.493-max(0,y-.255)*.12),(.0015,.0023,.043),dark,.0005)
-        pc_cable('3279 side panel seam',[(side*.231,.005,.245),(side*.227,.255,.285),(side*.210,.402,.30),(side*.210,.402,.44)],.00065,dark)
+            y=.16+i*.0075;x=side*(W/2-.001-max(0,y-.255)*.12)
+            box('3279 side cooling slit',(x,y,top-.045-max(0,y-.255)*.12),(.0015,.0023,.043),dark,.0005)
+        pc_cable('3279 side panel seam',[(side*(W/2+.002),.005,zc-.076),(side*(W/2-.002),.255,zc-.040),(side*(W/2-.019),.402,zc-.027),(side*(W/2-.019),.402,zc+.098)],.00065,dark)
     eq_own(g,start)
-    g=eq_group('3279 pedestal');start=len(PARTS)
-    box('3279 stand plinth',(0,.06,.035),(.324,.245,.050),beige,.008)
-    box('3279 tilt neck',(0,.09,.093),(.180,.135,.095),beige,.012)
-    box('3279 pedestal front vent',(0,-.064,.055),(.075,.002,.030),dark,.009)
-    for i in range(5):box('3279 pedestal vent rib',(0,-.066,.045+i*.004),(.058,.002,.0015),keyblack,.0003)
-    cyl('3279 tilt pivot',(.171,.04,.074),.009,.006,CHROME,(1,0,0),24);eq_own(g,start)
+    # Note 115149: a short base set back under the housing, which overhangs
+    # it at the front; no front vent (neither photo shows one).
+    g=eq_group('3279 pedestal');start=len(PARTS);base=zc-H/2
+    box('3279 stand plinth',(0,.15,.018),(.340,.270,.036),beige,.008)
+    box('3279 tilt neck',(0,.15,(.030+base)/2+.003),(.200,.150,base-.030+.006),beige,.010)
+    cyl('3279 tilt pivot',(.101,.12,(.036+base)/2),.008,.005,CHROME,(1,0,0),24);eq_own(g,start)
     g=eq_group('3279 sculpted keyboard');start=len(PARTS);cy=-.330
-    profile('3279 keyboard body',-.290,.290,[(cy-.13,.012),(cy+.13,.012),(cy+.13,.090),(cy+.08,.084),(cy-.13,.032)],beige,.008)
-    angle=math.radians(14)
-    def kz(y):return .035+(y-(cy-.13))*math.tan(angle)
+    # Notes 114958, 115043: a bulky case, a tall vertical front lip and end
+    # walls with broad rounded edges, and a raised flat rear section behind
+    # the key wells; the key plane slopes up from the front lip to it.
+    angle=math.radians(12);front,rear=.046,cy+.092
+    def kz(y):return front-.002+(y-(cy-.13))*math.tan(angle)
+    ridge=front+(rear-(cy-.13))*math.tan(angle)
+    profile('3279 keyboard body',-.290,.290,[(cy-.13,.004),(cy+.13,.004),(cy+.13,ridge+.002),(rear+.012,ridge+.006),(rear,ridge),(cy-.13,front)],beige,.012)
     # Spot-the-differences feedback 2026-12-20: each key cluster sits in its own
     # dark well in the light case, with raised case-colored ribs between the
     # wells, not on one wide charcoal bed. Left to right: 2x4 program function
@@ -99,7 +122,9 @@ def build_3279():
     eq_key('3279 black space row key',(main[0],space,kz(space)+.003),.021,.021,keyblack,angle)
     eq_key('3279 black space bar',(-.085+dx,space,kz(space)+.003),.22,.021,keyblack,angle)
     for x in (.0385+dx,.0615+dx):eq_key('3279 black space row key',(x,space,kz(space)+.003),.021,.021,keyblack,angle)
-    pc_cable('3279 keyboard right wrist seam',[(.0865+dx,cy-.13,.033),(.0865+dx,cy-.058,kz(cy-.058)+.002)],.00055,keyblack)
+    # The palm rest is three panels: seams at both ends of the main key well.
+    for x in (main[0]-.0135,.0865+dx):
+        pc_cable('3279 keyboard wrist seam',[(x,cy-.1305,.006),(x,cy-.1305,front-.004),(x,cy-.125,front+.0005),(x,low-.004,kz(low-.004)+.0005)],.00055,keyblack)
     eq_own(g,start)
     g=eq_group('3279 keyboard lead');start=len(PARTS);pc_cable('3279 black keyboard lead',[(0,cy+.13,.045),(0,-.15,.024),(-.04,-.10,.024),(-.04,.02,.04)],.0035,keyblack);eq_own(g,start)
 
@@ -203,7 +228,11 @@ def build_macbook():
     g=eq_group('MacBook open display');start=len(PARTS)
     box('MacBook thin rounded display shell',(0,0,.115),(.354,.005,.230),alloy,.003)
     pc_plate('MacBook black screen surround',(0,-.0028,.115),.348,.224,black)
-    pc_plate('MacBook APL display',(0,-.0030,.119),.331,.205,print_material('MacBook APL wallpaper','macbook-apl-screen.png'))
+    # Blank screen (spot feedback 2026-12-22, user decision): dark, slightly
+    # glossy, non-emissive glass. The plate, its UVs and its material name (the
+    # merged node's name) are kept so a viewer can texture it at run time.
+    screen=mat('MacBook APL wallpaper',(.012,.013,.015),0,.14);screen.node_tree.nodes.get('Principled BSDF').inputs['Coat Weight'].default_value=.35
+    pc_plate('MacBook APL display',(0,-.0030,.119),.331,.205,screen)
     box('MacBook camera notch',(0,-.0033,.217),(.025,.0004,.008),black,.001)
     cyl('MacBook camera lens',(0,-.0037,.218),.0013,.0002,seam,(0,-1,0),16)
     eq_own(g,start);g.location=(0,.119,.019);g.rotation_euler.x=math.radians(-12)
