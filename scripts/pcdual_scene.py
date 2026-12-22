@@ -26,7 +26,7 @@ def pc_round_ring(w,h,y,zc,r=.012):
             angle=math.radians(a+j*18);pts.append((cx+r*math.cos(angle),y,cz+r*math.sin(angle)))
     return pts
 
-def pc_monitor(name,at,yaw,screen_name,cream,black,badge):
+def pc_monitor(name,at,yaw,cream,black,badge):
     g=pc_group(name);start=len(PARTS);w=.370;h=.290
     # Wide CRT face, narrowing behind the tube with a falling roof.
     sections=[(-.125,.370,.290,.151,.016),(-.104,.370,.290,.151,.018),(.095,.344,.268,.148,.023),(.205,.306,.214,.135,.025)]
@@ -51,10 +51,12 @@ def pc_monitor(name,at,yaw,screen_name,cream,black,badge):
     mesh(name+' deep screen bezel',inner+back,ring(inner,back),cream)
     # The control strip is a separate panel beside the screen: a seam divides them.
     box(name+' control strip seam',(.130,panel-.0003,.151),(.0012,.0006,.230),black,0)
-    # Textured bowed CRT grid with original schematic screen artwork.
-    material=print_material(name+' green phosphor',screen_name)
-    bsdf=material.node_tree.nodes.get('Principled BSDF');tex=next(n for n in material.node_tree.nodes if n.type=='TEX_IMAGE')
-    material.node_tree.links.new(tex.outputs['Color'],bsdf.inputs['Emission Color']);bsdf.inputs['Emission Strength'].default_value=.7;bsdf.inputs['Roughness'].default_value=.27;bsdf.inputs['Coat Weight'].default_value=.28
+    # Bowed CRT grid, blank (spot feedback 2026-12-22, user decision): dark,
+    # slightly glossy, non-emissive glass. The mesh, its material name (so the
+    # merged node stays 'static <monitor> green phosphor') and its UVs are kept
+    # so a viewer can texture the screen at run time.
+    material=mat(name+' green phosphor',(.018,.024,.022),0,.16)
+    material.node_tree.nodes.get('Principled BSDF').inputs['Coat Weight'].default_value=.35
     verts=[];uv=[];nx=32;nz=24
     for j in range(nz+1):
         v=j/nz;z=(v-.5)*.198
@@ -112,14 +114,23 @@ def build_pcdual():
     for z in (.025,.137):box('5150 drive surround rail',(.073,-.209,z),(.346,.012,.014),cream,.002)
     pc_plate('system IBM badge',(-.204,-.215,.105),.026,.026,badge)
     for i in range(20):box('front vertical ventilation',(-.225+i*.0065,-.215,.049),(.0022,.001,.035),black,.0006)
+    # Spot feedback 2026-12-22 (notes 120339, 120427, photo pcdual/boffy):
+    # full-height 5.25-inch drives with a flat black face; a slot across the
+    # middle with a lighter lip, white guides at the latch, a large vertical
+    # door latch over the slot (raised head above, glossy flap below), the IBM
+    # logo top left and a small red LED lower left. Face 152 x 92 mm.
+    lip=mat('PC drive slot lip',(.045,.048,.048),.05,.42)
+    gloss=mat('PC drive latch gloss black',(.004,.005,.005),.05,.22)
     for drive,x in enumerate((-.014,.143)):
-        box('full height disk drive '+str(drive),(x,-.206,.082),(.152,.014,.092),black,.001)
-        box('disk bezel inner relief '+str(drive),(x,-.215,.087),(.142,.003,.064),BLACK,.001)
-        box('disk horizontal insertion slot '+str(drive),(x,-.218,.087),(.130,.003,.004),black,.0005)
-        box('disk door center hub '+str(drive),(x,-.222,.066),(.023,.012,.023),black,.001)
-        box('disk latch handle '+str(drive),(x+.010,-.230,.077),(.050,.006,.007),black,.001)
-        cyl('disk activity LED '+str(drive),(x+.052,-.220,.096),.0017,.002,RED,(0,-1,0),12)
-        for sx in (-1,1):cyl('disk mounting screw',(x+sx*.067,-.220,.115),.0013,.001,CHROME,(0,-1,0),12)
+        d=str(drive)
+        box('full height disk drive '+d,(x,-.206,.082),(.152,.014,.092),black,.001)
+        text('disk IBM logo '+d,'IBM',(x-.0655,-.2134,.1140),.0105,lip,align='LEFT')
+        box('disk slot lip '+d,(x,-.2138,.0880),(.140,.002,.0075),lip,.0005)
+        box('disk horizontal insertion slot '+d,(x,-.2150,.0880),(.132,.001,.0022),black,0)
+        for sx in (-1,1):box('disk slot white guide '+d,(x+sx*.0255,-.2152,.0882),(.0032,.001,.0032),WHITE,0)
+        box('disk door latch head '+d,(x,-.2185,.1063),(.040,.011,.027),black,.0015)
+        box('disk door latch flap '+d,(x,-.2165,.0745),(.037,.007,.037),gloss,.001)
+        cyl('disk activity LED '+d,(x-.0426,-.2135,.0636),.0018,.002,RED,(0,-1,0),12)
     for x in (-.212,.212):
         for y in (-.165,.165):box('system rubber foot',(x,y,.005),(.038,.040,.010),RUBBER,.002)
     # Conservative rear detail: PSU grille and five expansion-slot covers.
@@ -127,8 +138,8 @@ def build_pcdual():
     for i in range(5):box('rear expansion cover',(-.195+i*.021,.206,.082),(.015,.002,.087),CHROME,.0005)
     box('red side power switch',(.251,.113,.090),(.003,.026,.020),RED,.001)
     pc_own(g,start)
-    pc_monitor('left APL monitor',(-.015,.015,.153),0,'pcdual-apl-screen.png',cream,black,badge)
-    pc_monitor('right graphics monitor',(.505,.030,.008),-10,'pcdual-apple-screen.png',cream,black,badge)
+    pc_monitor('left APL monitor',(-.015,.015,.153),0,cream,black,badge)
+    pc_monitor('right graphics monitor',(.505,.030,.008),-10,cream,black,badge)
     g=pc_group('detached PC keyboard');start=len(PARTS);cy=-.321
     profile('keyboard sloping case',-.245,.245,[(cy-.100,.009),(cy+.100,.009),(cy+.100,.062),(cy-.100,.026)],cream,.004)
     angle=math.radians(9)
