@@ -100,3 +100,9 @@ build-1130:
       "$ext/target/release/xetal-x" --ext "$ext/extensions/blender" run "$root/external/s1130-3D/make-ibm1130.xtl"
     node "$root/external/s1130-3D/scripts/make-open-glb.js" work/ibm1130/out/ibm1130.glb work/ibm1130/out/ibm1130-open.glb
     shasum -a 256 work/ibm1130/out/ibm1130.glb work/ibm1130/out/ibm1130-open.glb
+
+# IBM 5100 from the vendored s5100-3D copy (external/s5100-3D, see VENDORED.md):
+# builds work/ibm5100-local/candidate-<time>/ibm5100-clean.glb; deliver by hand
+# to spot/external/ibm5100.glb with its provenance in spot/external/ibm5100.json.
+build-5100:
+    uv run --no-project python -I scripts/gpu_slot.py uv run --no-project python -I external/s5100-3D/console3d_build.py

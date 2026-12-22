@@ -1,8 +1,10 @@
 {
  "source_repo": "softwarewrighter/s5100-3D",
  "commit": "50ab29c",
- "path": "docs/live/5100/ibm5100.glb",
- "sha256": "949be8644c7530890622e678fe322ffed79a33a2b8825fbc455b51e87f4a0f5d",
- "generated_utc": "2026-12-15T02:43:48+00:00",
- "note": "Copied read-only from the sibling repository for the spot app; that repository owns the model."
+ "source_commit_full": "50ab29cf16bc67687223a7eafb5ef2eabdd186e2",
+ "built_from": "console-3D external/s5100-3D (vendored copy of s5100-3D at 50ab29c, see external/s5100-3D/VENDORED.md), built in console-3D with `just build-5100`",
+ "path": "work/ibm5100-local/candidate-20261222-144110/ibm5100-clean.glb",
+ "sha256": "e46678e0fef734b6347fb3ee18ca3cff200ace246d26127e17b093cdc8eebe8d",
+ "generated_utc": "2026-12-22T22:41:10+00:00",
+ "note": "Spot feedback 20261222 fixes in the vendored copy: blank second upper-panel section, three switches (113010); 1 key as a vertical L with a low left step (113306); 2 and 3 keys pressed 3 mm (113419); shift keys with a dark base, raised lighter pad and outline arrow, right shift widened to the $ key (113514, 113554); cartridge pushed into a deepened bay, 8.4 mm proud instead of 46 mm (113830); cartridge detail: metal base, white reels with tape packs, guide rollers, clear walls and corner posts, dark 'IBM Data Cartridge' label band, clearer cover (114021). Screen already blank dark glass, unchanged. Offered upstream in work/handoff/s5100-3D.md; s5100-3D owns the model."
 }
