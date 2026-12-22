@@ -30,8 +30,9 @@ h:l_ouver := { (n, zpos) z ->
 
 l:d_eskParts := { z ->
   # Tabletop Sections with cutout well for the keyboard console
-  # 1. Right hinged tabletop/service hatch (over the disk & electronics pedestal)
-  t := (("desk top right hinge", 0.402 0.368 0.740, flat) bp:g_roup 0)
+  # 1. Right hinged tabletop/service hatch (over the disk & electronics pedestal),
+  # its top level with the left desk top (0.740) and resting on the pedestal walls
+  t := (("desk top right hinge", 0.402 0.368 0.7225, flat) bp:g_roup 0)
   t := t c_at (("desk top right", 0.0 -0.368 0.0, 0.682 0.737 0.035, flat, co:desktopCream, 0.0) bp:b_ox 0)
   t := t c_at (("desk top right front trim", 0.0 -0.737 0.0, 0.682 0.005 0.037, flat, co:deskEdgeTrim, 0.0) bp:b_ox 0)
   t := t c_at (("desk top right edge trim", 0.342 -0.368 0.0, 0.005 0.737 0.037, flat, co:deskEdgeTrim, 0.0) bp:b_ox 0)

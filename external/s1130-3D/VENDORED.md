@@ -45,11 +45,19 @@ geometry matched.
 
 ## Local changes
 
+See the hand-off, sagas/spot-feedback-20261222/handoff/s1130-3D.md, for the
+full diff.
+
 - Ibm1130Keyboard.xtl: the keyboard well is flat (no 11 degree tilt) and
   level with the desk top; the dark panel ("console bezel plate") is
   0.620 x 0.210 m, inset flush (0.5 mm proud) in a light desk-top fill
   ("console trim border", now desk cream, 0.720 x 0.270 x 0.035 m) that
-  closes the well. Spot note 20261222-112718 ("make panel flat to the
-  table").
-- Ibm1130Desk.xtl: "desk trim front left" runs the whole left section's
-  front edge (was only the 7.6 cm left margin).
+  closes the well; the panel sits right of center (well at x -0.285), with a
+  wider light margin on its left. Spot note 20261222-112718 ("make panel
+  flat to the table") and step 032-1130-more.
+- Ibm1130Desk.xtl: "desk top right hinge" lowered to z 0.7225 so the right
+  desk top is level with the left (was 1.75 cm higher); "desk trim front
+  left" runs the whole left section's front edge (was only the 7.6 cm left
+  margin).
+- Ibm1130DiskDrive.xtl: "disk front opening" and "disk front door hinge"
+  4.5 cm lower, so the door stays under the lowered desk top.

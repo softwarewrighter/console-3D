@@ -43,8 +43,9 @@ l:d_iskParts := { z ->
   t := t c_at (("disk ready lamp", -0.080 -0.195 0.005, 0.006 0.006 0.006, flat, co:lampGreen, 3.0) bp:c_ylinder 0)
 
   # The 2315 is front-loading: its vertical door swings open for cartridges.
-  t := t c_at (("disk front opening", 0.0 0.000 0.000, 0.360 0.020 0.300, flat, co:faceplateCharcoal, 0.0) bp:b_ox 0)
-  t := t c_at (("disk front door hinge", 0.185 0.000 0.000, flat) bp:g_roup 0)
+  # (4.5 cm lower than f6301d7, so its top stays under the lowered desk top at 0.705)
+  t := t c_at (("disk front opening", 0.0 0.000 -0.045, 0.360 0.020 0.300, flat, co:faceplateCharcoal, 0.0) bp:b_ox 0)
+  t := t c_at (("disk front door hinge", 0.185 0.000 -0.045, flat) bp:g_roup 0)
   t := t c_at (("disk front door", -0.185 0.000 0.000, 0.390 0.018 0.330, flat, co:charcoalCabinet, 0.0) bp:b_ox 0)
   t := t c_at (("disk front door handle", -0.185 0.005 0.000, 0.120 0.014 0.025, flat, co:chromeSilver, 0.0) bp:b_ox 0)
   t := t c_at bp:ungroup

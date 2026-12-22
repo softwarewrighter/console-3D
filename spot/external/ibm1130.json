@@ -3,7 +3,7 @@
  "commit": "f6301d7",
  "vendored_copy": "external/s1130-3D (see its VENDORED.md), built in console-3D with 'just build-1130'",
  "path": "work/ibm1130-local/work/ibm1130/out/ibm1130.glb",
- "sha256": "f0f85476997dbc3c6d2ce4a0a6d7330df7980ad6a137d3b1bdda0c40b131b5c9",
- "generated_utc": "2026-12-22T21:07:58+00:00",
- "note": "Built from the vendored copy of s1130-3D at f6301d7 with one fix: the keyboard panel is flat and inset flush with the desk top (spot note 20261222-112718), instead of a raised shelf tilted 11 degrees; the left desk front trim runs the full width. The change is offered upstream in work/handoff/s1130-3D.md; s1130-3D owns the model."
+ "sha256": "0f00c7adbe094d6d280c46a8edff1787e071090108aae3ad50698b1f5770e550",
+ "generated_utc": "2026-12-22T22:25:28+00:00",
+ "note": "Built from the vendored copy of s1130-3D at f6301d7 with fixes from the spot photos: the keyboard panel is flat and inset flush with the desk top (note 20261222-112718), right of center with a wider light margin on its left; the right hinged desk top is level with the left (was 1.75 cm higher), with the 2315 front door lowered 4.5 cm to stay under it; the left desk front trim runs the full width. The changes are offered upstream in sagas/spot-feedback-20261222/handoff/s1130-3D.md; s1130-3D owns the model."
 }

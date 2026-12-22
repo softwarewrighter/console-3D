@@ -38,13 +38,14 @@ h:b_tn := { (name, at, rgb, emit) z ->
 ### The Keyboard Well Assembly
 
 l:k_eyboardParts := { z ->
-  # Start group for the flat console well, level with the desk top (z 0.740)
-  t := (("keyboard well", -0.308 -0.220 0.7285, flat) bp:g_roup 0)
+  # Start group for the flat console well, level with the desk top (z 0.740);
+  # the panel sits right of center, with a wider light margin on its left
+  t := (("keyboard well", -0.285 -0.220 0.7285, flat) bp:g_roup 0)
 
   # Dark keyboard panel, its top flush with the desk top (0.5 mm proud)
   t := t c_at (("console bezel plate", 0.0 0.0 0.0, 0.620 0.210 0.024, flat, co:faceplateCharcoal, 0.0) bp:b_ox 0)
   # Light desk-top fill around the panel, closing the well to the desk top
-  t := t c_at (("console trim border", 0.0 -0.010 -0.006, 0.720 0.270 0.035, flat, co:desktopCream, 0.0) bp:b_ox 0)
+  t := t c_at (("console trim border", -0.023 -0.010 -0.006, 0.720 0.270 0.035, flat, co:desktopCream, 0.0) bp:b_ox 0)
 
   ### 1. Left: Status Indicator Panel (2 columns x 4 rows)
   # Column 1 (x = -0.285), Column 2 (x = -0.240)
