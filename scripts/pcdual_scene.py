@@ -121,14 +121,20 @@ def build_pcdual():
     # logo top left and a small red LED lower left. Face 152 x 92 mm.
     lip=mat('PC drive slot lip',(.045,.048,.048),.05,.42)
     gloss=mat('PC drive latch gloss black',(.004,.005,.005),.05,.22)
+    # Step 031: the photos' drive faces read deep black, not charcoal; a matte
+    # face with low specular keeps the sky reflection from graying it. The
+    # embossed IBM logo reads mid-gray in both photos.
+    face=mat('PC drive face deep black',(.0025,.003,.003),0,.62)
+    face.node_tree.nodes.get('Principled BSDF').inputs['Specular IOR Level'].default_value=.18
+    logo=mat('PC drive IBM logo gray',(.17,.18,.18),.05,.5)
     for drive,x in enumerate((-.014,.143)):
         d=str(drive)
-        box('full height disk drive '+d,(x,-.206,.082),(.152,.014,.092),black,.001)
-        text('disk IBM logo '+d,'IBM',(x-.0655,-.2134,.1140),.0105,lip,align='LEFT')
+        box('full height disk drive '+d,(x,-.206,.082),(.152,.014,.092),face,.001)
+        text('disk IBM logo '+d,'IBM',(x-.0655,-.2134,.1140),.0105,logo,align='LEFT')
         box('disk slot lip '+d,(x,-.2138,.0880),(.140,.002,.0075),lip,.0005)
         box('disk horizontal insertion slot '+d,(x,-.2150,.0880),(.132,.001,.0022),black,0)
         for sx in (-1,1):box('disk slot white guide '+d,(x+sx*.0255,-.2152,.0882),(.0032,.001,.0032),WHITE,0)
-        box('disk door latch head '+d,(x,-.2185,.1063),(.040,.011,.027),black,.0015)
+        box('disk door latch head '+d,(x,-.2185,.1063),(.040,.011,.027),face,.0015)
         box('disk door latch flap '+d,(x,-.2165,.0745),(.037,.007,.037),gloss,.001)
         cyl('disk activity LED '+d,(x-.0426,-.2135,.0636),.0018,.002,RED,(0,-1,0),12)
     for x in (-.212,.212):
