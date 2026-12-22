@@ -1,0 +1,1 @@
+Note 111924: 2741 body 0.64 m solid block (side walls full-height, flat front face), mechanism unchanged, knobs outside; keyboard unscaled (already ~60% of width as photo); camera refit (elev 52, fill 1.14). Accepted after compare.py passed (casing-body-final).

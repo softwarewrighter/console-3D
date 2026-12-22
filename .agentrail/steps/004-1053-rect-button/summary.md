@@ -1,0 +1,1 @@
+Note 112407: 1053 tab set/clear button a small blue rectangular cap without bezel legend, left of the ruler; data switches small toggles with white rectangular tips (generalized); chm-2022 camera refit. compare.py passed (tab-button-left).

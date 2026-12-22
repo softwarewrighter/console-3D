@@ -1,0 +1,1 @@
+Vendored s1130-3D f6301d7 into external/s1130-3D (VENDORED.md); just build-1130 builds it with X_eTaL-extensions and Blender 5.1.2; geometry identical to the delivered GLB (sha differs only by triangle order in one index buffer).

@@ -1,0 +1,1 @@
+Note 112718: keyboard panel flat and flush in the desk top (Ibm1130Keyboard.xtl, Ibm1130Desk.xtl in the vendored copy); spot/external/ibm1130.glb sha256 f0f85476997d; hand-off in sagas/spot-feedback-20261222/handoff/s1130-3D.md.
