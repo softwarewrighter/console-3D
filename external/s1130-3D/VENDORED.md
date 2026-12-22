@@ -1,0 +1,55 @@
+# Vendored copy of s1130-3D
+
+Source: softwarewrighter/s1130-3D at commit
+f6301d7b214ec35af8c54cde9642493533a9dd8c ("Set each data switch state
+explicitly"). That repository owns the IBM 1130 model; console-3D keeps
+this copy only to fix spot-the-differences notes and offer the changes back.
+
+Copied paths (from the commit, `git show f6301d7:<path>`):
+
+- COPYRIGHT
+- LICENSE
+- README.md
+- justfile (the source repository's recipes, for reference; not used here)
+- make-ibm1130.xtl
+- Ibm1130.xtl
+- Ibm1130Colors.xtl
+- Ibm1130Desk.xtl (changed, see below)
+- Ibm1130DiskDrive.xtl
+- Ibm1130DisplayPanel.xtl
+- Ibm1130Keyboard.xtl (changed, see below)
+- Ibm1130Printer.xtl
+- scripts/make-open-glb.js
+
+Not copied: 1130-diagrams/ and images/ (reference scans and README pictures,
+not needed to build), .gitignore.
+
+## Build
+
+From the console-3D root: `just build-1130`. It runs the source's
+`just render` equivalent with console-3D's X_eTaL-extensions (release
+xetal-x, blender extension), Blender 5.1 from /Applications/Blender.app
+(override with BLENDER_1130), and a uv venv for the launcher's Python,
+with work/ibm1130-local/ as the working directory. Output:
+work/ibm1130-local/work/ibm1130/out/ (ibm1130.glb, ibm1130-open.glb,
+.blend, .obj, PNG renders, report.txt). The Blender step holds a slot from
+scripts/gpu_slot.py.
+
+Reproduction of f6301d7 before any change: the generated scene.py and
+report.txt were byte-identical to s1130-3D's own build, and the GLB had the
+same size and identical JSON chunk; the only binary difference was the
+triangle order inside the "printer typeball" index buffer (the same 168
+triangles, differently ordered/rotated, from Blender's triangulation), so
+the sha256 differed (dfd97bf64d8f... vs delivered fd712aa35a47...) while the
+geometry matched.
+
+## Local changes
+
+- Ibm1130Keyboard.xtl: the keyboard well is flat (no 11 degree tilt) and
+  level with the desk top; the dark panel ("console bezel plate") is
+  0.620 x 0.210 m, inset flush (0.5 mm proud) in a light desk-top fill
+  ("console trim border", now desk cream, 0.720 x 0.270 x 0.035 m) that
+  closes the well. Spot note 20261222-112718 ("make panel flat to the
+  table").
+- Ibm1130Desk.xtl: "desk trim front left" runs the whole left section's
+  front edge (was only the 7.6 cm left margin).

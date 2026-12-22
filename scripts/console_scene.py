@@ -287,14 +287,19 @@ def build_1053(width, depth):
     for bit in range(16):
         x = -.143+bit*.024
         y = front_y(.116)
-        cyl(f'data bit {bit:02} bezel', (x, y, .116), .0048, .003, CHROME, (0, -math.cos(tilt), -math.sin(tilt)),vertices=24)
-        rod(f'data bit {bit:02} lever', (x, y-.002, .116), (x, y-.015, .102), .0016, CHROME,16)
-        rod(f'data bit {bit:02} ivory tip', (x, y-.012, .105), (x, y-.017, .100), .0022, WHITE,16)
+        # Feedback 2026-12-22 (with "make button rectangle"): the photos show
+        # small toggles with white rectangular tips, not round chrome heads.
+        cyl(f'data bit {bit:02} bezel', (x, y, .116), .0030, .002, CHROME, (0, -math.cos(tilt), -math.sin(tilt)),vertices=16)
+        rod(f'data bit {bit:02} lever', (x, y-.001, .116), (x, y-.008, .110), .0011, CHROME,12)
+        box(f'data bit {bit:02} ivory tip', (x, y-.009, .1085), (.0042, .004, .0062), WHITE, .0006)
     printmat=print_material('1053 white printed switch legends','1053-fascia-print.png',True)
     decal('1053 printed bit numbers and nibble dividers',[(x,front_y(z)-.0005,z) for x,z in [(-.276,.012),(.276,.012),(.276,.155),(-.276,.155)]],printmat)
-    o=box('tab set clear bezel', (-.247, front_y(.116), .116), (.022, .008, .031), CHROME);o.rotation_euler.x=tilt
-    o=box('blue tab set clear control', (-.247, front_y(.116)-.008, .116), (.018, .009, .024), BLUE);o.rotation_euler.x=tilt
-    text('TAB control legend','TAB',(-.247,front_y(.116)-.013,.116),.004,WHITE,(math.pi/2+tilt,0,0))
+    # Spot-the-differences feedback 2026-12-22 ("make button rectangle"): the
+    # photo's tab set/clear button is a small plain blue rectangular cap that
+    # stands straight out of the black panel at about the ruler's height, with
+    # no chrome surround and no legend.
+    o=box('tab set clear bezel', (-.242, front_y(.090), .090), (.016, .004, .019), BLACK, .001);o.rotation_euler.x=tilt
+    o=box('blue tab set clear control', (-.242, front_y(.090)-.007, .090), (.012, .012, .016), BLUE, .0012);o.rotation_euler.x=tilt
     printed_ruler(front_y(.085),.085,tilt)
     o=box('1053 three-key recessed bezel',(0,front_y(.035)-.001,.035),(.094,.005,.028),BLACK,.0015);o.rotation_euler.x=tilt
     for name, x, glyph in [('space', -.029, '→'), ('tab', 0, '⇥'), ('return', .029, '←')]:
@@ -336,30 +341,46 @@ def keycap(name, label, x, y, width=.017, depth=.019, atlas=None, shell_material
 
 
 def build_2741(width, depth):
-    # Low, rounded desktop shell from the supplied 2741 reconstruction. The
-    # loaded paper is an explicit configuration, not extra enclosure height.
+    # Low desktop shell from the supplied 2741 reconstruction. The loaded
+    # paper is an explicit configuration, not extra enclosure height.
+    # Spot-the-differences feedback 2026-12-22 ("add more body to casing"):
+    # the photo's casing is one block. Its keyboard spans ~60% of the body
+    # width (it was ~75% here), so the body is 0.64 m wide around the same
+    # 0.54 m mechanism; the side walls are solid full-height blocks that carry
+    # the top cover beside the carriage opening, and the deck runs flat to a
+    # plain front face (no raised palm rail).
+    half=width/2
     yz=[(-.205,.012),(.195,.012),(.195,.073),(.187,.096),(.172,.112),(.038,.112),(-.040,.073),(-.058,.047),(-.205,.029)]
     for side in (-1, 1):
-        x0,x1=sorted((side*.27,side*.25))
+        x0,x1=sorted((side*half,side*.25))
         profile(f'2741 outer cheek {side}',x0,x1,yz,CREAM,.006)
     profile('2741 rear cover',-.25,.25,[(.155,.012),(.195,.012),(.195,.073),(.187,.096),(.172,.112),(.155,.112)],CREAM,.006)
     profile('2741 low keyboard deck',-.25,.25,[(-.205,.017),(-.055,.017),(-.055,.047),(-.205,.029)],CREAM,.008)
-    box('2741 rounded palm edge',(0,-.194,.025),(.53,.028,.027),CREAM,.010)
+    box('2741 front face',(0,-.2,.0205),(width,.012,.021),CREAM,.003)
     profile('2741 nameplate shoulder',-.25,.25,[(-.058,.047),(-.042,.077),(.038,.112),(.060,.112),(-.025,.075)],CREAM,.006)
     # Spot-the-differences feedback 2026-12-20 ("keyboard keys differ"): the
     # keys fill a recess just larger than the packed rows, and the tall keys
     # at either side sit in their own slots in the light cover.
-    o=box('2741 keyboard well',(.0066,-.1075,.0445),(.333,.102,.008),BLACK,.004);o.rotation_euler.x=.12
-    o=box('2741 space bar slot',(.0046,-.1695,.0375),(.209,.025,.007),BLACK,.002);o.rotation_euler.x=.12
+    # The keyboard as measured from the photo (feedback 2026-12-20). KS and
+    # KDY scale it about its center and move it, should a later photo need it;
+    # with the 0.64 m body it already spans the photo's ~60% of the width.
+    KS,KX,KY,KDY=1,.0066,-.1075,0
+    def kxy(x,y):return KX+(x-KX)*KS,KY+(y-KY)*KS+KDY
+    x,y=kxy(.0066,-.1075);o=box('2741 keyboard well',(x,y,.035+(y+.20)*.12-.0016),(.333*KS,.102*KS,.008),BLACK,.004);o.rotation_euler.x=.12
+    x,y=kxy(.0046,-.1695);o=box('2741 space bar slot',(x,y,.035+(y+.20)*.12-.00116),(.209*KS,.025*KS,.007),BLACK,.002);o.rotation_euler.x=.12
     for name,x,y,w,d in [('left margin',-.1783,-.071,.023,.027),('index',-.1794,-.120,.022,.064),
                          ('attention',.1872,-.071,.025,.027),('power rocker',.1863,-.120,.023,.064)]:
-        o=box(f'2741 {name} key slot',(x,y,.035+(y+.20)*.12+.0005),(w,d,.006),BLACK,.002);o.rotation_euler.x=.12
-    mechanism(width,.080,.100,CHROME,-.06,agile=True,carrier_y=.074)
+        x,y=kxy(x,y)
+        o=box(f'2741 {name} key slot',(x,y,.035+(y+.20)*.12+.0005),(w*KS,d*KS,.006),BLACK,.002);o.rotation_euler.x=.12
+    mechanism(.54,.080,.100,CHROME,-.06,agile=True,carrier_y=.074,knob_sides=())
+    for side in (-1, 1):  # the knobs stand just outside the wider body
+        knob(f'platen knob {side}', side*(half+.003), .105, .100, CHROME, True)
     atlas=print_material('2741 printed APL keyboard legends','2741-apl-keyboard.png',True)
     keys=json.loads((ROOT/'models/2741-keyboard.json').read_text())['keys']
     key_material=mat('2741 graphite key plastic',(.025,.030,.033),.05,.4)
     for index,key in enumerate(keys):
-        keycap(key['name'],key['legend'],key['x'],key['y'],key['width'],key['depth'],(index,atlas),key_material)
+        x,y=kxy(key['x'],key['y'])
+        keycap(key['name'],key['legend'],x,y,key['width']*KS,key['depth']*KS,(index,atlas),key_material)
     printed_ruler(-.048,.071,-.17,height=.006)
     tilt=math.atan2(.035,.080)
     flat_badge('2741',(0,.004,.098),tilt)
@@ -380,7 +401,7 @@ def build_2741(width, depth):
     sheet['hidden']=True
     for x in (-.22,.22):
         for y in (-.16,.16):
-            cyl(f'2741 rubber foot {x} {y}', (x,y,.004), .014,.008,RUBBER,(0,0,1))
+            cyl(f'2741 rubber foot {x} {y}', (x*half/.27,y,.004), .014,.008,RUBBER,(0,0,1))
 
 
 def build_5471(width,depth):
@@ -653,7 +674,7 @@ def bake_ao(stem, hardware, bounds):
         bpy.context.view_layer.objects.active = group_[0]
         bpy.ops.object.bake(type='AO', margin=4, use_clear=clear_image, target='IMAGE_TEXTURES')
     for o in moving + hidden:
-        o.hide_render = False
+        o.hide_render = bool(o.get('hidden'))  # optional parts stay out of the preview renders too
     for o, original in swapped:
         copy = o.data; o.data = original; bpy.data.meshes.remove(copy)
     bpy.data.objects.remove(ground, do_unlink=True)

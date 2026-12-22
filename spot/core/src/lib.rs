@@ -28,9 +28,11 @@ pub struct Model {
     /// folder's model), first 12 hex digits of its SHA-256, and the folder.
     #[serde(default)]
     pub before_sha256: Option<String>,
-    /// That baseline model, for a second interactive view.
+    /// That baseline model, for a second interactive view, and when it was built.
     #[serde(default)]
     pub before_glb: Option<String>,
+    #[serde(default)]
+    pub before_generated_utc: Option<String>,
     #[serde(default)]
     pub baseline: Option<String>,
     pub comparisons: Vec<Comparison>,
@@ -280,6 +282,7 @@ mod tests {
             glb: format!("data/{id}/{id}.glb"),
             before_sha256: None,
             before_glb: None,
+            before_generated_utc: None,
             baseline: None,
             comparisons: (0..n).map(|i| comparison(&format!("c{i}"))).collect(),
         };

@@ -11,12 +11,12 @@
      "id": "front",
      "camera": {
       "azimuth": 0,
-      "elevation": 42,
+      "elevation": 52,
       "lens": 45,
-      "fill": 1.12,
+      "fill": 1.14,
       "at": [
        0.5,
-       0.45
+       0.5
       ]
      },
      "source": "2741-nierstrasz"
@@ -39,13 +39,13 @@
      ],
      "crop_subject": "1053 console printer",
      "camera": {
-      "azimuth": -22,
+      "azimuth": -28,
       "elevation": 22,
       "lens": 35,
-      "fill": 1.0,
+      "fill": 0.88,
       "at": [
-       0.48,
-       0.58
+       0.51,
+       0.53
       ]
      }
     },

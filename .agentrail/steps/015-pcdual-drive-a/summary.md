@@ -1,0 +1,1 @@
+Notes 120339/120427: full-height drive faces (slot, center latch, IBM logo, LED); pcdual sha256 07c5f04c30d7 (accepted without reference: reference GLB missing on this machine). Also the pcdual part of blank-screens.

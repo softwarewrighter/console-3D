@@ -200,6 +200,8 @@ def main():
                  'glb_sha256': hashlib.sha256(glb.read_bytes()).hexdigest()[:12],
                  'glb_generated_utc': report.get('generated_utc', ''),
                  'before_sha256': sha(before)[:12] if before else None,
+                 'before_generated_utc': json.loads(before.with_suffix('.json').read_text()).get('glb_generated_utc')
+                                         if before and before.with_suffix('.json').is_file() else None,
                  'baseline': baseline.name if before else None, 'comparisons': []}
         for c in model['comparisons']:
             path, attribution = source(c)
@@ -222,6 +224,12 @@ def main():
         if not entry['comparisons']:
             continue
         manifest['models'].append(entry)
+    # Several agents may render at once: the manifest write and the prune
+    # below run one at a time, and each run re-reads every model's files.
+    import fcntl
+    CHECK.mkdir(parents=True, exist_ok=True)
+    lock = open(CHECK/'manifest.lock', 'w')
+    fcntl.flock(lock, fcntl.LOCK_EX)
     (DATA/'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
     # Keep data/ to what the manifest uses: trunk copies the whole folder, so a
     # left-over photo from a dropped comparison would otherwise be published.

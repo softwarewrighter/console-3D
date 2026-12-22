@@ -82,3 +82,21 @@ spot-build:
 spot-publish:
     uv run scripts/spot_render.py --public none
     cd spot/web && trunk build --release --public-url /console-3D/spot/ --dist ../../docs/spot
+
+# Build the vendored IBM 1130 model (external/s1130-3D, see its VENDORED.md)
+# into work/ibm1130-local/work/ibm1130/out/ with Blender 5.1 (BLENDER_1130 overrides).
+build-1130:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    root="$PWD"; local="$root/work/ibm1130-local"; ext="$root/X_eTaL-extensions"
+    mkdir -p "$local"
+    [ -x "$local/.venv/bin/python" ] || uv venv -q "$local/.venv"
+    cd "$local"
+    XETAL_PYTHON="$local/.venv/bin/python" \
+    BLENDER="${BLENDER_1130:-/Applications/Blender.app/Contents/MacOS/Blender}" \
+    XETAL_PATH="$ext/extensions/blender/lib:$root/external/s1130-3D" \
+    XETAL_EXT_LIB_PATH="$ext/target/release" \
+      uv run --no-project python -I "$root/scripts/gpu_slot.py" \
+      "$ext/target/release/xetal-x" --ext "$ext/extensions/blender" run "$root/external/s1130-3D/make-ibm1130.xtl"
+    node "$root/external/s1130-3D/scripts/make-open-glb.js" work/ibm1130/out/ibm1130.glb work/ibm1130/out/ibm1130-open.glb
+    shasum -a 256 work/ibm1130/out/ibm1130.glb work/ibm1130/out/ibm1130-open.glb

@@ -88,6 +88,25 @@ fn step_to_url(manifest: &Manifest, step: Step) {
     }
 }
 
+/// A build time (ISO 8601, UTC) in the viewer's local time, to the second,
+/// and as milliseconds for ordering two revisions.
+fn built(iso: &str) -> Option<(String, f64)> {
+    let d = js_sys::Date::new(&JsValue::from_str(iso));
+    let ms = d.get_time();
+    (!ms.is_nan()).then(|| {
+        (format!("{:04}-{:02}-{:02} {:02}:{:02}:{:02}", d.get_full_year(), d.get_month() + 1, d.get_date(),
+            d.get_hours(), d.get_minutes(), d.get_seconds()), ms)
+    })
+}
+
+/// The label above a 3D view: which revision and when it was built. `class`
+/// colors it: "newer" (green) when it is the later of the two shown, "older"
+/// (amber) when the earlier, "same" (gray) when both views show one revision.
+fn version_label(which: &str, sha: &str, iso: &str, class: &str) -> Html {
+    let when = built(iso).map(|(text, _)| text).unwrap_or_else(|| "build time unknown".into());
+    html! { <div class={classes!("version", class.to_string())}><b>{ which }</b>{ format!(" · built {when} · rev {sha}") }</div> }
+}
+
 fn save(href: &str, name: &str) -> Result<(), String> {
     let document = web_sys::window().and_then(|w| w.document()).ok_or("no document")?;
     let a: HtmlAnchorElement = document.create_element("a").map_err(js)?.unchecked_into();
@@ -295,6 +314,16 @@ fn App() -> Html {
         }
     });
     let photo_count = model.comparisons.len();
+    // Which 3D view is newer, for the version labels' colors.
+    let (latest_class, prior_class) = match (&model.before_sha256, &model.before_generated_utc) {
+        (Some(b), _) if *b == model.glb_sha256 => ("same", "same"),
+        (Some(_), Some(iso)) => match (built(&model.glb_generated_utc), built(iso)) {
+            (Some((_, new)), Some((_, old))) if new > old => ("newer", "older"),
+            (Some((_, new)), Some((_, old))) if new < old => ("older", "newer"),
+            _ => ("same", "same"),
+        },
+        _ => ("same", "same"),
+    };
     let status = match (&*saved, &*error) {
         (_, Some(e)) => format!("Error: {e}"),
         (Some(stem), _) => format!("Downloaded {stem}.txt."),
@@ -347,24 +376,25 @@ fn App() -> Html {
                           else { "Our model, from a matching camera: drag to orbit, right-drag to pan, wheel to zoom " } }
                         <button class="small" onclick={Callback::from(|_: MouseEvent| reset())}>{ "Reset view" }</button>
                     </figcaption>
+                    { version_label("Latest", &model.glb_sha256, &model.glb_generated_utc, latest_class) }
                     <div class="latest">
                         <ModelView glb={fresh(&model.glb, &model.glb_sha256)} poster={fresh(&comparison.model, &model.glb_sha256)} name={model.name.clone()}
                             view={serde_json::to_string(&comparison.view).unwrap_or_default()} width={w} height={h} />
                         <svg viewBox={format!("0 0 {w} {h}")} preserveAspectRatio="none" aria-hidden="true" style={fit(w, h)}>{ for ring(*circle) }</svg>
                     </div>
-                    <p class="credit">{ format!("Revision {} · built {}", model.glb_sha256, model.glb_generated_utc) }</p>
                 </figure>
                 if let (Some(before), Some(sha)) = (&comparison.before, &model.before_sha256) {
                     <figure>
                         <figcaption>{ "Prior model: the version you gave feedback on (moves with the latest)" }</figcaption>
+                        { version_label("Prior", sha, model.before_generated_utc.as_deref().unwrap_or_default(), prior_class) }
                         <div class="latest">
                             <ModelView glb={fresh(model.before_glb.as_deref().unwrap_or_default(), sha)} poster={fresh(before, sha)}
                                 name={format!("{} (prior)", model.name)}
                                 view={serde_json::to_string(&comparison.view).unwrap_or_default()} width={w} height={h} />
                             <svg viewBox={format!("0 0 {w} {h}")} preserveAspectRatio="none" aria-hidden="true" style={fit(w, h)}>{ for ring(*circle) }</svg>
                         </div>
-                        <p class="credit">{ format!("Revision {sha}{}", if *sha == model.glb_sha256 { " · unchanged since" } else { " · baseline" }) }
-                            { model.baseline.as_ref().map(|b| format!(" {b}")).unwrap_or_default() }</p>
+                        <p class="credit">{ format!("Baseline {}: the models as they were when this round of feedback was written.",
+                            model.baseline.as_deref().unwrap_or("?")) }</p>
                     </figure>
                 }
             </section>
