@@ -1,6 +1,6 @@
 number = 25
 slug = "5100-cassette-defined"
-status = "pending"
+status = "completed"
 description = """
 # 5100: cassette detail
 
@@ -8,4 +8,5 @@ Note `20261222-114021`: 5100/mfk-bern, circle x 980,..."""
 role = "production"
 context_files = []
 created_at = "2026-12-22T09:46:15"
-commits = []
+completed_at = "2026-12-22T15:42:51"
+commits = ["1511e8638c8b797ee40b3b2911fee1206e9f8902"]
