@@ -32,10 +32,15 @@ under the same license as their source.
 | `3279-s3g-finnegan.jpg` | [IBM 3279-S3G.jpg](https://commons.wikimedia.org/wiki/File:IBM_3279-S3G.jpg) | Patrick Finnegan | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | `3279-rcsri.jpg` | [IBM-3279.jpg](https://commons.wikimedia.org/wiki/File:IBM-3279.jpg) | Retro-Computing Society of Rhode Island | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | `trs80-binarysequence.jpg` | [Radio Shack Tandy TRS-80 Model I.JPG](https://commons.wikimedia.org/wiki/File:Radio_Shack_Tandy_TRS-80_Model_I.JPG) | Binarysequence | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `5100-mfk-bern.jpg` | [IBM 5100 - MfK Bern.jpg](https://commons.wikimedia.org/wiki/File:IBM_5100_-_MfK_Bern.jpg) | Sandstein | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| `5100-norsk-teknisk.jpg` | [IBM 5100 (photo from Norsk Teknisk Museum collection) (1).jpg](https://commons.wikimedia.org/wiki/File:IBM_5100_(photo_from_Norsk_Teknisk_Museum_collection)_(1).jpg) | Norsk Teknisk Museum | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `trs80-flominator.jpg` | [TRS-80 Model I - Rechnermuseum HFU 2192.jpg](https://commons.wikimedia.org/wiki/File:TRS-80_Model_I_-_Rechnermuseum_HFU_2192.jpg) | Flominator | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| `trs80-jueden.jpg` | [TRS-80 Model 1 - Setup with drives.png](https://commons.wikimedia.org/wiki/File:TRS-80_Model_1_-_Setup_with_drives.png) | Shelby Jueden | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `trs80-davejones.jpg` | [Radio Shack Tandy TRS-80 Model I System.JPG](https://commons.wikimedia.org/wiki/File:Radio_Shack_Tandy_TRS-80_Model_I_System.JPG) | Dave Jones | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | `../cor24-photo.jpg` | COR24-TB board, unmodified | Michael A. Wright | [MIT](../../LICENSE) |
 
 `photos.json` also catalogs openly licensed photos of machines with no model
-here yet (IBM 5151, 5153, 5154, 5100, 5110 and 5120) without copying them.
+here yet (IBM 5151, 5153, 5154, 5110 and 5120) without copying them.
 
 Licenses apply to the photographs, not to trademarks or other rights in the
 objects shown.

@@ -62,10 +62,13 @@ PHOTOS = [
     # Commons refused this original to scripts (HTTP 429); it was downloaded in
     # a browser and matched against the Commons SHA-1 before use.
     ('trs80-flominator', 'TRS-80 Model I', 'TRS-80 Model I - Rechnermuseum HFU 2192.jpg', 'trs80'),
+    # The later Model I with the numeric keypad and 5.25-inch drives (the one modelled, 2026-12-22).
+    ('trs80-jueden', 'TRS-80 Model I with keypad and drives', 'TRS-80 Model 1 - Setup with drives.png', 'trs80'),
+    ('trs80-davejones', 'TRS-80 Model I with keypad', 'Radio Shack Tandy TRS-80 Model I System.JPG', 'trs80'),
 ]
-# The index's archive also holds "Radio_Shack_Tandy_TRS-80_Model_I_System.JPG"
-# (Dave Jones, CC BY-SA 4.0), but as a resized copy from esocop.org whose bytes
-# match no Commons file: not used.
+# The index's archive holds "Radio_Shack_Tandy_TRS-80_Model_I_System.JPG" only as
+# a resized copy from esocop.org whose bytes match no Commons file; that copy is
+# not used. trs80-davejones above is the Commons original, checked by SHA-1.
 # Princeton HX-12E/HX-9E: the index found no openly licensed photo (BYTE ad only).
 # Photos that are the repository owner's own work, under the repository's
 # MIT license (LICENSE): not on Commons, shown unmodified.
@@ -78,6 +81,11 @@ OWN = [
 ]
 # Where the Commons metadata has no artist field, the author named on the file page.
 AUTHORS = {'IBM PC 5150.jpg': 'Boffy b'}  # "I, Boffy b took this photo of my IBM PC"
+
+
+# Photos found by searching Wikimedia Commons rather than through the index.
+FOUND_VIA = {name: 'Wikimedia Commons search, 2026-12-22' for name in
+             ('TRS-80 Model 1 - Setup with drives.png', 'Radio Shack Tandy TRS-80 Model I System.JPG')}
 
 
 def text(html):
@@ -126,7 +134,7 @@ def main():
         entry = {'slug': slug, 'machine': machine, 'model': model or 'no model yet', 'commons_file': name}
         entry.update(old.get(slug, {}) if a.offline else meta[name])
         entry['author'] = entry.get('author') or AUTHORS.get(name, '')
-        entry['found_via'] = INDEX if name != 'IBM 2741 Communications Terminal.jpg' else 'references/README.md'
+        entry['found_via'] = FOUND_VIA.get(name, INDEX if name != 'IBM 2741 Communications Terminal.jpg' else 'references/README.md')
         entry['via'] = 'Wikimedia Commons'
         if not a.offline:
             entry['metadata_checked'] = date.today().isoformat()
