@@ -1,0 +1,6 @@
+spot the differences
+saved: 20261222-111419
+model: 2741 (IBM 2741 APL terminal), glb sha256 bc86ee8e2951
+photo id: 2741/front (1400 x 1050 px, sha256 b80c54a28892)
+circle: x 708, y 260, radius 495
+note: remove paper

@@ -1,0 +1,11 @@
+number = 22
+slug = "5100-shift-keys"
+status = "pending"
+description = """
+# 5100: shift keys
+
+Note `20261222-113514`: 5100/mfk-bern, circle x 919, y 77..."""
+role = "production"
+context_files = []
+created_at = "2026-12-22T09:46:15"
+commits = []

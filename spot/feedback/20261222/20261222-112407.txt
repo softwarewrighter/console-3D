@@ -1,0 +1,6 @@
+spot the differences
+saved: 20261222-112407
+model: 1053 (IBM 1053 console printer), glb sha256 618db2167b06
+photo id: 1053/chm-2022 (816 x 504 px, sha256 b169ca9fe201)
+circle: x 255, y 295, radius 33
+note: make button rectangle

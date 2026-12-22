@@ -1,0 +1,6 @@
+spot the differences
+saved: 20261222-114539
+model: 3279 (IBM 3279 graphics terminal), glb sha256 32704ce80438
+photo id: 3279/finnegan (1400 x 933 px, sha256 05c75527c74d)
+circle: x 554, y 278, radius 415
+note: make whole monitor slightly wider

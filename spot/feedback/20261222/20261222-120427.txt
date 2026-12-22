@@ -1,0 +1,6 @@
+spot the differences
+saved: 20261222-120427
+model: pcdual (IBM PC, two monitors), glb sha256 f429b6097cf7
+photo id: pcdual/boffy (962 x 708 px, sha256 6b5b298f2e17)
+circle: x 741, y 488, radius 140
+note: make disk drive look like this one

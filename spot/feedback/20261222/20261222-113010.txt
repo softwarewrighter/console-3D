@@ -1,0 +1,6 @@
+spot the differences
+saved: 20261222-113010
+model: 5100 (IBM 5100 portable computer), glb sha256 949be8644c75
+photo id: 5100/mfk-bern (1400 x 1026 px, sha256 3c05679ffa70)
+circle: x 993, y 385, radius 55
+note: make a space to separate first button

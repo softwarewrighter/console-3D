@@ -1,0 +1,6 @@
+spot the differences
+saved: 20261222-115149
+model: 3279 (IBM 3279 graphics terminal), glb sha256 32704ce80438
+photo id: 3279/finnegan (1400 x 933 px, sha256 05c75527c74d)
+circle: x 604, y 551, radius 69
+note: recess  and shorten monitor stand

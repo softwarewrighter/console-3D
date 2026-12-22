@@ -1,0 +1,11 @@
+number = 9
+slug = "3279-stand-recess"
+status = "pending"
+description = """
+# 3279: recess and shorten the monitor stand
+
+Note `20261222-115149`: 3279/fi..."""
+role = "production"
+context_files = []
+created_at = "2026-12-22T09:46:15"
+commits = []
