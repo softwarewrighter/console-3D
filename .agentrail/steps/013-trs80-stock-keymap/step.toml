@@ -1,6 +1,6 @@
 number = 13
 slug = "trs80-stock-keymap"
-status = "pending"
+status = "completed"
 description = """
 # TRS-80: stock key layout from the photo
 
@@ -8,4 +8,5 @@ Note `20261222-120001`: trs80/bina..."""
 role = "production"
 context_files = []
 created_at = "2026-12-22T09:46:15"
-commits = []
+completed_at = "2026-12-22T14:15:29"
+commits = ["982e2f69865119e2b4d0d8718e9f7f8ad16a7061"]

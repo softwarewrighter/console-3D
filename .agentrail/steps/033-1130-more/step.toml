@@ -1,0 +1,11 @@
+number = 33
+slug = "1130-more"
+status = "pending"
+description = """
+# 1130: further differences from the photos
+
+Asked by the user 2026-12-22, fo..."""
+role = "production"
+context_files = []
+created_at = "2026-12-22T14:14:55"
+commits = []

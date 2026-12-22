@@ -1,0 +1,1 @@
+Note 120001: stock Model I layout and legends from the photo (models/trs80-keyboard.json, scripts/make_trs80_legends.py); sha256 f94d69e7e484; accepted without reference (missing on this Mac).

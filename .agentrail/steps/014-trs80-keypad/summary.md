@@ -1,0 +1,1 @@
+Note 115709: 12-key keypad in its own well; badge now a small strip behind the number row; LED beside right SHIFT.
