@@ -65,30 +65,42 @@ def build_trs80():
 
     # Keyboard/CPU, museum width 424 mm, depth 205 mm, rear height 85 mm.
     group=trs_group('keyboard CPU assembly');start=len(PARTS);cy=-.235
-    # Case after the binarysequence photo (note 20261222-195627): one shell with
-    # flat, straight-sided ends that carry the profile: a tall front with a
-    # rounded nose, a narrow silver rim rising gently round the recessed black
-    # well, then a raised rear strip (the vents) reached by a sloped facet,
-    # which shows on each end as a rising triangle at the rear corner. Upper
-    # shell over a lower shell, dark seam between.
+    # Case (note 20261222-195627, step 045; binarysequence right end, davejones,
+    # and the side and rear views in references/private/trs80/). Seen from the
+    # side it is two parts: a lower body that is a rectangle with rounded
+    # corners (the bullnose front and a rounded rear), with the shell seam in
+    # it; and above it a slanted top rising toward the rear, ending in a raised
+    # lip at the back, its rear face (the vent grille) set in front of the
+    # body's rounded rear corner. The recessed well has rounded corners.
     f=cy-.1025;angle=math.radians(10);R=f+.205
     def deck(y):return .036+(y-f)*math.tan(angle)
-    def top(y):return .056+(y-f-.014)*(.018/.158)
-    nose=[(f,.042),(f+.0019,.049),(f+.007,.0541),(f+.014,.056)]
-    rear=[(f,.012),(R,.012),(R,.076),(R-.003,.0815),(R-.007,.084),(f+.186,.084),(f+.172,top(f+.172))]
-    wy0,wy1,wx=f+.020,f+.170,.1925
-    # Same vertex count in both profiles, so the ends and the middle loft as
-    # one mesh; between them the well's side walls.
-    outer=rear+[(wy1,top(wy1)),(wy1-.0005,top(wy1-.0005)),(wy0+.0005,top(wy0+.0005)),(wy0,top(wy0))]+list(reversed(nose))
-    well=rear+[(wy1,top(wy1)),(wy1,deck(wy1)-.003),(wy0,deck(wy0)-.003),(wy0,top(wy0))]+list(reversed(nose))
-    sections=[(-.212,outer),(-wx,outer),(-wx,well),(wx,well),(wx,outer),(.212,outer)]
-    m=len(outer);verts=[(x,y,z) for x,prof in sections for y,z in prof];k=len(sections)
-    faces=[tuple(reversed(range(m))),tuple(range((k-1)*m,k*m))]
-    faces+=[(j*m+i,j*m+(i+1)%m,(j+1)*m+(i+1)%m,(j+1)*m+i) for j in range(k-1) for i in range(m)]
-    mesh('CPU silver case',verts,faces,silver,.002)
-    # Dark seam between the shells, round the straight sides.
-    def outline(off):
-        rc=.004;pts=[]
+    def top(y):return .058+(y-f-.016)*(.016/.156)
+    def arc(cy_,cz,r,a0,a1,n=4):return [(cy_+r*math.cos(math.radians(a0+(a1-a0)*i/n)),cz+r*math.sin(math.radians(a0+(a1-a0)*i/n))) for i in range(n+1)]
+    def loft(name,sections,material,bevel):
+        m=len(sections[0][1]);verts=[(x,y,z) for x,prof in sections for y,z in prof];k=len(sections)
+        faces=[tuple(reversed(range(m))),tuple(range((k-1)*m,k*m))]
+        faces+=[(j*m+i,j*m+(i+1)%m,(j+1)*m+(i+1)%m,(j+1)*m+i) for j in range(k-1) for i in range(m)]
+        return mesh(name,verts,faces,material,bevel)
+    wy0,wy1,wx=f+.020,f+.170,.1925;H=.056
+    # Lower body: the same rounded rectangle at every x; under the well its
+    # top dips below the well floor (matched vertex counts, one loft).
+    body_rear=arc(f+.004,.014,.004,180,270)+arc(R-.004,.014,.004,270,360)+arc(R-.012,H-.012,.012,0,90)
+    nose=arc(f+.014,H-.014,.014,90,180)
+    dip=f+.130
+    body_out=body_rear+[(dip,H),(wy0+.001,H),(wy0+.0005,H),(wy0,H)]+nose[1:]
+    body_mid=body_rear+[(dip,H),(wy0,deck(wy0)-.003),(wy0,H-.0005),(wy0-.0005,H)]+nose[1:]
+    # Closed prisms (ends and middle) keep the meshes manifold, so normals
+    # recalculate outward; no bevel, so the joins are invisible coplanar faces.
+    for x0,x1,prof in [(-.212,-wx,body_out),(-wx,wx,body_mid),(wx,.212,body_out)]:profile('CPU silver lower body',x0,x1,prof,silver,0)
+    # Slanted top with the rear lip; the well cut through its middle.
+    lip=[(f+.016,.030),(f+.193,.030),(f+.193,.080),(f+.191,.085),(f+.184,.085),(f+.172,top(f+.172))]
+    top_out=lip+[(wy1,top(wy1)),(wy1-.0005,top(wy1-.0005)),(wy0+.0005,top(wy0+.0005)),(wy0,top(wy0)),(f+.016,top(f+.016))]
+    top_mid=lip+[(wy1,top(wy1)),(wy1,deck(wy1)-.003),(wy0,deck(wy0)-.003),(wy0,top(wy0)),(f+.016,top(f+.016))]
+    # Ends 0.5 mm inside the body's ends: no coincident faces for the AO bake.
+    for x0,x1,prof in [(-.2115,-wx,top_out),(-wx,wx,top_mid),(wx,.2115,top_out)]:profile('CPU silver slanted top',x0,x1,prof,silver,0)
+    # Dark seam round the lower body.
+    def outline(off,rc=.001):
+        pts=[]
         for cx,cyy,a0 in [(.212-rc,R-rc,0),(-.212+rc,R-rc,90),(-.212+rc,f+rc,180),(.212-rc,f+rc,270)]:
             for j in range(3):
                 a=math.radians(a0+j*45);pts.append((cx+(rc+off)*math.cos(a),cyy+(rc+off)*math.sin(a)))
@@ -97,16 +109,35 @@ def build_trs80():
     verts=[(x,y,z) for ring_,z in [(o_out,.0304),(o_out,.0316),(o_in,.0316),(o_in,.0304)] for x,y in ring_]
     faces=[(r*m+i,r*m+(i+1)%m,((r+1)%4)*m+(i+1)%m,((r+1)%4)*m+i) for r in range(4) for i in range(m)]
     mesh('CPU lower dark seam',verts,faces,charcoal)
-    # Black well walls from the silver rim down to the well floor.
-    # A closed 1 mm ring, so recalculated normals face into the well.
+    def rrect(x0,x1,y0,y1,r,n=4):
+        pts=[]
+        for cx,cyy,a0 in [(x1-r,y0+r,270),(x1-r,y1-r,0),(x0+r,y1-r,90),(x0+r,y0+r,180)]:
+            pts+=[(cx+r*math.cos(math.radians(a0+90*i/n)),cyy+r*math.sin(math.radians(a0+90*i/n))) for i in range(n+1)]
+        return pts
+    def fillet(name,x,y,sx,sy,r,ztop,zbot,material,n=4):
+        # Fills a rectangular recess corner (x,y) to a radius r; (sx,sy) points into the recess.
+        cx,cyy=x+sx*r,y+sy*r;a0=math.degrees(math.atan2(0,-sx));a1=math.degrees(math.atan2(-sy,0))
+        if a1-a0>180:a1-=360
+        if a0-a1>180:a1+=360
+        pts=[(x,y)]+[(cx+r*math.cos(math.radians(a0+(a1-a0)*i/n)),cyy+r*math.sin(math.radians(a0+(a1-a0)*i/n))) for i in range(n+1)]
+        k=len(pts);verts=[(px,py,ztop(py)) for px,py in pts]+[(px,py,zbot(py)) for px,py in pts]
+        faces=[tuple(range(k)),tuple(reversed(range(k,2*k)))]+[(i,k+i,k+(i+1)%k,(i+1)%k) for i in range(k)]
+        mesh(name,verts,faces,material)
+    # Rounded well corners: silver fillets in the rim's corners, black walls round them.
+    rw=.012
+    for x,y,sx,sy in [(-wx,wy0,1,1),(wx,wy0,-1,1),(wx,wy1,-1,-1),(-wx,wy1,1,-1)]:
+        fillet('CPU well corner fillet',x,y,sx,sy,rw,lambda yy:top(yy)+.0002,lambda yy:deck(yy)+.003,silver)
     ring=[]
     for inset in (0,.001):
-        corners=[(-wx+inset,wy0+inset),(wx-inset,wy0+inset),(wx-inset,wy1-inset),(-wx+inset,wy1-inset)]
-        ring+=[(x,y,top(y)) for x,y in corners]+[(x,y,deck(y)+.003) for x,y in corners]
-    faces=[]
-    for i in range(4):
-        j=(i+1)%4
-        faces+=[(i,j,j+4,i+4),(8+i,8+i+4,8+j+4,8+j),(i,8+i,8+j,j),(i+4,j+4,8+j+4,8+i+4)]
+        path=rrect(-wx+inset,wx-inset,wy0+inset,wy1-inset,rw-inset)
+        ring+=[(x,y,top(y)+.0002) for x,y in path]
+    for inset in (0,.001):
+        path=rrect(-wx+inset,wx-inset,wy0+inset,wy1-inset,rw-inset)
+        ring+=[(x,y,deck(y)+.003) for x,y in path]
+    m=len(path);faces=[]
+    for i in range(m):
+        j=(i+1)%m
+        faces+=[(i,j,2*m+j,2*m+i),(m+i,3*m+i,3*m+j,m+j),(i,m+i,m+j,j),(2*m+i,2*m+j,3*m+j,3*m+i)]
     mesh('CPU black well walls',ring,faces,charcoal)
     def deck_box(name,x0,x1,y0,y1,top_offset,thick,material,bevel=.001):
         y=(y0+y1)/2;o=box(name,((x0+x1)/2,y,deck(y)+top_offset-thick/2),(x1-x0,(y1-y0)/math.cos(angle),thick),material,bevel);o.rotation_euler.x=angle
@@ -119,6 +150,9 @@ def build_trs80():
     for x0,x1,y0,y1 in [(-wx,-.182,wy0,wy1),(-.182,wx,wy0,f+.0403),(-.182,wx,f+.168,wy1),(.044,.098,f+.0403,f+.0715),
                         (.098,.114,f+.0403,f+.168),(.114,.181,f+.0403,f+.060),(.114,.181,f+.155,f+.168),(.181,wx,f+.0403,f+.168)]:
         deck_box('CPU keyboard well plateau',x0,x1,y0,y1,.010,.005,charcoal,0)
+    for x,y,sx,sy in [(-.182,f+.168,1,-1),(.098,f+.168,-1,-1),(.098,f+.0715,-1,1),(-.182,f+.0403,1,1),(.044,f+.0403,-1,1),
+                      (.114,f+.060,1,1),(.181,f+.060,-1,1),(.181,f+.155,-1,-1),(.114,f+.155,1,-1)]:
+        fillet('CPU key bed corner fillet',x,y,sx,sy,.006,lambda yy:deck(yy)+.010,lambda yy:deck(yy)+.0055,charcoal,3)
     # Stock Model I layout and legends, key by key from the photos: models/trs80-keyboard.json.
     layout=json.loads((ROOT/'models/trs80-keyboard.json').read_text())
     pitch=layout['pitch_m'];row_pitch=layout['row_pitch_m']
@@ -126,20 +160,19 @@ def build_trs80():
         x=k['col']*pitch;y=cy+.053-k['row']*row_pitch
         name=('keypad ' if k['group']=='keypad' else 'CPU ')+k['label']+' key '+str(i)
         trs_key(name,x,y,deck(y)+.008,k['width']*pitch-.002,k.get('cell'),atlas,k['ivory'])
-    # Small Radio Shack | TRS-80 | MICROCOMPUTER SYSTEM strip on the rim behind the number row.
     # Small Radio Shack | TRS-80 | MICROCOMPUTER SYSTEM strip on the sloped
-    # facet up to the rear strip, behind the number row.
-    facet=math.atan2(.084-top(f+.172),.014);by=f+.179
-    trs_plate('CPU model badge',(.009,by,(top(f+.172)+.084)/2+.0006),.110,.012,badges['cpu'],(facet,0,0))
+    # facet up to the rear lip, behind the number row.
+    facet=math.atan2(.085-top(f+.172),.012);by=f+.178
+    trs_plate('CPU model badge',(.009,by,(top(f+.172)+.085)/2+.0006),.110,.012,badges['cpu'],(facet,0,0))
     cyl('CPU power LED',(.104,f+.060,deck(f+.060)+.0105),.0034,.002,RED,(0,-math.sin(angle),math.cos(angle)),24)
-    for i in range(38):box('CPU rear vent '+str(i),(-.142+i*.0078,f+.1915,.0838),(.0021,.009,.0007),dark,0)
+    for i in range(38):box('CPU rear vent '+str(i),(-.1165+i*.0055,f+.1935,.068),(.0025,.0012,.018),dark,0)
     for x in (-.18,.18):
         for y in (cy-.07,cy+.07):cyl('CPU rubber foot',(x,y,.006),.010,.010,RUBBER,(0,0,1),20)
     # DIN sockets on the back, observed in the museum object description.
     for x in (.11,.145,.18):
-        cyl('CPU rear DIN socket',(x,cy+.103,.043),.006,.002,dark,(0,1,0),24)
+        cyl('CPU rear DIN socket',(x,cy+.103,.030),.006,.002,dark,(0,1,0),24)
         for i in range(5):
-            a=i*math.tau/5;cyl('CPU DIN pin',(x+.003*math.cos(a),cy+.1045,.043+.003*math.sin(a)),.00055,.001,CHROME,(0,1,0),8)
+            a=i*math.tau/5;cyl('CPU DIN pin',(x+.003*math.cos(a),cy+.1045,.030+.003*math.sin(a)),.00055,.001,CHROME,(0,1,0),8)
     trs_own(group,start)
 
     # Expansion interface: shallow front section with a raised rear monitor shelf.
@@ -200,13 +233,13 @@ def build_trs80():
     for name,x,z,w,h in [('CRT left border',-.1805,.156,.015,.234),('CRT right border',.098,.156,.006,.234),('CRT top border',-.039,.2645,.274,.017),('CRT bottom border',-.039,.0425,.274,.007)]:
         box(name,(x,.009,z0+z),(w,.016,h),charcoal,.001)
     # Rounded-rectangle rings form the actual deep, sloping CRT bezel.
-    def ring(w,h,y,z,r=5,n=64):
+    def ring(w,h,y,z,r=5,n=48):
         points=[]
         for i in range(n):
             a=math.tau*i/n;c=math.cos(a);s=math.sin(a)
             points.append((-.039+w/2*math.copysign(abs(c)**(2/r),c),y,z+h/2*math.copysign(abs(s)**(2/r),s)))
         return points
-    n=64;outer=[]
+    n=48;outer=[]
     for i in range(n):
         a=math.tau*i/n;c=math.cos(a);ss=math.sin(a);r=max(abs(c),abs(ss))
         outer.append((-.039+.135*c/r,.003,z0+.151+.108*ss/r))
@@ -214,7 +247,7 @@ def build_trs80():
     o=mesh('deep rounded CRT bezel',outer+inner,[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)],charcoal)
     for face in o.data.polygons:face.use_smooth=True
     # Glass rings bow forward smoothly. No emissive image: source screen is off.
-    verts=[(-.039,.009,z0+.151)];rings=12
+    verts=[(-.039,.009,z0+.151)];rings=7
     for j in range(1,rings+1):
         t=j/rings;verts.extend(ring(.244*t,.199*t,.009+.017*t*t,z0+.151,r=3.8))
     faces=[(0,1+i,1+(i+1)%n) for i in range(n)]
