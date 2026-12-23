@@ -295,6 +295,43 @@ checks. `work/preview/` contains the assembled inspection pages and downloads.
 Generated files are ignored by Git; previous outputs and failed candidates are
 retained under `work/`.
 
+## Modeling tools: Blender → Forma → Sculta → Bob
+
+The models here were built with Blender, and newer, faster agent-oriented
+engines now sit beside it:
+
+1. **[Blender](https://www.blender.org/)**
+   ([source](https://projects.blender.org/blender/blender)): the production
+   pipeline. X_eTaL definitions generate Blender Python, Blender builds and
+   validates each GLB, and Cycles renders the README images and the
+   spot-the-differences comparisons. A build takes about a minute, and a
+   comparison render about 10 s per view.
+2. **Forma** (`forma`, `Forma-Pipe`, `*.forma`; github.com/wrong-nebula/forma,
+   now redirecting to Sculta): a small pure-Rust headless modeler for AI agents,
+   driven by a short declarative pipe language
+   (`box(...) | bevel(...) | cut(...)`). It builds watertight solids in
+   milliseconds. It was explored in
+   [try-forma](https://github.com/softwarewrighter/try-sculta), now
+   try-sculta.
+3. **[Sculta](https://github.com/wrong-nebula/sculta)**: Forma renamed
+   (2026-12-15), with `Sculta-Pipe` and `*.sculta` scripts. The models in
+   [try-sculta](https://github.com/softwarewrighter/try-sculta)
+   ([live](https://softwarewrighter.github.io/try-sculta/)) build unchanged
+   after the rename.
+4. **[Bob](https://github.com/Bndrwe/bob)**: a Sculta-Pipe compatible modeling,
+   lighting and rendering engine with a path tracer. Its
+   [macOS build](https://github.com/Bndrwe/bob/tree/main/tools/metal) runs on
+   Metal. This repo uses it in two places:
+   - [`scripts/bob_fit/`](scripts/bob_fit/README.md) fits a parametric Bob
+     model to the reference photos automatically. One build-and-score pass
+     against three photos takes about 0.14 s, against about a minute for a
+     Blender build.
+   - `scripts/spot_bob.py` renders every comparison view with Bob from the
+     GLB, using the same camera as the photo.
+
+Blender stays the source of the published models. Bob is used where
+iteration speed matters: fitting dimensions to photos, and fast previews.
+
 ## Reference-driven refinement
 
 Read [less-worse.md](less-worse.md), the requested reusable feedback loop, and the
