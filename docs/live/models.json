@@ -36,7 +36,7 @@
     "name": "IBM 029 keypunch",
     "glb": "029/ibm029.glb",
     "report": "029/report.json",
-    "bytes": 972052,
+    "bytes": 971336,
     "ambient_occlusion": true
   },
   {

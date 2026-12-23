@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-23T21:05:16+00:00",
+  "generated_utc": "2026-12-23T21:28:17+00:00",
   "models": [
     {
       "id": "2741",
@@ -572,8 +572,8 @@
       "name": "IBM 029 keypunch",
       "glb": "data/029/ibm029.glb",
       "before_glb": "data/029/prior-ibm029.glb",
-      "glb_sha256": "6863b567d4e7",
-      "glb_generated_utc": "2026-12-23T20:32:26.789885+00:00",
+      "glb_sha256": "9d826046bcc8",
+      "glb_generated_utc": "2026-12-23T21:24:58.363044+00:00",
       "before_sha256": "fd06d57cd0c7",
       "before_generated_utc": "2026-12-14T20:09:34.687169+00:00",
       "baseline": "20261222",
@@ -631,7 +631,7 @@
             "hide": []
           },
           "bob": "data/029/lcm-bob.jpg",
-          "bob_ms": 1934
+          "bob_ms": 1933
         },
         {
           "id": "waelder",
@@ -686,7 +686,7 @@
             "hide": []
           },
           "bob": "data/029/waelder-bob.jpg",
-          "bob_ms": 3168
+          "bob_ms": 3148
         }
       ]
     },
