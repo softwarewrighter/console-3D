@@ -1,6 +1,6 @@
 number = 40
 slug = "029-rework"
-status = "pending"
+status = "completed"
 description = """
 # IBM 029: rework from the lcm (mabel) photo
 
@@ -8,4 +8,5 @@ Asked by the user 2026-12-22: "..."""
 role = "production"
 context_files = []
 created_at = "2026-12-22T19:28:32"
-commits = []
+completed_at = "2026-12-22T20:11:45"
+commits = ["d05acb1c15ed6e485f4cdc4a392a1bb094c286fd"]
