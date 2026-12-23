@@ -1,0 +1,11 @@
+number = 48
+slug = "1130-display-box"
+status = "pending"
+description = """
+# 048 1130 display box proportions (feedback 20261222-222553)
+
+Note (1130/chm..."""
+role = "production"
+context_files = []
+created_at = "2026-12-22T22:26:57"
+commits = []

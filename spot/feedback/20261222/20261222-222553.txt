@@ -1,0 +1,7 @@
+spot the differences
+saved: 20261222-222553
+model: 1130 (IBM 1130 computing system), glb sha256 b46f54047931
+prior model: baseline 20261222, glb sha256 fd712aa35a47
+photo id: 1130/chm (1400 x 1050 px, sha256 fbadff232d2e)
+circle: x 705, y 132, radius 154
+note: the display is a rectangular box with depth, the model shows it as flat.  Proportions are off.  photo shows short display panel, model shows tall one.
