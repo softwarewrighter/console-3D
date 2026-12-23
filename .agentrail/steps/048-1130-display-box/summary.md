@@ -1,0 +1,1 @@
+Display box 0.720x0.145x0.150 m, 8 cm back. sha256 17e6e6bdefe4.
