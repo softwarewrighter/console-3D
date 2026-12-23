@@ -1,13 +1,13 @@
 {
-  "generated_utc": "2026-12-23T18:36:51+00:00",
+  "generated_utc": "2026-12-23T19:54:57+00:00",
   "models": [
     {
       "id": "2741",
       "name": "IBM 2741 APL terminal",
       "glb": "data/2741/ibm2741.glb",
       "before_glb": "data/2741/prior-ibm2741.glb",
-      "glb_sha256": "a30bac680e46",
-      "glb_generated_utc": "2026-12-23T04:08:52.983027+00:00",
+      "glb_sha256": "fa282009e3b6",
+      "glb_generated_utc": "2026-12-23T19:39:00.097317+00:00",
       "before_sha256": "bc86ee8e2951",
       "before_generated_utc": "2026-12-21T03:50:02.277662+00:00",
       "baseline": "20261222",
@@ -43,27 +43,29 @@
           },
           "view": {
             "position": [
-              0.0,
-              0.7873237729072571,
-              0.5659739375114441
+              -0.0045900000259280205,
+              0.4762299954891205,
+              0.3402000069618225
             ],
             "target": [
-              0.0,
-              0.06674999743700027,
-              0.00299999862909317
+              -0.007249999791383743,
+              0.18042999505996704,
+              0.07095000147819519
             ],
             "up": [
-              0.0,
-              0.6156615018844604,
-              -0.7880107760429382
+              0.004649994894862175,
+              0.6731091737747192,
+              -0.7395285367965698
             ],
-            "fov": 33.39848846798724,
+            "fov": 48.18650045779757,
             "shift": [
-              -7.450580596923828e-09,
-              -0.02189231663942337
+              0.0,
+              0.0
             ],
             "hide": []
-          }
+          },
+          "bob": "data/2741/front-bob.jpg",
+          "bob_ms": 3008
         }
       ]
     },
@@ -129,7 +131,9 @@
               -0.049388498067855835
             ],
             "hide": []
-          }
+          },
+          "bob": "data/1053/chm-2022-bob.jpg",
+          "bob_ms": 1123
         },
         {
           "id": "chm",
@@ -182,7 +186,9 @@
               -0.03499012440443039
             ],
             "hide": []
-          }
+          },
+          "bob": "data/1053/chm-bob.jpg",
+          "bob_ms": 996
         }
       ]
     },
@@ -250,7 +256,9 @@
             "hide": [
               "ground"
             ]
-          }
+          },
+          "bob": "data/1130/chm-2022-bob.jpg",
+          "bob_ms": 2847
         },
         {
           "id": "chm",
@@ -305,7 +313,9 @@
             "hide": [
               "ground"
             ]
-          }
+          },
+          "bob": "data/1130/chm-bob.jpg",
+          "bob_ms": 3593
         }
       ]
     },
@@ -371,7 +381,9 @@
               -0.13694781064987183
             ],
             "hide": []
-          }
+          },
+          "bob": "data/5100/mfk-bern-bob.jpg",
+          "bob_ms": 4929
         },
         {
           "id": "norsk-teknisk",
@@ -426,7 +438,9 @@
             "hide": [
               "5100 tape cartridge"
             ]
-          }
+          },
+          "bob": "data/5100/norsk-teknisk-bob.jpg",
+          "bob_ms": 1207
         }
       ]
     },
@@ -492,7 +506,9 @@
               0.0
             ],
             "hide": []
-          }
+          },
+          "bob": "data/3279/finnegan-bob.jpg",
+          "bob_ms": 2494
         },
         {
           "id": "rcsri",
@@ -545,7 +561,9 @@
               0.0
             ],
             "hide": []
-          }
+          },
+          "bob": "data/3279/rcsri-bob.jpg",
+          "bob_ms": 4079
         }
       ]
     },
@@ -732,7 +750,9 @@
             "hide": [
               "right graphics monitor"
             ]
-          }
+          },
+          "bob": "data/pcdual/rijcke-bob.jpg",
+          "bob_ms": 4494
         },
         {
           "id": "boffy",
@@ -789,7 +809,9 @@
               "static PC drive latch label ink",
               "static PC drive latch label paper"
             ]
-          }
+          },
+          "bob": "data/pcdual/boffy-bob.jpg",
+          "bob_ms": 1698
         }
       ]
     },
@@ -860,7 +882,9 @@
               "mini disk drive assembly",
               "video monitor assembly"
             ]
-          }
+          },
+          "bob": "data/trs80/binarysequence-bob.jpg",
+          "bob_ms": 2687
         },
         {
           "id": "jueden",
@@ -913,7 +937,9 @@
               -0.06159999966621399
             ],
             "hide": []
-          }
+          },
+          "bob": "data/trs80/jueden-bob.jpg",
+          "bob_ms": 4751
         },
         {
           "id": "flominator",
@@ -970,7 +996,9 @@
               "interconnect cables",
               "mini disk drive assembly"
             ]
-          }
+          },
+          "bob": "data/trs80/flominator-bob.jpg",
+          "bob_ms": 1735
         },
         {
           "id": "rama",
@@ -1027,7 +1055,9 @@
               "mini disk drive assembly",
               "interconnect cables"
             ]
-          }
+          },
+          "bob": "data/trs80/rama-bob.jpg",
+          "bob_ms": 1944
         }
       ]
     },
@@ -1093,7 +1123,9 @@
               -0.006126884836703539
             ],
             "hide": []
-          }
+          },
+          "bob": "data/cor24/top-bob.jpg",
+          "bob_ms": 1524
         }
       ]
     }

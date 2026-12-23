@@ -1,24 +1,24 @@
 {
   "model": "2741",
-  "generated_utc": "2026-12-23T04:08:52.983027+00:00",
+  "generated_utc": "2026-12-23T19:39:00.097317+00:00",
   "blender": "5.3.0",
   "mesh_count": 14,
-  "triangle_count": 13648,
+  "triangle_count": 13324,
   "draw_calls": 17,
-  "glb_bytes": 1132868,
+  "glb_bytes": 1148240,
   "dimensions_m": [
-    0.6720000505447388,
-    0.4060000032186508,
-    0.21607406846784905
+    0.5700000524520874,
+    0.38100001215934753,
+    0.29407406475711984
   ],
   "glb_round_trip": "mesh names and bounds passed",
-  "dimension_status": "Provisional photographic proportions. 2741 OEM desk envelope does not constrain desktop shell.",
+  "dimension_status": "True scale: cover top 190.5 mm above the desk (IBM A27-3002-0 p15: 36.5 in overall on a 29 in desk top); width, depth and vertical proportions from the photo fit (scripts/landmark_fit/2741/fit.py: 0.75 in key pitch, 13 in position scale, known focal length).",
   "ambient_occlusion": {
     "image": "ibm2741-ao.jpg",
     "size_px": 1024,
-    "jpeg_bytes": 184250,
+    "jpeg_bytes": 194940,
     "samples": 512,
-    "distance_m": 0.0706,
+    "distance_m": 0.0599,
     "uv_map": "ambient occlusion",
     "texcoord": 1,
     "ground_plane": true,
@@ -38,6 +38,6 @@
     ],
     "clear_faces_removed_while_baking": [],
     "uv_packing": "smart_project margin (pack_islands left islands outside the image)",
-    "uv_coverage": 0.693
+    "uv_coverage": 0.695
   }
 }

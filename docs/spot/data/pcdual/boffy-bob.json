@@ -1,0 +1,27 @@
+{
+ "key": "3f82df6bdd986c59",
+ "version": 1,
+ "glb_sha256": "495ee7a14a19",
+ "camera_sha256": "935ba6e19fc2",
+ "size": [
+  962,
+  708
+ ],
+ "ms": 1698,
+ "export_s": 0.0,
+ "spp": 64,
+ "device": "metal",
+ "canvas": [
+  966,
+  712
+ ],
+ "mode": "canvas",
+ "parts": 31,
+ "render": "render backend=metal 966x712 spp=64 bounces=6 tris=46302 lights=1 device=\"Apple M1 Max\" as=60.451ms trace=1349.231ms finish=49.263ms",
+ "alignment": {
+  "dx": -0.02,
+  "dy": -0.06,
+  "mean_px": 0.19,
+  "within_2px": 0.981
+ }
+}
