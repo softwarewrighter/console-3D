@@ -9,7 +9,7 @@ Copied paths (from the commit, `git show f6301d7:<path>`):
 
 - COPYRIGHT
 - LICENSE
-- README.md (changed: two-part desk top, plain door, 440 parts)
+- README.md (changed: two-part desk top, plain door, display face, 446 parts)
 - justfile (the source repository's recipes, for reference; not used here)
 - make-ibm1130.xtl (changed: viewer card text)
 - Ibm1130.xtl
@@ -88,5 +88,10 @@ full diff.
   white panel, hinged at its back edge; tilted fills close the wedge gaps
   under the slope; the printer stands on the shelf. Ibm1130Desk.xtl,
   Ibm1130Keyboard.xtl, Ibm1130Colors.xtl (shelfGray), Ibm1130Printer.xtl.
+- Ibm1130DisplayPanel.xtl (display face, spot note 20261222-220356): black
+  only over the lamp field (0.516 m), light end panels (0.102 m each) behind
+  the EPO knob and the mode switch, the lamp field's x positions 0.9 of the
+  source's; the sign's letters and digits as separate blocks so it reads as
+  lettering.
 - README.md, make-ibm1130.xtl: describe the flush panel and the plain door
-  with its badge; 440 parts, 11,964 triangles.
+  with its badge; 446 parts, 12,036 triangles.

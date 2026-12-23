@@ -30,7 +30,7 @@ The 3D model is constructed from scanned IBM service manual diagrams (`1130-diag
 - **Desk Height**: 29.1 inches (0.740 m)
 - **Total Height**: 44.1 inches (1.121 m) to the top of the elevated display panel
 
-### Semantic Component Hierarchy (440 Parts, 11,964 Triangles)
+### Semantic Component Hierarchy (446 Parts, 12,036 Triangles)
 Every component is grouped and named for easy programmatic access:
 
 - **Desk & Cabinet Frame**:
@@ -47,7 +47,7 @@ Every component is grouped and named for easy programmatic access:
 - **Elevated Console Display Panel**:
   - Mounted above the printer on twin steel riser posts.
   - **IBM 1130 Computing System** nameplate: a white sign standing on the top left of the display, a black IBM block and black 1130 lettering.
-  - Emergency Power Off (**EPO**) circular bezel with bright red pull switch on the left.
+  - Three-part face: a black lamp field between light end panels; the left end carries the Emergency Power Off (**EPO**) circular bezel with bright red pull switch, the right end the mode switch.
   - Fluted **Rotary Mode Switch** on the right with 7 indexed positions (`Int Run`, `Run`, `SI`, `Disp`, `Load`, `SS`, `SMC`).
   - **6 Register Rows** with alternating light and dark gray 4-bit nibble background bands and warm glowing incandescent amber indicator lamps (`IAR`, `SAR`, `SBR`, `AFR`, `ACC`, `EXT`).
   - Center and right timing lights (`T0`–`T7`), cycle controls, operation register, interrupt levels, and cycle counters.
@@ -67,7 +67,7 @@ Every component is grouped and named for easy programmatic access:
 - [`Ibm1130Printer.xtl`](file:///Users/mike/github/softwarewrighter/s1130-3D/Ibm1130Printer.xtl) -- Selectric printer with platen, knobs, typeball carriage, cover, and 16 bit toggle switches.
 - [`Ibm1130DisplayPanel.xtl`](file:///Users/mike/github/softwarewrighter/s1130-3D/Ibm1130DisplayPanel.xtl) -- Elevated display console, badge, EPO, rotary switch, register nibble bands, and lamps.
 - [`Ibm1130DiskDrive.xtl`](file:///Users/mike/github/softwarewrighter/s1130-3D/Ibm1130DiskDrive.xtl) -- front-loading 2315 disk drive, cartridge door, spindle, CE switches, and meters.
-- [`Ibm1130.xtl`](file:///Users/mike/github/softwarewrighter/s1130-3D/Ibm1130.xtl) -- Master assembly connecting all 440 semantic parts, studio lighting, PBR materials, and 5 camera rigs.
+- [`Ibm1130.xtl`](file:///Users/mike/github/softwarewrighter/s1130-3D/Ibm1130.xtl) -- Master assembly connecting all 446 semantic parts, studio lighting, PBR materials, and 5 camera rigs.
 - [`make-ibm1130.xtl`](file:///Users/mike/github/softwarewrighter/s1130-3D/make-ibm1130.xtl) -- Main executable driver that generates scripts, runs Blender in batch mode, exports assets, renders PNGs, and writes the web viewer.
 - [`justfile`](file:///Users/mike/github/softwarewrighter/s1130-3D/justfile) -- Task runner recipes.
 
@@ -107,7 +107,7 @@ Use mouse drag to orbit, right-drag to pan, and the scroll wheel or trackpad to 
 The disk/CE area is modeled with a hinged right-hand tabletop/service hatch, recessed CE controls, and a front-loading cartridge mechanism hidden behind the closed blue front cover. The **Open Service Hatch** button toggles the tabletop between its closed and nearly 90-degree open views.
 
 ### 3. Generated Files (`work/ibm1130/out/`)
-- **`ibm1130.glb`**: Binary glTF 2.0 (1.1 MB) containing all 440 named parts, materials, and hierarchy.
+- **`ibm1130.glb`**: Binary glTF 2.0 (1.1 MB) containing all 446 named parts, materials, and hierarchy.
 - **`ibm1130.blend`**: Native Blender scene with cameras, materials, and lights.
 - **`ibm1130.obj` / `ibm1130.mtl`**: Standard Wavefront OBJ and MTL files.
 - **Rendered Multi-Camera PNGs**:
