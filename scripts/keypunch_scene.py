@@ -158,18 +158,37 @@ def build_029():
     kp_unit('hopper left cover block',.106,.237,.156,.04,TOP,.09,body)
     kp_unit('IBM 29 cover',.237,.536,.168,.06,TOP-.006,.062,body)
     c=FP(.246,.0605);pc_plate('029 IBM 29 head nameplate',(.4265,c.y,c.z),.10,.019,labelmat,FACE_A)
-    # Hopper: a well in the top with the card stack and the card weight's arms.
-    kp_box('hopper base',(.321,.17,1.07),(.43,.25,.06),body,.001)
-    # Rims stop at the right cheek and sit just under the top, clear of its faces.
-    kp_box('hopper front wall',(.3425,.053,1.132),(.271,.017,.064),body,.001)
-    kp_box('hopper rear top',(.292,.245,1.132),(.372,.11,.064),body,.002)
-    kp_box('hopper left rim',(.1565,.125,1.132),(.101,.13,.064),body,.001)
-    kp_box('hopper dark floor',(.3425,.125,1.102),(.271,.13,.004),black,0)
-    kp_box('hopper card stack',(.3435,.13,1.127),(CARD_W,.09,.046),paper,.001)
-    kp_box('card weight crossbar',(.345,.172,1.158),(.20,.02,.014),body,.001)
-    for x in (.2835,.4065):
-        kp_box('card weight arm',(x,.105,1.163),(.054,.15,.016),body,.002)
-        kp_box('card weight arm nose',(x,.037,1.145),(.054,.018,.05),body,.002)
+    # Hopper (step 055): a well open from above, nothing over it, so the operator
+    # drops decks in. Measured from the lcm camera (pixels back-projected onto
+    # the rim and front planes) and checked against waelder, righto, vysotsky and
+    # the flickr oblique: opening x .211-.474 at the rim (z 1.164), from the
+    # front lip (y .062) back to y .26 (rear edge at about 80% of the top's depth
+    # in lcm and waelder alike); dark walls; a rod across the rear wall (righto,
+    # flickr, waelder), x .212-.44, about 3 cm under the rim (waelder ray).
+    # A thin deck (about 2 cm: the 4 px top face in lcm, 10 px in righto) stands
+    # on edge facing the operator just behind the fingers, its top edge at z
+    # 1.175, between the rim and the finger tops (lcm, righto, vysotsky).
+    kp_box('hopper base',(.321,.17,1.047),(.43,.25,.034),body,.001)
+    # Walls stop at the right cheek and sit just under the top, clear of its faces.
+    kp_box('hopper front wall',(.3425,.053,1.114),(.271,.017,.100),body,.001)
+    kp_box('hopper rear wall',(.292,.285,1.114),(.372,.03,.100),body,.002)
+    kp_box('hopper left rim',(.1565,.165,1.114),(.101,.21,.100),body,.001)
+    kp_box('hopper dark floor',(.3425,.166,1.066),(.271,.208,.004),black,0)
+    kp_box('hopper rear wall liner',(.3425,.2685,1.115),(.267,.001,.096),black,0)
+    for x in (.2085,.4765):kp_box('hopper side wall liner',(x,.166,1.115),(.001,.203,.096),black,0)
+    cyl('029 hopper rear rod',(.326,.25,1.133),.008,.228,alu,(1,0,0),16)
+    kp_box('hopper card deck',(.3425,.108,1.1215),(CARD_W,.022,.107),paper,.001)
+    # Two card fingers stand on the front lip only: x .256-.305 and .383-.431
+    # at the rim, tapering to .041 wide at their tops 3.3 cm above it (lcm
+    # 38 -> 31 px; waelder 54 -> 44 px). The vertical front face carries a short
+    # flat top; the rear falls away into the well (no top face shows in lcm or
+    # waelder).
+    yz=[(.0615,1.10),(.0615,1.164),(.0615,1.197),(.074,1.197),(.095,1.164),(.095,1.10)]
+    for xc in (.2805,.407):
+        hw=lambda z:.0245-.004*max(0,z-1.164)/.033
+        verts=[(xc-hw(z),y,z) for y,z in yz]+[(xc+hw(z),y,z) for y,z in yz]
+        faces=[(0,1,4,5),(1,2,3,4),(6,11,10,7),(7,10,9,8)]+[(i,(i+1)%6,(i+1)%6+6,i+6) for i in range(6)]
+        mesh('029 hopper card finger',verts,faces,body,.001)
     # Right bed: aluminium with the V-shaped wire card lever, a chrome roller
     # and the dark feed throat.
     kp_fbox('right aluminium bed plate',.20,.41,.07,.15,-.066,-.06,alu,0)
