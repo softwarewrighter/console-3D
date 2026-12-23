@@ -1,0 +1,7 @@
+spot the differences
+saved: 20261223-083917
+model: trs80 (TRS-80 Model I), glb sha256 bc0b6073b02c
+prior model: baseline 20261222, glb sha256 ea03ae2040b3
+photo id: trs80/rama (1400 x 540 px, sha256 a71315b6e489)
+circle: x 360, y 117, radius 282
+note: The photo shows two raised sections to hold a monitor, the model does not.  the openings on the expansion unit differ, the vents are supposed to be at the top edge

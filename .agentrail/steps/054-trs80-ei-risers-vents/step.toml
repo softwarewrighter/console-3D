@@ -1,0 +1,8 @@
+number = 54
+slug = "trs80-ei-risers-vents"
+status = "pending"
+description = "# 054 TRS-80 expansion interface: monitor risers, top-edge vents, front openi..."
+role = "production"
+context_files = []
+created_at = "2026-12-23T08:40:26"
+commits = []
