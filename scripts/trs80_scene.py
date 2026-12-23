@@ -65,42 +65,33 @@ def build_trs80():
 
     # Keyboard/CPU, museum width 424 mm, depth 205 mm, rear height 85 mm.
     group=trs_group('keyboard CPU assembly');start=len(PARTS);cy=-.235
-    # Case after the binarysequence photo: a tall front with a large rounded nose
-    # (upper shell over a lower shell, dark seam between), a narrow silver rim
-    # round a recessed black well, and a top rising gently to a flat rear strip.
-    f=cy-.1025;angle=math.radians(10)
+    # Case after the binarysequence photo (note 20261222-195627): one shell with
+    # flat, straight-sided ends that carry the profile: a tall front with a
+    # rounded nose, a narrow silver rim rising gently round the recessed black
+    # well, then a raised rear strip (the vents) reached by a sloped facet,
+    # which shows on each end as a rising triangle at the rear corner. Upper
+    # shell over a lower shell, dark seam between.
+    f=cy-.1025;angle=math.radians(10);R=f+.205
     def deck(y):return .036+(y-f)*math.tan(angle)
-    def top(y):return .056+(y-f-.014)*(.024/.172)
+    def top(y):return .056+(y-f-.014)*(.018/.158)
     nose=[(f,.042),(f+.0019,.049),(f+.007,.0541),(f+.014,.056)]
-    rear=[(f,.012),(f+.205,.012),(f+.205,.072),(f+.2025,.0775),(f+.197,.080),(f+.186,.080)]
-    wy0,wy1,wx=f+.020,f+.180,.1925
-    outer=rear+[(wy1,top(wy1)),(wy0,top(wy0))]+list(reversed(nose))
-    # End caps lofted through slices that round the plan-view corners (15 mm
-    # radius, binarysequence and davejones), the same outline at every height.
-    rc=.015;R=f+.205
-    def end_cap(side):
-        slices=[(wx,0)]+[(.212-rc+rc*math.sin(math.radians(t)),t) for t in (0,30,55,80)]
-        verts=[]
-        for x,t in slices:
-            c=math.cos(math.radians(t))
-            for y,z in outer:
-                if y<f+rc:y=f+rc-(f+rc-y)*c
-                elif y>R-rc:y=R-rc+(y-(R-rc))*c
-                verts.append((side*x,y,z))
-        m=len(outer);k=len(slices)
-        faces=[tuple(reversed(range(m))),tuple(range((k-1)*m,k*m))]
-        faces+=[(j*m+i,j*m+(i+1)%m,(j+1)*m+(i+1)%m,(j+1)*m+i) for j in range(k-1) for i in range(m)]
-        o=mesh('CPU silver case end',verts,faces,silver)
-        for face in o.data.polygons[2+m:]:face.use_smooth=True
-    for side in (-1,1):end_cap(side)
+    rear=[(f,.012),(R,.012),(R,.076),(R-.003,.0815),(R-.007,.084),(f+.186,.084),(f+.172,top(f+.172))]
+    wy0,wy1,wx=f+.020,f+.170,.1925
+    # Same vertex count in both profiles, so the ends and the middle loft as
+    # one mesh; between them the well's side walls.
+    outer=rear+[(wy1,top(wy1)),(wy1-.0005,top(wy1-.0005)),(wy0+.0005,top(wy0+.0005)),(wy0,top(wy0))]+list(reversed(nose))
     well=rear+[(wy1,top(wy1)),(wy1,deck(wy1)-.003),(wy0,deck(wy0)-.003),(wy0,top(wy0))]+list(reversed(nose))
-    profile('CPU silver case',-wx,wx,well,silver,.002)
-    # Dark seam between the shells, following the rounded plan outline.
+    sections=[(-.212,outer),(-wx,outer),(-wx,well),(wx,well),(wx,outer),(.212,outer)]
+    m=len(outer);verts=[(x,y,z) for x,prof in sections for y,z in prof];k=len(sections)
+    faces=[tuple(reversed(range(m))),tuple(range((k-1)*m,k*m))]
+    faces+=[(j*m+i,j*m+(i+1)%m,(j+1)*m+(i+1)%m,(j+1)*m+i) for j in range(k-1) for i in range(m)]
+    mesh('CPU silver case',verts,faces,silver,.002)
+    # Dark seam between the shells, round the straight sides.
     def outline(off):
-        pts=[]
+        rc=.004;pts=[]
         for cx,cyy,a0 in [(.212-rc,R-rc,0),(-.212+rc,R-rc,90),(-.212+rc,f+rc,180),(.212-rc,f+rc,270)]:
-            for j in range(6):
-                a=math.radians(a0+j*18);pts.append((cx+(rc+off)*math.cos(a),cyy+(rc+off)*math.sin(a)))
+            for j in range(3):
+                a=math.radians(a0+j*45);pts.append((cx+(rc+off)*math.cos(a),cyy+(rc+off)*math.sin(a)))
         return pts
     o_out=outline(.0006);o_in=outline(-.003);m=len(o_out)
     verts=[(x,y,z) for ring_,z in [(o_out,.0304),(o_out,.0316),(o_in,.0316),(o_in,.0304)] for x,y in ring_]
@@ -136,10 +127,12 @@ def build_trs80():
         name=('keypad ' if k['group']=='keypad' else 'CPU ')+k['label']+' key '+str(i)
         trs_key(name,x,y,deck(y)+.008,k['width']*pitch-.002,k.get('cell'),atlas,k['ivory'])
     # Small Radio Shack | TRS-80 | MICROCOMPUTER SYSTEM strip on the rim behind the number row.
-    by=f+.184;slope=math.atan(.024/.172)
-    trs_plate('CPU model badge',(.009,by,top(by)+.0007),.110,.012,badges['cpu'],(slope,0,0))
+    # Small Radio Shack | TRS-80 | MICROCOMPUTER SYSTEM strip on the sloped
+    # facet up to the rear strip, behind the number row.
+    facet=math.atan2(.084-top(f+.172),.014);by=f+.179
+    trs_plate('CPU model badge',(.009,by,(top(f+.172)+.084)/2+.0006),.110,.012,badges['cpu'],(facet,0,0))
     cyl('CPU power LED',(.104,f+.060,deck(f+.060)+.0105),.0034,.002,RED,(0,-math.sin(angle),math.cos(angle)),24)
-    for i in range(38):box('CPU rear vent '+str(i),(-.142+i*.0078,f+.1965,.0799),(.0021,.009,.0007),dark,0)
+    for i in range(38):box('CPU rear vent '+str(i),(-.142+i*.0078,f+.1915,.0838),(.0021,.009,.0007),dark,0)
     for x in (-.18,.18):
         for y in (cy-.07,cy+.07):cyl('CPU rubber foot',(x,y,.006),.010,.010,RUBBER,(0,0,1),20)
     # DIN sockets on the back, observed in the museum object description.
