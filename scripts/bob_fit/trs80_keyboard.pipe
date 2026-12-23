@@ -1,0 +1,21 @@
+# TRS-80 Model I keyboard case, parametric. Keyboard frame: x centred, y from the front edge (0) back, z up from the table.
+W = 0.424          # width
+D = 0.205          # depth
+H = 0.052          # body top height
+W0 = 0.010         # where the sloped top starts (from the front)
+PK = 0.165         # peak position
+PZ = 0.077         # peak height
+LEAN = 36          # rear face lean from vertical, degrees
+RC = 0.007         # end-outline corner radius
+WY0 = 0.0137       # recess front edge
+WY1 = 0.1485       # recess back edge
+WL = 0.1888        # recess left edge (distance left of centre)
+WR = 0.1922        # recess right edge
+FOOT = PK + (PZ - H) * tan(radians(LEAN))
+def arc(cy, cz, a0, a1, n=4) = [(cy + RC*cos(radians(a0 + (a1-a0)*i/n)), cz + RC*sin(radians(a0 + (a1-a0)*i/n))) for i in range(n+1)]
+prof = arc(RC, RC, 270, 180) + arc(RC, H-RC, 180, 90) + [(W0, H), (PK, PZ), (FOOT, H)] + arc(D-RC, H-RC, 90, 0) + arc(D-RC, RC, 0, -90)
+case = extrude2d(prof, W) | rot(90,0,90) | move(-W/2,0,0) | mat(color=(0.57,0.55,0.44), metallic=0.85, roughness=0.26)
+SL = atan((PZ - H) / (PK - W0))
+def top(y) = H if y < W0 else H + (y - W0) * (PZ - H) / (PK - W0)
+recess = box(WL + WR, (WY1 - max(WY0, W0)) / cos(SL), 0.002) | rot(degrees(SL),0,0)
+  | move((WR - WL)/2, (max(WY0, W0) + WY1)/2, (top(max(WY0, W0)) + top(WY1))/2 + 0.0012) | mat(color=(0.03,0.03,0.03), roughness=0.6)

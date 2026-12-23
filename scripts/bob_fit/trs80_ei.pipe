@@ -1,0 +1,59 @@
+# TRS-80 Model I expansion interface, parametric, for the photo fit.
+# World frame of scripts/trs80_scene.py (Blender: Z up, front -Y, metres).
+# Defaults: case box from the first bob fit (chamfered version), the rest from the step 053 model;
+# plinth from the user side sketch 20261223-trs80-ei-shot (0.77 of the top, 0.2 of the height, centred).
+XC = 0.0004        # case centre x
+YF = -0.0248       # front face plane y
+W = 0.4266         # width
+D = 0.199          # depth
+Z0 = 0.021         # front face bottom (top of the dark recessed base)
+ZT = 0.087         # deck top
+RR = 0.017         # radius of the rounded top front edge (the vents sit on it)
+IN = 0.004         # base inset
+VX0 = -0.125       # vent band x (from XC)
+VX1 = 0.055
+PX0 = -0.185       # monitor support plinth: x ends (from XC)
+PX1 = 0.185
+GX0 = -0.115       # gap between the two halves (GX1 - GX0 < 0.006: one plinth)
+GX1 = 0.115
+SY0 = 0.023        # plinth base, behind the front face
+SY1 = 0.176
+SH = 0.017         # plinth height above the deck
+ST = 0.006         # taper of its front and rear ends
+LX0 = -0.201       # left front opening (cover or open slot), x from XC, z
+LX1 = -0.106
+LZ0 = 0.0338
+LZ1 = 0.0697
+HX = -0.0711       # round hole
+HZ = 0.0444
+HR = 0.004
+CX0 = -0.0443      # centre opening (panel or open connector)
+CX1 = 0.0502
+CZ0 = 0.0335
+CZ1 = 0.0700
+BX0 = 0.1184       # badge
+BX1 = 0.1721
+BZ0 = 0.0251
+BZ1 = 0.0835
+SA0 = 0.010        # left end cover A, y from the front face, z
+SA1 = 0.090
+SB0 = 0.100        # left end cover B
+SB1 = 0.190
+SZ0 = 0.030
+SZ1 = 0.070
+def rnd(n=6) = [(RR - RR*cos(radians(90*i/n)), ZT - RR + RR*sin(radians(90*i/n))) for i in range(n+1)]
+case = extrude2d([(0, Z0)] + rnd() + [(D, ZT), (D, Z0)], W) | rot(90, 0, 90) | move(XC - W/2, YF, 0) | mat(color=(0.5,0.5,0.5))
+base = box(W - 2*IN, D - 2*IN, Z0 + 0.001, z0=0) | move(XC, YF + D/2, 0) | mat(color=(0.05,0.05,0.05))
+# vents: a strip tangent to the rounded edge at 45 degrees, 0.7 of the arc long
+VC = RR * (1 - cos(radians(45)))
+vents = box(VX1 - VX0, RR * 1.1, 0.0012) | rot(45, 0, 0)
+  | move(XC + (VX0 + VX1)/2, YF + VC - 0.0004*0.707, ZT - RR + RR*0.707 + 0.0004*0.707) | mat(color=(0.05,0.05,0.05))
+_plinth = [(SY0, ZT - 0.001), (SY1, ZT - 0.001), (SY1 - ST, ZT + SH), (SY0 + ST, ZT + SH)]
+plinthL = extrude2d(_plinth, GX0 - PX0) | rot(90, 0, 90) | move(XC + PX0, YF, 0) | mat(color=(0.6,0.6,0.6))
+plinthR = extrude2d(_plinth, PX1 - GX1) | rot(90, 0, 90) | move(XC + GX1, YF, 0) | mat(color=(0.6,0.6,0.6))
+openL = box(LX1 - LX0, 0.002, LZ1 - LZ0) | move(XC + (LX0 + LX1)/2, YF, (LZ0 + LZ1)/2) | mat(color=(0.1,0.1,0.1))
+hole = cyl(HR, 0.002, axis=y) | move(XC + HX, YF, HZ) | mat(color=(0.1,0.1,0.1))
+openC = box(CX1 - CX0, 0.002, CZ1 - CZ0) | move(XC + (CX0 + CX1)/2, YF, (CZ0 + CZ1)/2) | mat(color=(0.1,0.1,0.1))
+badge = box(BX1 - BX0, 0.002, BZ1 - BZ0) | move(XC + (BX0 + BX1)/2, YF, (BZ0 + BZ1)/2) | mat(color=(0.9,0.9,0.9))
+sideA = box(0.002, SA1 - SA0, SZ1 - SZ0) | move(XC - W/2, YF + (SA0 + SA1)/2, (SZ0 + SZ1)/2) | mat(color=(0.7,0.7,0.7))
+sideB = box(0.002, SB1 - SB0, SZ1 - SZ0) | move(XC - W/2, YF + (SB0 + SB1)/2, (SZ0 + SZ1)/2) | mat(color=(0.7,0.7,0.7))
