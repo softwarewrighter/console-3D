@@ -14,8 +14,8 @@
   
   
 <script type="module">
-import init, * as bindings from '/console-3D/spot/spot-web-b9a86d39ebcb45ed.js';
-const wasm = await init({ module_or_path: '/console-3D/spot/spot-web-b9a86d39ebcb45ed_bg.wasm' });
+import init, * as bindings from '/console-3D/spot/spot-web-1c33ce66827eef5.js';
+const wasm = await init({ module_or_path: '/console-3D/spot/spot-web-1c33ce66827eef5_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -24,6 +24,6 @@ window.wasmBindings = bindings;
 dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
-<link rel="modulepreload" href="/console-3D/spot/spot-web-b9a86d39ebcb45ed.js" crossorigin="anonymous" integrity="sha384-DMm26PiJusDtg8lEf0iKvj58idCOZl6+HnrEDQUQy3fwUJSyNeqRmtUvjHveG8k8"><link rel="modulepreload" href="/console-3D/spot/snippets/spot-web-a46cd0268647d628/viewer.js" crossorigin="anonymous" integrity="sha384-MnHdKtqIzG9cWw90DQaeJMOyzKCMw6X0FUsotPp99BZAxpy4eBnkl8+l2lOiTNFX"><link rel="preload" href="/console-3D/spot/spot-web-b9a86d39ebcb45ed_bg.wasm" crossorigin="anonymous" integrity="sha384-9300GnEALbMuNJaDFNkXvDI2+mU95xqpC6f2Uyc3DbbfXCRRgdRZMJygx0Q179PC" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="/console-3D/spot/spot-web-1c33ce66827eef5.js" crossorigin="anonymous" integrity="sha384-DMm26PiJusDtg8lEf0iKvj58idCOZl6+HnrEDQUQy3fwUJSyNeqRmtUvjHveG8k8"><link rel="modulepreload" href="/console-3D/spot/snippets/spot-web-a46cd0268647d628/viewer.js" crossorigin="anonymous" integrity="sha384-Glaw30bQSHHeqj4BM3H/BVm/fJQE0sk42FZO7I3izT+QHi2sfSpvhINFIOZqbGSi"><link rel="preload" href="/console-3D/spot/spot-web-1c33ce66827eef5_bg.wasm" crossorigin="anonymous" integrity="sha384-zp4GJQWcICK+m5L43iBSL06KMwNrSK66BR/IfFLfFFrkDZd3y27196evv9/8vs0M" as="fetch" type="application/wasm"></head>
 <body></body>
 </html>

@@ -1,0 +1,1 @@
+Light end panels beside the black lamp field; sign lettering split into blocks. sha256 b46f540479.

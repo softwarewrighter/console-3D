@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-23T06:06:14+00:00",
+  "generated_utc": "2026-12-23T06:22:30+00:00",
   "models": [
     {
       "id": "2741",
@@ -191,8 +191,8 @@
       "name": "IBM 1130 computing system",
       "glb": "data/1130/ibm1130.glb",
       "before_glb": "data/1130/prior-ibm1130.glb",
-      "glb_sha256": "0c64154dc6dc",
-      "glb_generated_utc": "2026-12-23T03:52:17+00:00",
+      "glb_sha256": "b46f54047931",
+      "glb_generated_utc": "2026-12-23T06:08:01+00:00",
       "before_sha256": "fd712aa35a47",
       "before_generated_utc": "2026-10-31T14:57:13+00:00",
       "baseline": "20261222",
