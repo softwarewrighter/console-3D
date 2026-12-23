@@ -51,7 +51,8 @@ def trs_key(name,x,y,z,width,legend,atlas,ivory=False):
 
 
 def build_trs80():
-    silver=mat('TRS-80 silver painted ABS',(.39,.415,.43),.52,.34)
+    # Warm champagne brushed silver, as in binarysequence, jueden and davejones.
+    silver=mat('TRS-80 silver painted ABS',(.43,.395,.33),.52,.34)
     edge_silver=mat('TRS-80 bright trim',(.57,.59,.60),.7,.25)
     charcoal=mat('TRS-80 textured charcoal',(.018,.021,.022),.07,.52)
     mat('TRS-80 black keycaps',(.012,.014,.016),.03,.36)
@@ -137,7 +138,7 @@ def build_trs80():
     # Small Radio Shack | TRS-80 | MICROCOMPUTER SYSTEM strip on the rim behind the number row.
     by=f+.184;slope=math.atan(.024/.172)
     trs_plate('CPU model badge',(.009,by,top(by)+.0007),.110,.012,badges['cpu'],(slope,0,0))
-    cyl('CPU power LED',(.085,f+.058,deck(f+.058)+.0105),.0034,.002,RED,(0,-math.sin(angle),math.cos(angle)),24)
+    cyl('CPU power LED',(.104,f+.060,deck(f+.060)+.0105),.0034,.002,RED,(0,-math.sin(angle),math.cos(angle)),24)
     for i in range(38):box('CPU rear vent '+str(i),(-.142+i*.0078,f+.1965,.0799),(.0021,.009,.0007),dark,0)
     for x in (-.18,.18):
         for y in (cy-.07,cy+.07):cyl('CPU rubber foot',(x,y,.006),.010,.010,RUBBER,(0,0,1),20)

@@ -137,14 +137,15 @@
      "source": "5100-mfk-bern",
      "camera": {
       "azimuth": 0,
-      "elevation": 40,
+      "elevation": 45,
       "lens": 26,
-      "fill": 1.28,
+      "fill": 1.27,
       "at": [
        0.5,
-       0.485
+       0.46
       ]
-     }
+     },
+     "note": "camera fitted to the front panel (screen, switches, cartridge); the model keyboard deck is deeper than the photo's, so its lower rows land about 40 px low"
     },
     {
      "id": "norsk-teknisk",
@@ -157,15 +158,19 @@
      ],
      "crop_subject": "IBM 5100",
      "camera": {
-      "azimuth": -30,
-      "elevation": 15,
+      "azimuth": -40,
+      "elevation": 8,
       "lens": 50,
-      "fill": 0.95,
+      "fill": 0.88,
       "at": [
-       0.52,
-       0.5
+       0.545,
+       0.62
       ]
-     }
+     },
+     "hide": [
+      "5100 tape cartridge"
+     ],
+     "note": "the machine sits in its carrying case with the tape bay empty: the cartridge node is hidden; the case is not modelled"
     }
    ]
   },
@@ -334,16 +339,30 @@
       "mini disk drive assembly",
       "video monitor assembly"
      ],
+     "note": "camera solved from 36 photo points (key legends, keypad, case corners; rms 5.4 px): a long-lens crop, hence the large lens shift",
      "camera": {
-      "azimuth": 37,
-      "elevation": 25,
-      "roll": -3,
-      "lens": 40,
-      "fill": 0.95,
-      "at": [
-       0.5,
-       0.5
-      ]
+      "exact": {
+       "position": [
+        1.15521,
+        -1.74771,
+        1.22847
+       ],
+       "target": [
+        -0.85114,
+        -0.76488,
+        1.01902
+       ],
+       "up": [
+        0.02775,
+        0.26221,
+        0.96461
+       ],
+       "fov_vertical_deg": 10.6075,
+       "shift": [
+        1.94416,
+        -1.41066
+       ]
+      }
      }
     },
     {
@@ -390,10 +409,10 @@
       "azimuth": 0,
       "elevation": 12,
       "lens": 50,
-      "fill": 0.95,
+      "fill": 0.96,
       "at": [
-       0.5,
-       0.5
+       0.49,
+       0.52
       ]
      }
     }

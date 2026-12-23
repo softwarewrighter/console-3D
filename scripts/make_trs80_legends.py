@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'textures'
 BOLD = ['/usr/share/fonts/gnu-free/FreeSansBold.otf', '/System/Library/Fonts/Supplemental/Arial Bold.ttf']
 BOLD_ITALIC = ['/usr/share/fonts/gnu-free/FreeSansBoldOblique.otf', '/System/Library/Fonts/Supplemental/Arial Bold Italic.ttf']
-LEGEND = (236, 232, 204, 255)
+LEGEND = (250, 246, 218, 255)
 DARK = (18, 18, 16, 255)
 CELL = 128
 KEY_DEPTH = .012  # keytop depth in meters (scene: .016 base - .004)
@@ -56,17 +56,17 @@ def legend_cell(text, width_m, ivory):
     fill = DARK if ivory else LEGEND
     lines = text.split('\n')
     if text in ('↑', '↓', '←', '→'):
-        arrow(d, w / 2, CELL / 2, 62, text, fill)
+        arrow(d, w / 2, CELL / 2, 84, text, fill)
     elif len(lines) == 2:
-        f = font(BOLD, 36)
-        d.text((w / 2, CELL / 2 - 24), lines[0], font=f, fill=fill, anchor='mm')
-        d.text((w / 2, CELL / 2 + 22), lines[1], font=f, fill=fill, anchor='mm')
+        f = font(BOLD, 46)
+        d.text((w / 2, CELL / 2 - 27), lines[0], font=f, fill=fill, anchor='mm')
+        d.text((w / 2, CELL / 2 + 26), lines[1], font=f, fill=fill, anchor='mm')
     elif len(text) > 1:
         # Ivory ENTER keys: larger, dark legend so the keypad ENTER reads.
-        d.text((w / 2, CELL / 2 - 14 if not ivory else CELL / 2 - 18), text, font=font(BOLD, 34 if ivory else 26), fill=fill, anchor='mm')
+        d.text((w / 2, CELL / 2 - 14 if not ivory else CELL / 2 - 18), text, font=font(BOLD, 34 if ivory else 32), fill=fill, anchor='mm')
     else:
         # Keypad digits (and the shared slashed zero) are printed larger, as on the photo.
-        size = 72 if text.isdigit() or text == 'Ø' else 50
+        size = 80 if text.isdigit() or text == 'Ø' else 70
         d.text((w / 2, CELL / 2), text, font=font(BOLD, size), fill=fill, anchor='mm')
     # Solid legend color everywhere, shape in alpha only: smaller PNG, no dark fringes.
     alpha = im.resize((CELL, CELL), Image.LANCZOS).getchannel('A')
