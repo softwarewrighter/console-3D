@@ -87,6 +87,15 @@ def mesh(name, verts, faces, material, bevel=0):
     return edge(o, bevel) if bevel else o
 
 
+def tapered_profile(name, xs, yz, material, bevel=.002):
+    """profile() whose x extent varies along y: xs(y) -> (x0, x1)."""
+    n = len(yz)
+    verts = [(xs(y)[0], y, z) for y, z in yz]+[(xs(y)[1], y, z) for y, z in yz]
+    faces = [tuple(reversed(range(n))), tuple(range(n, 2*n))]
+    faces += [(i, (i+1) % n, (i+1) % n+n, i+n) for i in range(n)]
+    return mesh(name, verts, faces, material, bevel)
+
+
 def profile(name, x0, x1, yz, material, bevel=.002):
     n = len(yz)
     verts = [(x, y, z) for x in (x0, x1) for y, z in yz]
@@ -362,13 +371,20 @@ def build_2741(width, depth):
     # plain front face (no raised palm rail).
     half=width/2
     yz=[(-.205,.012),(.195,.012),(.195,.073),(.187,.096),(.172,.112),(.038,.112),(-.040,.073),(-.058,.047),(-.205,.029)]
+    # Feedback 2026-12-22 ("the cover that opens has diagonal lines not
+    # square"): the opening top cover is a trapezoid. Its seam with each cheek
+    # runs diagonally, from the full 0.25 m half-width at the carriage opening
+    # down to 0.225 m at its front edge above the scale; the cheeks widen to
+    # meet it and carry that width forward beside the keyboard deck.
+    def cover_half(y):
+        return .225+.025*min(max((y+.058)/.096,0),1)
     for side in (-1, 1):
-        x0,x1=sorted((side*half,side*.25))
-        profile(f'2741 outer cheek {side}',x0,x1,yz,CREAM,.006)
+        profile_xs=(lambda y,s=side:(-half,-cover_half(y))) if side<0 else (lambda y:(cover_half(y),half))
+        tapered_profile(f'2741 outer cheek {side}',profile_xs,yz,CREAM,.006)
     profile('2741 rear cover',-.25,.25,[(.155,.012),(.195,.012),(.195,.073),(.187,.096),(.172,.112),(.155,.112)],CREAM,.006)
-    profile('2741 low keyboard deck',-.25,.25,[(-.205,.017),(-.055,.017),(-.055,.047),(-.205,.029)],CREAM,.008)
+    profile('2741 low keyboard deck',-.225,.225,[(-.205,.017),(-.055,.017),(-.055,.047),(-.205,.029)],CREAM,.008)
     box('2741 front face',(0,-.2,.0205),(width,.012,.021),CREAM,.003)
-    profile('2741 nameplate shoulder',-.25,.25,[(-.058,.047),(-.042,.077),(.038,.112),(.060,.112),(-.025,.075)],CREAM,.006)
+    tapered_profile('2741 nameplate shoulder',lambda y:(-cover_half(y),cover_half(y)),[(-.058,.047),(-.042,.077),(.038,.112),(.060,.112),(-.025,.075)],CREAM,.006)
     # Spot-the-differences feedback 2026-12-20 ("keyboard keys differ"): the
     # keys fill a recess just larger than the packed rows, and the tall keys
     # at either side sit in their own slots in the light cover.
