@@ -37,9 +37,11 @@ l:d_isplayParts := { z ->
   # Start group for display panel
   t := (("console display panel", -0.370 0.240 1.070, flat) bp:g_roup 0)
 
-  # Two Support Posts rising from desk (world z 0.74 to 1.05)
-  t := t c_at (("display post left", -0.240 0.010 -0.160, 0.035 0.035 0.280, flat, co:charcoalCabinet, 0.0) bp:b_ox 0)
-  t := t c_at (("display post right", 0.240 0.010 -0.160, 0.035 0.035 0.280, flat, co:charcoalCabinet, 0.0) bp:b_ox 0)
+  # Two Support Posts rising from desk (world z 0.74 to 1.05), beside the
+  # printer, standing on the desk top, as the CHM photos show (x +-0.240 ran
+  # through the printer body)
+  t := t c_at (("display post left", -0.295 0.010 -0.175, 0.035 0.035 0.310, flat, co:charcoalCabinet, 0.0) bp:b_ox 0)
+  t := t c_at (("display post right", 0.295 0.010 -0.175, 0.035 0.035 0.310, flat, co:charcoalCabinet, 0.0) bp:b_ox 0)
 
   # Main Display Enclosure: off-white sheet metal casing
   t := t c_at (("display enclosure body", 0.0 0.0 0.0, 0.720 0.110 0.210, flat, co:panelOffWhite, 0.0) bp:b_ox 0)

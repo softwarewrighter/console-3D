@@ -3,7 +3,7 @@
  "commit": "f6301d7",
  "vendored_copy": "external/s1130-3D (see its VENDORED.md), built in console-3D with 'just build-1130'",
  "path": "work/ibm1130-local/work/ibm1130/out/ibm1130.glb",
- "sha256": "ac00c4a74e5441e6cfb5f239fbde3f17fbde7c3466183c95494d8811d7825af6",
- "generated_utc": "2026-12-23T01:15:36+00:00",
- "note": "Built from the vendored copy of s1130-3D at f6301d7 with fixes from the spot photos: the keyboard panel is flat and inset flush with the desk top (note 20261222-112718), right of center with a wider light margin on its left, and 0.32 m deep (was 0.21), with the console printer 6 cm further back behind it; the right hinged desk top is level with the left (was 1.75 cm higher), with the 2315 front door lowered 4.5 cm to stay under it; the left desk front trim runs the full width. The changes are offered upstream in sagas/spot-feedback-20261222/handoff/s1130-3D.md; s1130-3D owns the model."
+ "sha256": "c89e607c0f7cdc4c32ab8dce4edb7f7a4215653727a15ab0bb97c4f6bfdabd4e",
+ "generated_utc": "2026-12-23T03:28:31+00:00",
+ "note": "Built from the vendored copy of s1130-3D at f6301d7 with fixes from the spot photos: the keyboard panel is flat and inset flush with the desk top (note 20261222-112718), right of center with a wider light margin on its left, and 0.32 m deep, with the console printer 6 cm further back behind it; the display posts stand on the desk top beside the printer instead of through it; the blue door is plain (no grille, no handle) with an IBM badge near its upper right; the right hinged desk top is level with the left, with the 2315 front door lowered 4.5 cm to stay under it; the left desk front trim runs the full width. The changes are offered upstream in sagas/spot-feedback-20261222/handoff/s1130-3D.md; s1130-3D owns the model."
 }

@@ -9,14 +9,14 @@ Copied paths (from the commit, `git show f6301d7:<path>`):
 
 - COPYRIGHT
 - LICENSE
-- README.md (changed: flush panel, 442 parts)
+- README.md (changed: flush panel, plain door, 437 parts)
 - justfile (the source repository's recipes, for reference; not used here)
-- make-ibm1130.xtl
+- make-ibm1130.xtl (changed: viewer card text)
 - Ibm1130.xtl
 - Ibm1130Colors.xtl
 - Ibm1130Desk.xtl (changed, see below)
 - Ibm1130DiskDrive.xtl (changed, see below)
-- Ibm1130DisplayPanel.xtl
+- Ibm1130DisplayPanel.xtl (changed, see below)
 - Ibm1130Keyboard.xtl (changed, see below)
 - Ibm1130Printer.xtl (changed, see below)
 - scripts/make-open-glb.js
@@ -63,4 +63,11 @@ full diff.
   deeper panel.
 - Ibm1130DiskDrive.xtl: "disk front opening" and "disk front door hinge"
   4.5 cm lower, so the door stays under the lowered desk top.
-- README.md: describes the flush panel; 442 parts, 11,988 triangles.
+- Ibm1130DisplayPanel.xtl: the display posts stand on the desk top beside
+  the printer (x +-0.295 from the panel center, z 0.74 to 1.05) instead of
+  running through it.
+- Ibm1130Desk.xtl (door): the louver grille and latch handle are removed;
+  an IBM badge (four "door badge ..." parts) sits near the door's upper
+  right, as in the CHM photo.
+- README.md, make-ibm1130.xtl: describe the flush panel and the plain door
+  with its badge; 437 parts, 11,928 triangles.

@@ -30,11 +30,11 @@ The 3D model is constructed from scanned IBM service manual diagrams (`1130-diag
 - **Desk Height**: 29.1 inches (0.740 m)
 - **Total Height**: 44.1 inches (1.121 m) to the top of the elevated display panel
 
-### Semantic Component Hierarchy (442 Parts, 11,988 Triangles)
+### Semantic Component Hierarchy (437 Parts, 11,928 Triangles)
 Every component is grouped and named for easy programmatic access:
 
 - **Desk & Cabinet Frame**:
-  - Right pedestal housing electronics with the signature vibrant **IBM Royal Blue** front service door (`#0a338a`) and a 7-slot horizontal ventilation grille.
+  - Right pedestal housing electronics with the signature vibrant **IBM Royal Blue** front service door (`#0a338a`), plain, with an IBM badge near its upper right.
   - Tabletop in warm formica **cream laminate** with dark edge banding and a cutout in which the keyboard panel sits flat and flush.
   - Left operator **knee-hole cavity** with recessed modesty panel and 4 industrial swivel caster wheels.
 - **Flush Console Keyboard Panel** (a dark panel set flat into the desk top, with a light margin around it):
@@ -62,12 +62,12 @@ Every component is grouped and named for easy programmatic access:
 ## Source Files (X_eTaL)
 
 - [`Ibm1130Colors.xtl`](file:///Users/mike/github/softwarewrighter/s1130-3D/Ibm1130Colors.xtl) -- Color palette and PBR material definitions.
-- [`Ibm1130Desk.xtl`](file:///Users/mike/github/softwarewrighter/s1130-3D/Ibm1130Desk.xtl) -- Desk enclosure, pedestal, blue door with louvers, knee-hole, tabletop, and casters.
+- [`Ibm1130Desk.xtl`](file:///Users/mike/github/softwarewrighter/s1130-3D/Ibm1130Desk.xtl) -- Desk enclosure, pedestal, plain blue door with IBM badge, knee-hole, tabletop, and casters.
 - [`Ibm1130Keyboard.xtl`](file:///Users/mike/github/softwarewrighter/s1130-3D/Ibm1130Keyboard.xtl) -- Flush keyboard panel with status lamps, typewriter keys, and control switches.
 - [`Ibm1130Printer.xtl`](file:///Users/mike/github/softwarewrighter/s1130-3D/Ibm1130Printer.xtl) -- Selectric printer with platen, knobs, typeball carriage, cover, and 16 bit toggle switches.
 - [`Ibm1130DisplayPanel.xtl`](file:///Users/mike/github/softwarewrighter/s1130-3D/Ibm1130DisplayPanel.xtl) -- Elevated display console, badge, EPO, rotary switch, register nibble bands, and lamps.
 - [`Ibm1130DiskDrive.xtl`](file:///Users/mike/github/softwarewrighter/s1130-3D/Ibm1130DiskDrive.xtl) -- front-loading 2315 disk drive, cartridge door, spindle, CE switches, and meters.
-- [`Ibm1130.xtl`](file:///Users/mike/github/softwarewrighter/s1130-3D/Ibm1130.xtl) -- Master assembly connecting all 442 semantic parts, studio lighting, PBR materials, and 5 camera rigs.
+- [`Ibm1130.xtl`](file:///Users/mike/github/softwarewrighter/s1130-3D/Ibm1130.xtl) -- Master assembly connecting all 437 semantic parts, studio lighting, PBR materials, and 5 camera rigs.
 - [`make-ibm1130.xtl`](file:///Users/mike/github/softwarewrighter/s1130-3D/make-ibm1130.xtl) -- Main executable driver that generates scripts, runs Blender in batch mode, exports assets, renders PNGs, and writes the web viewer.
 - [`justfile`](file:///Users/mike/github/softwarewrighter/s1130-3D/justfile) -- Task runner recipes.
 
@@ -107,7 +107,7 @@ Use mouse drag to orbit, right-drag to pan, and the scroll wheel or trackpad to 
 The disk/CE area is modeled with a hinged right-hand tabletop/service hatch, recessed CE controls, and a front-loading cartridge mechanism hidden behind the closed blue front cover. The **Open Service Hatch** button toggles the tabletop between its closed and nearly 90-degree open views.
 
 ### 3. Generated Files (`work/ibm1130/out/`)
-- **`ibm1130.glb`**: Binary glTF 2.0 (1.1 MB) containing all 442 named parts, materials, and hierarchy.
+- **`ibm1130.glb`**: Binary glTF 2.0 (1.1 MB) containing all 437 named parts, materials, and hierarchy.
 - **`ibm1130.blend`**: Native Blender scene with cameras, materials, and lights.
 - **`ibm1130.obj` / `ibm1130.mtl`**: Standard Wavefront OBJ and MTL files.
 - **Rendered Multi-Camera PNGs**:

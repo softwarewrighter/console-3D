@@ -19,13 +19,6 @@ h:c_aster := { (name, at) z ->
   t c_at ((name c_at " wheel", at + 0.0 0.0 -0.01, 0.032 0.032 0.024, 90.0 0.0 0.0, co:charcoalCabinet, 0.0) bp:c_ylinder 0)
 }
 
-### Louver Slats (Ventilation Grille)
-
-# horizontal louver slat across the upper blue door grille
-h:l_ouver := { (n, zpos) z ->
-  ("grille louver " c_at n, 0.405 -0.370 c_at zpos, 0.56 0.005 0.005, -20.0 0.0 0.0, co:charcoalCabinet, 0.0) bp:b_ox 0
-}
-
 ### The Desk Assembly
 
 l:d_eskParts := { z ->
@@ -72,12 +65,11 @@ l:d_eskParts := { z ->
   # Right Pedestal Front Door: The Signature IBM Blue Panel!
   t := t c_at (("panel blue front", 0.405 -0.364 0.3925, 0.635 0.012 0.615, flat, co:ibmBlue, 0.0) bp:b_ox 0)
 
-  # Ventilation Grille at top of the blue door
-  t := t c_at (("grille backing", 0.405 -0.368 0.635, 0.58 0.006 0.080, flat, co:ibmBlueGrille, 0.0) bp:b_ox 0)
-  t := t c_at (("1", 0.605) h:l_ouver 0) c_at (("2", 0.615) h:l_ouver 0) c_at (("3", 0.625) h:l_ouver 0)
-  t := t c_at (("4", 0.635) h:l_ouver 0) c_at (("5", 0.645) h:l_ouver 0) c_at (("6", 0.655) h:l_ouver 0)
-  t := t c_at (("7", 0.665) h:l_ouver 0)
-
-  # Blue door latch / handle
-  t c_at (("door latch handle", 0.10 -0.372 0.655, 0.022 0.008 0.040, flat, co:chromeSilver, 0.0) bp:b_ox 0)
+  # The CHM photos show the blue door plain (no grille, no handle), with an
+  # IBM badge near its upper right: a dark IBM block, then a dark bar with
+  # the machine number.
+  t := t c_at (("door badge ibm background", 0.600 -0.3715 0.610, 0.055 0.003 0.022, flat, co:faceplateCharcoal, 0.0) bp:b_ox 0)
+  t := t c_at (("door badge ibm letters", 0.600 -0.3735 0.610, 0.040 0.001 0.014, flat, co:nibbleLight, 0.0) bp:b_ox 0)
+  t := t c_at (("door badge bar", 0.665 -0.3715 0.610, 0.075 0.003 0.018, flat, co:faceplateCharcoal, 0.0) bp:b_ox 0)
+  t c_at (("door badge 1131 text", 0.687 -0.3735 0.610, 0.026 0.001 0.010, flat, co:nibbleLight, 0.0) bp:b_ox 0)
 }
