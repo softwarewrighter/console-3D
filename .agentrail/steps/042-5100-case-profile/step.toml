@@ -1,0 +1,11 @@
+number = 42
+slug = "5100-case-profile"
+status = "pending"
+description = """
+# 5100: case profile, slanted CRT bezel, hood
+
+Note `20261222-194453` (5100/n..."""
+role = "production"
+context_files = []
+created_at = "2026-12-22T19:45:37"
+commits = []

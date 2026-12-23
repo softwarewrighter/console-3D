@@ -1,0 +1,7 @@
+spot the differences
+saved: 20261222-194453
+model: 5100 (IBM 5100 portable computer), glb sha256 71a26af7f9b5
+prior model: baseline 20261222, glb sha256 949be8644c75
+photo id: 5100/norsk-teknisk (683 x 372 px, sha256 a2f7fc79c817)
+circle: x 156, y 156, radius 157
+note: case slopes down at back (model has less slope and seems too tall). And bezel near CRT is slanted (model is not).  Top of cover is protruding past CRT and connects differently to side
