@@ -112,3 +112,15 @@ build-1130:
 # to spot/external/ibm5100.glb with its provenance in spot/external/ibm5100.json.
 build-5100:
     uv run --no-project python -I scripts/gpu_slot.py uv run --no-project python -I external/s5100-3D/console3d_build.py
+
+# README Bob renders (images/bob/): one textured Bob shot per model, from the parts
+# scripts/spot_bob.py exported for VIEW, with Bob's automatic framing (CAMERA overrides).
+readme-bob model view camera="":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    out=work/readme-bob; mkdir -p "$out" images/bob
+    sed -E 's/ \| move\([^)]*\) \| rot\([^)]*\)//' "work/spot-bob/{{model}}/{{view}}.pipe" | grep -v '^camera\|^render\|^light\|^sun\|^world' > "$out/{{model}}.pipe"
+    [ -n "{{camera}}" ] && echo "camera({{camera}})" >> "$out/{{model}}.pipe"
+    echo 'render(size=(1000,800), spp=128)' >> "$out/{{model}}.pipe"
+    bob eval -q --render "$out/{{model}}-bob.png" "$out/{{model}}.pipe"
+    uv run --no-project --with pillow python -I -c "from PIL import Image; Image.open('$out/{{model}}-bob.png').convert('RGB').save('images/bob/{{model}}-bob.jpg', quality=90)"

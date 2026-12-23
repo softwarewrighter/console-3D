@@ -332,6 +332,16 @@ engines now sit beside it:
 Blender stays the source of the published models. Bob is used where
 iteration speed matters: fitting dimensions to photos, and fast previews.
 
+### Bob renders
+
+The same GLBs rendered by Bob on Metal, about 5 s each at 128 samples
+(`just readme-bob <model> <view>`). Bob's Metal backend has no UV textures,
+so labels and key legends are rebuilt as geometry in up to 8 colours.
+
+<img src="images/bob/029-bob.jpg" width="240" alt="Bob render of the IBM 029 keypunch"> <img src="images/bob/1053-bob.jpg" width="240" alt="Bob render of the IBM 1053 console printer"> <img src="images/bob/1130-bob.jpg" width="240" alt="Bob render of the IBM 1130 console">
+<img src="images/bob/3279-bob.jpg" width="240" alt="Bob render of the IBM 3279 terminal and keyboard"> <img src="images/bob/5100-bob.jpg" width="240" alt="Bob render of the IBM 5100 portable computer"> <img src="images/bob/cor24-bob.jpg" width="240" alt="Bob render of the COR24-TB board">
+<img src="images/bob/pcdual-bob.jpg" width="240" alt="Bob render of the dual-monitor IBM PC"> <img src="images/bob/trs80-bob.jpg" width="240" alt="Bob render of the TRS-80 Model I">
+
 ## Reference-driven refinement
 
 Read [less-worse.md](less-worse.md), the requested reusable feedback loop, and the
