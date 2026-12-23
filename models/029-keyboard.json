@@ -1,5 +1,5 @@
 {
-  "source": "Columbia / IBM A24-3332-1 Figure 8, combination keyboard",
+  "source": "Columbia / IBM A24-3332-1 Figure 8, combination keyboard; MC (blue) from the lcm/waelder photos and righto.com",
   "keys": [
     {
       "legend": "MULT\nPCH",
@@ -57,14 +57,14 @@
       "shape": null
     },
     {
-      "legend": "",
+      "legend": "MC",
       "rect": [
         1000,
         70,
         1106,
         178
       ],
-      "blue": false,
+      "blue": true,
       "shape": null
     },
     {

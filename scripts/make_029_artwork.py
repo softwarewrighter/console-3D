@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'textures';OUT.mkdir(exist_ok=
 keys=[]
 def key(name,rect,blue=False,shape=None):keys.append(dict(legend=name,rect=rect,blue=blue,shape=shape))
 xs=[233,384,540,691,845,1000,1154,1308,1461,1615,1771,1927]
-for x,label in zip(xs,['MULT\nPCH','#\n@',',\n%','$\n*','.\n<','','DUP','−\n-','0\n/','PROG\nONE','REL','PROG\nTWO']):key(label,[x,70,x+106,178],label in ('MULT\nPCH','DUP','PROG\nONE','REL','PROG\nTWO'))
+for x,label in zip(xs,['MULT\nPCH','#\n@',',\n%','$\n*','.\n<','MC','DUP','−\n-','0\n/','PROG\nONE','REL','PROG\nTWO']):key(label,[x,70,x+106,178],label in ('MULT\nPCH','MC','DUP','PROG\nONE','REL','PROG\nTWO'))
 for x,label in zip([268,424,578,733,886,1041,1197,1352,1508,1666,1820],['+\nQ','—\nW',')\nE','¢\nR','0–8–2\nT','†\nY','1\nU','2\nI','3\nO','&\nP','FEED']):key(label,[x,228,x+106,334],label=='FEED')
 for x,label in zip([307,465,622,779,936,1093,1250,1408,1566,1720,1876],['A','>\nS',':\nD',';\nF','¬\nG',"'\nH",'4\nJ','5\nK','6\nL','SKIP','REG']):key(label,[x,386,x+106,490],label in ('SKIP','REG'))
 for x,label in zip([350,506,663,820,977,1134,1291,1448,1605,1762],['Z','?\nX','C','=\nV','!\nB','(\nN','7\nM','8\n,','9\n.','AUX\nDUP']):key(label,[x,541,x+106,645],label=='AUX\nDUP')

@@ -29,26 +29,52 @@ def kp_keycap(k,index,center,scale,angle,atlas,gray,blue):
     for loop in o.data.loops:
         u,v=layer.data[loop.index].uv;layer.data[loop.index].uv=((index%8+u)/8,1-(index//8+1-v)/8)
 
+# Cabinet frame (spot feedback 2026-12-22, step 029-rework). The card-path face
+# is one inclined plane between trapezoid end cheeks, fitted with the lcm (mabel)
+# camera: it rises from the top of the lower front band (y -.045, z .869) to the
+# top front edge (y .12, z 1.165), 61.6 degrees from horizontal. Points on it are
+# FP(s, w): s along the slope from the band, w out of the face (toward the
+# operator). Card path, as on the machine: hopper upper right, feed down to the
+# bed, right to left through punch and read stations, stacker upper left.
+FACE_B=Vector((0,-.045,.869));FACE_D=Vector((0,.4757,.8796));FACE_N=Vector((0,-.8796,.4757))
+FACE_A=math.atan2(.8796,.4757);TOP=1.165
+# Cards measured in the photos (hopper stack, stacker, card holder) are 1.3x a
+# real 187 x 83 mm card relative to this cabinet: the model's scale is about 1.3x
+# the museum machine (UQ: 90 cm wide). Cards follow the cabinet, not the inch.
+CARD_W,CARD_H=.187*1.3,.0826*1.3
+
+def FP(s,w=0):return FACE_B+FACE_D*s+FACE_N*w
+
+def kp_fbox(name,x0,x1,s0,s1,w0,w1,material,bevel=.001):
+    c=FP((s0+s1)/2,(w0+w1)/2);o=kp_box(name,((x0+x1)/2,c.y,c.z),(x1-x0,s1-s0,w1-w0),material,bevel);o.rotation_euler.x=FACE_A;return o
+
+def kp_unit(name,x0,x1,s0,w,ztop,yrear,material,bevel=.002):
+    """A block whose front lies on the face plane offset by w, from s0 to ztop."""
+    fb=FP(s0,w);ft=FP((ztop-FACE_B.z-w*FACE_N.z)/FACE_D.z,w)
+    return profile('029 '+name,x0,x1,[(fb.y,fb.z),(ft.y,ztop),(yrear,ztop),(yrear,fb.z)],material,bevel)
+
 def build_029():
     global EQ_ROOT
     EQ_ROOT=bpy.data.objects['IBM 029 keypunch']
-    body=mat('029 olive gray enamel',(.19,.215,.195),.12,.46)
+    body=mat('029 olive gray enamel',(.21,.228,.21),.12,.46)
     tabletop=mat('029 warm pale laminate',(.65,.66,.60),0,.57)
     lower=mat('029 lower cabinet charcoal',(.064,.075,.069),.13,.5)
     keygray=mat('029 gray alphanumeric keys',(.43,.46,.43),0,.43)
     blue=mat('029 blue function keys',(.012,.24,.46),.04,.35)
     black=mat('029 black mechanical interior',(.006,.009,.008),.05,.56)
     metal=mat('029 brushed steel parts',(.40,.43,.40),.73,.29)
+    alu=mat('029 aluminium card path',(.40,.41,.40),.85,.33)
+    wood=mat('029 dark wood punch bed',(.070,.045,.030),0,.5)
+    podwhite=mat('029 keyboard pod off-white enamel',(.56,.56,.51),.05,.45)
     legs=mat('029 leg brushed steel',(.23,.26,.25),.72,.33)
     paper=mat('029 cream card stock',(.69,.64,.47),0,.8)
     labelmat=print_material('029 IBM 29 nameplate print','029-nameplate.png')
     cardmat=print_material('029 punched card print','029-card.png')
-    # Fixed tabletop/cabinet/feet coordinates are shared with the rejected baseline.
+    panelmat=print_material('029 operator switch panel print','029-switch-panel.png')
+    scalemat=print_material('029 stacker card count scale','029-stacker-scale.png')
+    # Fixed tabletop/legs coordinates are shared with the earlier baselines.
     g=eq_group('029 desk and legs');start=len(PARTS)
     kp_box('desktop',(0,0,.765),(1.30,.76,.035),tabletop,.004)
-    # The photo shows a desk, not a box: the rear machinery cabinet occupies
-    # one quarter of the 760 mm desktop depth; the front 570 mm remains open.
-    # Cabinet Y .19.. .38 m, operator clearance Y -.38.. .19 m.
     kp_box('shallow rear machinery cabinet',(-.045,.285,.487),(1.17,.190,.520),lower,.002)
     kp_box('rear cabinet service door',(.05,.187,.48),(.400,.004,.340),lower,.002)
     for x in (-.151,.251):kp_box('door vertical seam',(x,.184,.48),(.0015,.001,.34),black,0)
@@ -61,122 +87,122 @@ def build_029():
         kp_box('lower side rail',(x,0,.18),(.025,.60,.025),legs,.001)
     eq_own(g,start)
 
-    # Sparse structural shell: open transport bay below independently shaped covers.
     g=eq_group('029 structural head enclosure');start=len(PARTS)
-    cheek=[(-.12,.805),(.315,.805),(.315,1.235),(.050,1.235),(-.055,1.030)]
-    profile('029 left end cheek',-.585,-.540,cheek,body,.003)
-    profile('029 right end cheek',.515,.560,cheek,body,.003)
-    kp_box('rear head panel',(-.012,.303,1.02),(1.10,.025,.430),body,.002)
-    kp_box('lower front crossbeam',(-.012,-.105,.846),(1.10,.048,.076),body,.002)
-    kp_box('card deck support',(-.012,.095,.889),(1.055,.355,.018),body,.002)
-    for x in (-.552,.530):
-        for z in (.825,1.18):cyl('029 cheek fastening screw',(x,-.131,z),.0025,.0015,metal,(0,-1,0),16)
+    # End cheeks are trapezoids: short lower band, long inclined front edge, flat top.
+    cheek=[(-.057,.794),(-.045,.869),(.12,TOP),(.33,TOP),(.33,.794)]
+    profile('029 left end cheek',-.5725,-.435,cheek,body,.003)
+    profile('029 right end cheek',.478,.5725,cheek,body,.003)
+    # Lower front band, sloping back slightly, and the sill the card bed stands on.
+    profile('029 lower front band and bed sill',-.435,.478,[(-.057,.794),(-.045,.869),(-.026,.904),(.30,.904),(.30,.794)],body,.002)
+    kp_box('dark plinth',(0,.136,.788),(1.138,.381,.011),black,0)
+    kp_box('rear head panel',(.0215,.315,(TOP-.001+.794)/2),(.913,.030,TOP-.001-.794),body,.002)
+    kp_box('dark interior behind card path',(.02,.215,.9675),(.91,.17,.125),black,0)
+    # Stacker rear rim, behind the stacker opening in the top.
+    kp_box('stacker rear top rim',(-.291,.28,TOP-.0205),(.288,.04,.04),body,.002)
     eq_own(g,start)
 
     g=eq_group('029 left stacker and curved guides');start=len(PARTS)
-    # Sloping punched-card stacker at upper left; metallic apron below it.
-    traycenter=Vector((-.400,.075,1.102));angle=math.radians(53)
-    def tray_box(name,offset,size,material,bevel=.001):
-        p=traycenter+Matrix.Rotation(angle,4,'X')@Vector(offset)
-        o=kp_box(name,p,size,material,bevel);o.rotation_euler.x=angle;return o
-    tray_box('left stacker backing',(0,0,0),(.270,.275,.008),metal)
-    for sx in (-1,1):tray_box('stacker raised side rail',(sx*.134,0,.012),(.009,.286,.026),metal,.001)
-    # Repeated slots/ruler on the metal backing remain visible above a modest stack.
-    for x in (-.092,-.062,.062,.092):tray_box('stacker guide slot',(x,.015,.0046),(.003,.220,.001),black,0)
-    tray_box('stacker punched cards',(0,-.028,.012),(.187,.145,.010),paper,.0004)
-    pc_plate('029 stacker card face',traycenter+Matrix.Rotation(angle,4,'X')@Vector((0,-.028,.0174)),.186,.144,cardmat,angle)
-    tray_box('stacker lower card stop',(0,-.132,.024),(.278,.014,.035),metal,.002)
-    kp_box('left front metallic apron',(-.400,-.045,.948),(.267,.128,.096),metal,.003)
-    # A curved take-up shield gives the left station its distinctive rolled edge.
-    cyl('029 left horizontal guide roller',(-.405,-.075,1.008),.024,.220,metal,(1,0,0),32)
-    kp_box('left guide projecting tab',(-.309,-.116,.968),(.112,.009,.018),metal,.001)
-    kp_box('left station black slot',(-.43,-.111,.922),(.052,.002,.035),black,.001)
+    # Stacker: an inclined ribbed aluminium plate from its foot, behind the face,
+    # up to the top's rear rim, with the 0-500 card count scale and the stack's
+    # cream edge at its foot.
+    foot=FP(.225,-.045);top=Vector((0,.26,TOP-.003));u=(top-foot).normalized();m=Vector((0,-u.z,u.y));tilt=math.atan2(u.z,u.y)
+    mid=(foot+top)/2;length=(top-foot).length
+    o=kp_box('stacker ribbed plate',(-.291,mid.y,mid.z),(.288,length,.006),alu,.001);o.rotation_euler.x=tilt
+    for x in (-.405,-.37,-.335,-.205,-.175):
+        c=mid+m*.0045;o=kp_box('stacker plate rib',(x,c.y,c.z),(.004,length*.9,.004),alu,0);o.rotation_euler.x=tilt
+    c=mid+m*.0034+u*.01;pc_plate('029 stacker count scale',(-.268,c.y,c.z),.032,length*.75,scalemat,tilt)
+    kp_fbox('stacker card stack edge',-.42,-.16,.228,.252,-.035,-.006,paper,.001)
+    kp_fbox('stacker card stop lip',-.425,-.155,.221,.229,-.04,-.004,alu,.0005)
+    # Stacker feed: chrome rollers either side of a dark pressure block.
+    c=FP(.175,-.03)
+    for x0,x1 in ((-.364,-.30),(-.22,-.158)):cyl('029 stacker feed roller',((x0+x1)/2,c.y,c.z),.02,x1-x0,alu,(1,0,0),24)
+    kp_fbox('stacker feed pressure block',-.30,-.22,.155,.195,-.05,-.006,black,.002)
+    # Left bed: aluminium, two slots, the wire card lever.
+    kp_fbox('left aluminium bed plate',-.435,-.161,.07,.15,-.066,-.06,alu,0)
+    # Dark mechanism above the bed, under the units, across the whole path.
+    kp_fbox('dark mechanism band above bed',-.435,.478,.15,.20,-.066,-.06,black,0)
+    for x in (-.375,-.215):kp_fbox('left bed slot',x,x+.016,.076,.092,-.0605,-.058,black,0)
+    pc_cable('029 left wire card lever',[tuple(Vector((x,0,0))+FP(s,-.045)) for x,s in ((-.165,.097),(-.29,.097),(-.298,.087),(-.29,.078),(-.165,.081))],.0014,metal)
+    # Read station casting at the stacker end of the bed.
+    kp_fbox('read station casting',-.161,-.10,.07,.165,-.06,-.012,alu,.003)
+    kp_fbox('read station arm',-.205,-.161,.074,.086,-.05,-.03,alu,.001)
+    c=FP(.08,-.03);cyl('029 read station knob',(-.21,c.y,c.z),.006,.012,black,tuple(FACE_N),16)
     eq_own(g,start)
 
     g=eq_group('029 central punch and read stations');start=len(PARTS)
-    # Continuous horizontal route, visible through the open face of the unit.
-    kp_box('transport dark backplate',(-.16,.012,.970),(.290,.014,.145),black,.002)
-    kp_box('transport metal bed',(-.02,-.033,.909),(.780,.154,.012),metal,.001)
-    for z in (.928,1.035):cyl('029 transverse card rail',(-.015,-.064,z),.0045,.790,metal,(1,0,0),24)
-    for x in (-.25,-.13,.03,.26,.44):
-        cyl('029 card feed pressure roller',(x,-.077,.925),.012,.027,RUBBER,(1,0,0),24)
-        kp_box('roller mounting arm',(x,-.043,.947),(.014,.055,.040),metal,.001)
-    # One card in the station is consistent with the manual photograph's loaded state.
-    kp_box('card in punch station',(-.145,-.084,.975),(.187,.0014,.083),paper,.0003)
-    pc_plate('029 printed card at station',(-.145,-.0850,.975),.187,.083,cardmat)
-    kp_box('left punch head shield',(-.277,-.075,.986),(.038,.060,.126),metal,.002)
+    kp_fbox('dark wood punch bed',-.161,.16,.07,.15,-.066,-.06,wood,0)
+    kp_fbox('post shadow bed',.16,.20,.07,.15,-.066,-.06,black,0)
+    c=FP(.125,-.035);cyl('029 chrome pressure bar',(-.045,c.y,c.z),.003,.11,alu,(1,0,0),12)
+    c=FP(.09,-.059);cyl('029 bed screw',(0,c.y,c.z),.004,.003,black,tuple(FACE_N),12)
+    for x0,x1 in ((-.10,-.02),(0,.10),(.205,.40)):kp_box('bed lip strip',((x0+x1)/2,-.012,.905),(x1-x0,.024,.002),alu,0)
+    c=FP(.115,-.03);cyl('029 thin centre post',(.178,c.y,c.z),.005,.09,alu,tuple(FACE_D),12)
+    kp_fbox('centre post foot',.13,.20,.04,.075,-.035,0,body,.002)
     eq_own(g,start)
 
     g=eq_group('029 program drum cover');start=len(PARTS)
-    # Cover is split around the narrow vertical inspection window, not an opaque cube.
-    # Inspection face leans back 12 degrees so its opening looks slightly up.
-    def program_face(name,x,z,w,h):
-        y=-.004+(z-1.066)*math.tan(math.radians(12))
-        o=kp_box(name,(x,y,z),(w,.030,h),body,.0015);o.rotation_euler.x=math.radians(-12)
-    program_face('program cover wide front',-.127,1.151,.205,.168)
-    program_face('program cover right jamb',.054,1.151,.023,.168)
-    program_face('program cover window top',.010,1.221,.066,.029)
-    program_face('program cover window sill',.010,1.080,.066,.026)
-    kp_box('program cover roof',(-.080,.158,1.230),(.295,.260,.015),body,.002)
-    kp_box('program window dark recess',(.011,.061,1.151),(.050,.010,.128),black,.001)
-    cyl('029 vertical program drum',(.010,.050,1.150),.023,.115,paper,(0,0,1),32)
-    for z in [1.105+i*.008 for i in range(12)]:
-        cyl('029 program card row mark',(.010,.050,z),.02315,.0007,black,(0,0,1),32)
-    for z in (1.092,1.209):cyl('029 program drum rim',(.010,.050,z),.025,.004,metal,(0,0,1),32)
+    # A separate box standing proud of the deck, front on the face plane, with a
+    # narrow vertical window onto the drum.
+    for x0,x1 in ((-.147,.002),(.056,.106)):kp_unit('program unit cover',x0,x1,.193,0,TOP+.003,.30,body)
+    kp_unit('program window dark recess',.002,.056,.205,-.035,TOP-.007,.30,black,.001)
+    kp_box('program cover over window',(.029,.20,TOP-.002),(.054,.20,.010),body,.001)
+    kp_fbox('program window sill',.002,.056,.193,.205,-.035,0,body,.001)
+    c=FP(.27,-.024);cyl('029 program drum with card',(.029,c.y,c.z),.021,.13,paper,tuple(FACE_D),24)
+    for s in (.22,.24,.26,.28,.30,.32):
+        c=FP(s,-.024);cyl('029 program card row mark',(.029,c.y,c.z),.0212,.0009,black,tuple(FACE_D),24)
+    c=FP(.209,-.012);cyl('029 drum star wheel',(.020,c.y,c.z),.006,.008,RED,tuple(FACE_N),12)
     eq_own(g,start)
 
     g=eq_group('029 right card hopper and throat');start=len(PARTS)
-    # Open top input hopper, with two separator fingers, above an open lower throat.
-    kp_box('hopper front wall',(.343,.005,1.151),(.345,.022,.166),body,.002)
-    kp_box('hopper back wall',(.343,.285,1.151),(.345,.020,.166),body,.002)
-    for x in (.162,.516):kp_box('hopper side wall',(x,.145,1.151),(.017,.280,.166),body,.002)
-    kp_box('hopper dark interior floor',(.34,.145,1.082),(.335,.258,.010),black,.001)
-    kp_box('hopper loaded cards',(.34,.145,1.096),(.187,.125,.018),paper,.0005)
-    for x in (.247,.430):
-        o=kp_box('hopper sloped separator finger',(x,.125,1.171),(.040,.028,.104),body,.001);o.rotation_euler.x=math.radians(-12)
-    # Upper deck bridge and downstand match the visible rectangular center post.
-    kp_box('upper bridge roof',(.112,.145,1.227),(.098,.30,.021),body,.001)
-    kp_box('center post face',(.112,-.002,1.003),(.083,.044,.246),body,.002)
-    kp_box('center post foot',(.112,-.029,.906),(.107,.090,.018),metal,.001)
-    kp_box('hopper lower metal back',(.34,.061,.973),(.300,.010,.127),metal,.001)
-    cyl('029 right vertical feed roller',(.482,-.014,.975),.022,.119,metal,(0,0,1),32)
-    kp_box('right card throat small ledge',(.383,-.076,.930),(.165,.095,.008),metal,.001)
-    pc_cable('029 hopper wire card guide',[(.248,-.031,1.063),(.265,-.082,1.060),(.28,-.097,1.018),(.297,-.095,.999),(.310,-.073,1.055)],.0015,metal)
-    pc_plate('029 IBM 29 head nameplate',(.395,-.007,1.179),.109,.017,labelmat)
+    # Hopper cover block and the IBM 29 cover stand proud of the face; their
+    # faces keep its slope.
+    kp_unit('hopper left cover block',.106,.237,.156,.04,TOP,.09,body)
+    kp_unit('IBM 29 cover',.237,.536,.168,.06,TOP-.006,.062,body)
+    c=FP(.246,.0605);pc_plate('029 IBM 29 head nameplate',(.4265,c.y,c.z),.10,.019,labelmat,FACE_A)
+    # Hopper: a well in the top with the card stack and the card weight's arms.
+    kp_box('hopper base',(.321,.17,1.07),(.43,.25,.06),body,.001)
+    # Rims stop at the right cheek and sit just under the top, clear of its faces.
+    kp_box('hopper front wall',(.3425,.053,1.132),(.271,.017,.064),body,.001)
+    kp_box('hopper rear top',(.292,.245,1.132),(.372,.11,.064),body,.002)
+    kp_box('hopper left rim',(.1565,.125,1.132),(.101,.13,.064),body,.001)
+    kp_box('hopper dark floor',(.3425,.125,1.102),(.271,.13,.004),black,0)
+    kp_box('hopper card stack',(.3435,.13,1.127),(CARD_W,.09,.046),paper,.001)
+    kp_box('card weight crossbar',(.345,.172,1.158),(.20,.02,.014),body,.001)
+    for x in (.2835,.4065):
+        kp_box('card weight arm',(x,.105,1.163),(.054,.15,.016),body,.002)
+        kp_box('card weight arm nose',(x,.037,1.145),(.054,.018,.05),body,.002)
+    # Right bed: aluminium with the V-shaped wire card lever, a chrome roller
+    # and the dark feed throat.
+    kp_fbox('right aluminium bed plate',.20,.41,.07,.15,-.066,-.06,alu,0)
+    kp_fbox('right feed throat',.41,.478,.07,.15,-.066,-.06,black,0)
+    pc_cable('029 V wire card lever',[tuple(Vector((x,0,0))+FP(s,-.045)) for x,s in ((.275,.122),(.293,.088),(.30,.086),(.307,.088),(.325,.122))],.0015,metal)
+    c=FP(.105,-.035);cyl('029 right chrome feed roller',(.443,c.y,c.z),.03,.06,alu,tuple(FACE_D),24)
+    kp_fbox('right feed dark window',.37,.40,.075,.10,-.06,-.054,black,0)
     eq_own(g,start)
 
     g=eq_group('029 combination keyboard and operator switches');start=len(PARTS)
-    deckangle=math.radians(9.5);panelangle=math.atan2(.085,.045);cx=.355
-    # A low keyboard deck and a steep switch panel, with an actual break in slope.
-    profile('029 keyboard pod lower body',.111,.600,[(-.358,.787),(-.060,.787),(-.060,.947),(-.100,.935),(-.145,.850),(-.358,.814)],body,.002)
-    # Place the complete key bed in its own shallow frame, above the shell surface.
-    bedcenter=(cx,-.254,.834)
-    o=kp_box('black keyboard deck',bedcenter,(.470,.197,.007),black,.002);o.rotation_euler.x=deckangle
+    # Desk pod inside the cabinet's width (lcm camera, back-projected onto the
+    # desk): a shallow deck slanting toward the operator, then the steep
+    # three-field switch panel, then a flat top with the card holder.
+    x0,x1=.075,.51;cx=(x0+x1)/2
+    deck0,deck1,panel1=Vector((0,-.375,.806)),Vector((0,-.215,.834)),Vector((0,-.185,.925))
+    profile('029 keyboard pod body',x0,x1,[(-.38,.7825),(-.38,.80),(deck0.y,deck0.z),(deck1.y,deck1.z),(panel1.y,panel1.z),(-.13,panel1.z),(-.13,.7825)],podwhite,.003)
+    dd=(deck1-deck0).normalized();dn=Vector((0,-dd.z,dd.y));deckangle=math.atan2(dd.z,dd.y)
+    c=(deck0+deck1)/2+dn*.002
+    o=kp_box('black keyboard surround',(cx,c.y,c.z),(x1-x0-.02,(deck1-deck0).length-.004,.004),black,.001);o.rotation_euler.x=deckangle
     atlas=print_material('029 keycap legend atlas','029-keyboard-legends.png',True)
+    c=deck0+dd*((deck1-deck0).length/2+.008)+dn*.004
     for i,k in enumerate(json.loads((ROOT/'models/029-keyboard.json').read_text())['keys']):
-        kp_keycap(k,i,(cx,-.244,.841),.000212,deckangle,atlas,keygray,blue)
-    panelcenter=Vector((cx,-.1225,.8925));rot=Matrix.Rotation(panelangle,4,'X')
-    o=kp_box('brushed operator switch panel',panelcenter,(.478,.095,.005),metal,.001);o.rotation_euler.x=panelangle
-    # Vertical seams divide the operator panel into the photographed three fields.
-    for x in (cx-.115,cx+.130):
-        p=panelcenter+rot@Vector((x-cx,0,.003));o=kp_box('operator panel division',p,(.0008,.091,.0006),black,0);o.rotation_euler.x=panelangle
-    for i,dx in enumerate((-.204,-.140,-.048,-.010,.028,.068,.191)):
-        p=panelcenter+rot@Vector((dx,.013,.005))
-        o=kp_box('switch black mounting slot',p,(.010,.028,.0015),black,.001);o.rotation_euler.x=panelangle
-        direction=rot@Vector((0,0,1));cyl('029 operator toggle lever',p+direction*.005,.002,.015,metal,direction,16)
-    o=kp_box('operator lamp',panelcenter+rot@Vector((-.225,.013,.005)),(.018,.018,.003),black,.001);o.rotation_euler.x=panelangle
-    # The keyboard is a separate desktop pod, supported on short feet.
-    for x in (.17,.54):
-        for y in (-.316,-.090):
-            kp_box('keyboard rubber support foot',(x,y,.78475),(.038,.024,.0045),RUBBER,.0008)
+        kp_keycap(k,i,(cx,c.y,c.z),.000168,deckangle,atlas,keygray,blue)
+    pd=(panel1-deck1).normalized();pn=Vector((0,-pd.z,pd.y));panelangle=math.atan2(pd.z,pd.y)
+    pw,ph=x1-x0-.02,(panel1-deck1).length-.008
+    pc=(deck1+panel1)/2+pn*.0015
+    pc_plate('029 operator switch panel',(cx,pc.y,pc.z),pw,ph,panelmat,panelangle)
+    lever=(pn*.75+Vector((0,0,1))*.66).normalized()
+    for u in (.183,.390,.458,.528,.600,.870):
+        p=Vector((x0+.01+u*pw,pc.y,pc.z))+pd*(ph*.13)
+        cyl('029 operator toggle bushing',p+pn*.002,.0045,.004,metal,tuple(pn),12)
+        cyl('029 operator toggle lever',p+pn*.004+lever*.008,.0019,.016,metal,tuple(lever),10)
+    # A punched card stands in the holder behind the switch panel.
+    kp_box('card holder slot',(.277,-.158,panel1.z+.002),(.27,.016,.004),black,0)
+    pc_plate('029 card in holder',(.277,-.158,panel1.z+CARD_H/2-.055),CARD_W,CARD_H,cardmat,math.radians(82))
     eq_own(g,start)
-
-    # Reference-led depth correction: fix the rear edge, bring the head's open
-    # front behind the independent keyboard. The former head/pod footprints
-    # overlapped; there is now ~42 mm of clear tabletop between their bodies.
-    head_groups=['029 structural head enclosure','029 left stacker and curved guides',
-                 '029 central punch and read stations','029 program drum cover',
-                 '029 right card hopper and throat']
-    for name in head_groups:
-        assembly=bpy.data.objects[name];assembly.scale.y=.75
-        assembly.location.y=.315*(1-.75)
