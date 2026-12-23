@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-23T15:28:34+00:00",
+  "generated_utc": "2026-12-23T16:36:00+00:00",
   "models": [
     {
       "id": "2741",
@@ -798,8 +798,8 @@
       "name": "TRS-80 Model I",
       "glb": "data/trs80/trs80.glb",
       "before_glb": "data/trs80/prior-trs80.glb",
-      "glb_sha256": "e58eb0480f77",
-      "glb_generated_utc": "2026-12-23T07:34:21.031557+00:00",
+      "glb_sha256": "bc0b6073b02c",
+      "glb_generated_utc": "2026-12-23T16:14:04.844514+00:00",
       "before_sha256": "ea03ae2040b3",
       "before_generated_utc": "2026-12-14T17:55:35.936922+00:00",
       "baseline": "20261222",
@@ -835,21 +835,21 @@
           },
           "view": {
             "position": [
-              1.155210018157959,
-              1.228469967842102,
-              1.7477099895477295
+              1.5981600284576416,
+              1.848520040512085,
+              2.356800079345703
             ],
             "target": [
-              -0.851140022277832,
-              1.0190199613571167,
-              0.7648800015449524
+              0.8216000199317932,
+              1.5228899717330933,
+              1.817430019378662
             ],
             "up": [
-              0.027747677639126778,
-              0.9646114110946655,
-              -0.2622116208076477
+              -0.1443968415260315,
+              0.925281822681427,
+              -0.3507179319858551
             ],
-            "fov": 10.607499927395086,
+            "fov": 5.881800098450739,
             "shift": [
               1.944159984588623,
               -1.4106600284576416
@@ -893,24 +893,24 @@
           },
           "view": {
             "position": [
-              -0.09875001013278961,
-              0.402668833732605,
-              0.9809856414794922
+              0.07661999762058258,
+              0.5441700220108032,
+              1.9864599704742432
             ],
             "target": [
-              -0.09875001013278961,
-              0.19543562829494476,
-              0.0060301274061203
+              -0.009080000221729279,
+              0.37887999415397644,
+              1.0039499998092651
             ],
             "up": [
-              0.0,
-              0.9781476259231567,
-              -0.2079116553068161
+              -0.00246011046692729,
+              0.986174464225769,
+              -0.16569194197654724
             ],
-            "fov": 29.999322659174265,
+            "fov": 14.2483999086456,
             "shift": [
-              2.2351741790771484e-08,
-              -0.06160102039575577
+              0.0,
+              -0.06159999966621399
             ],
             "hide": []
           }
@@ -946,29 +946,86 @@
           },
           "view": {
             "position": [
-              -7.450580596923828e-09,
-              0.3714752793312073,
-              0.686669647693634
+              0.1590999960899353,
+              1.195870041847229,
+              1.8153400421142578
             ],
             "target": [
-              -7.450580596923828e-09,
-              0.2017499953508377,
-              -0.11182500422000885
+              0.08551999926567078,
+              0.7418100237846375,
+              0.9274100065231323
             ],
             "up": [
-              0.0,
-              0.9781476259231567,
-              -0.2079116553068161
+              0.006000212859362364,
+              0.8901239037513733,
+              -0.4556790590286255
             ],
-            "fov": 35.19711866940513,
+            "fov": 12.808999333817615,
             "shift": [
-              0.010000004433095455,
-              -0.028030849993228912
+              0.009999999776482582,
+              -0.028030000627040863
             ],
             "hide": [
               "keyboard CPU assembly",
               "interconnect cables",
               "mini disk drive assembly"
+            ]
+          }
+        },
+        {
+          "id": "rama",
+          "photo": "data/trs80/rama-photo.jpg",
+          "model": "data/trs80/rama-model.jpg",
+          "before": "data/trs80/rama-before.jpg",
+          "width": 1400,
+          "height": 540,
+          "source_photo": "references/licensed/trs80-rama.jpg",
+          "source_size": [
+            1824,
+            704
+          ],
+          "source_offset": [
+            408,
+            848
+          ],
+          "photo_sha256": "a71315b6e489",
+          "source_slug": "trs80-rama",
+          "credit": "\u201cRadioshack TRS80-IMG 7206.jpg\u201d by Rama & Mus\u00e9e Bolo, CC BY-SA 2.0 fr, via Wikimedia Commons. Changes: Resized from 5616x3744 to 2400x1600; cropped to the expansion interface and keypad keyboard, the end profile in view; the non-standard monitor above is left out; scaled to at most 1400 px for display.",
+          "attribution": {
+            "title": "Radioshack TRS80-IMG 7206.jpg",
+            "author": "Rama & Mus\u00e9e Bolo",
+            "license": "CC BY-SA 2.0 fr",
+            "license_url": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en",
+            "file_page": "https://commons.wikimedia.org/wiki/File:Radioshack_TRS80-IMG_7206.jpg",
+            "changes": "Resized from 5616x3744 to 2400x1600; cropped to the expansion interface and keypad keyboard, the end profile in view; the non-standard monitor above is left out; scaled to at most 1400 px for display",
+            "via": "Wikimedia Commons",
+            "share_alike": true
+          },
+          "view": {
+            "position": [
+              -1.0380699634552002,
+              0.5620200037956238,
+              1.1128000020980835
+            ],
+            "target": [
+              -0.37498000264167786,
+              0.302839994430542,
+              0.4105600118637085
+            ],
+            "up": [
+              0.19351518154144287,
+              0.9656063318252563,
+              -0.17365553975105286
+            ],
+            "fov": 10.302600318497802,
+            "shift": [
+              0.06578999757766724,
+              -0.21930000185966492
+            ],
+            "hide": [
+              "video monitor assembly",
+              "mini disk drive assembly",
+              "interconnect cables"
             ]
           }
         }

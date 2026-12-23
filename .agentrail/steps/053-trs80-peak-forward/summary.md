@@ -1,0 +1,1 @@
+Whole-keyboard layout from a six-photo fit; peak 0.805 D, shelf 21.8 mm; EI front. sha256 bc0b6073b02c.
