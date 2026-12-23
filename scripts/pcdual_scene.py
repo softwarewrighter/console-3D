@@ -121,8 +121,11 @@ def build_pcdual():
     box('5150 rear panel',(0,.202,.080),(.480,.006,.108),steel,.001)
     box('5150 front fascia',(-.171,-.208,.081),(.152,.012,.120),cream,.003)
     for z in (.025,.137):box('5150 drive surround rail',(.073,-.209,z),(.346,.012,.014),cream,.002)
-    pc_plate('system IBM badge',(-.204,-.215,.105),.026,.026,badge)
-    for i in range(20):box('front vertical ventilation',(-.225+i*.0065,-.215,.049),(.0022,.001,.035),black,.0006)
+    # Step 039, measured on the near-frontal boffy photo (0.658 mm/px): the
+    # badge centre sits 37 mm from the left edge, 45 mm below the top; 17 vent
+    # slots at 7.9 mm pitch span x -.237..-.111, z .038..074.
+    pc_plate('system IBM badge',(-.2135,-.215,.099),.026,.026,badge)
+    for i in range(17):box('front vertical ventilation',(-.237+i*.0079,-.215,.056),(.0024,.001,.036),black,.0006)
     # Spot feedback 2026-12-22 (notes 120339, 120427, photo pcdual/boffy):
     # full-height 5.25-inch drives with a flat black face; a slot across the
     # middle with a lighter lip, white guides at the latch, a large vertical
@@ -159,7 +162,11 @@ def build_pcdual():
     for i in range(5):box('rear expansion cover',(-.195+i*.021,.206,.082),(.015,.002,.087),CHROME,.0005)
     box('red side power switch',(.251,.113,.090),(.003,.026,.020),RED,.001)
     pc_own(g,start)
-    pc_monitor('left APL monitor',(-.015,.015,.153),0,cream,black,badge)
+    # Step 039: with the rijcke camera fitted to the system unit, the 5151's
+    # knobs, badge and bezel corners put it about 2 cm right of where it was
+    # and slightly forward (fit x .004, y -.024); boffy also centres it about
+    # 1 cm right of the unit's centre.
+    pc_monitor('left APL monitor',(.008,-.020,.153),0,cream,black,badge)
     pc_monitor('right graphics monitor',(.505,.030,.008),-10,cream,black,badge)
     g=pc_group('detached PC keyboard');start=len(PARTS);cy=-.321
     profile('keyboard sloping case',-.245,.245,[(cy-.100,.009),(cy+.100,.009),(cy+.100,.062),(cy-.100,.026)],cream,.004)
@@ -172,7 +179,7 @@ def build_pcdual():
     pc_plate('keyboard IBM badge',(-.211,cy+.082,.061),.027,.026,badge,0)
     pc_own(g,start)
     g=pc_group('PC interconnect cables');start=len(PARTS)
-    pc_cable('left monitor cable',[(-.04,.22,.20),(-.05,.29,.16),(-.10,.30,.04),(-.12,.21,.07)],.003,black)
+    pc_cable('left monitor cable',[(-.017,.185,.20),(-.027,.29,.16),(-.10,.30,.04),(-.12,.21,.07)],.003,black)
     pc_cable('right monitor cable',[(.51,.23,.06),(.45,.29,.02),(.26,.30,.015),(.14,.207,.065)],.003,black)
     # A short visible coil beside the keyboard echoes the supplied photograph.
     points=[(-.225,cy+.10,.035),(-.263,-.195,.027)]

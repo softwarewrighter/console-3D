@@ -285,15 +285,30 @@
      "hide": [
       "right graphics monitor"
      ],
+     "note": "camera fitted to the system unit: drive bay corners, latch labels and case corners; the photo's keyboard sits elsewhere, so judge it by shape",
      "camera": {
-      "azimuth": -35,
-      "elevation": 28,
-      "lens": 50,
-      "fill": 0.95,
-      "at": [
-       0.5,
-       0.5
-      ]
+      "exact": {
+       "position": [
+        -0.569,
+        -1.3817,
+        0.48
+       ],
+       "target": [
+        0.0851,
+        -0.0431,
+        0.0651
+       ],
+       "up": [
+        0.1537,
+        0.2232,
+        0.9626
+       ],
+       "fov_vertical_deg": 28.628,
+       "shift": [
+        0.0,
+        0.0
+       ]
+      }
      },
      "frame": [
       "PC system unit",
