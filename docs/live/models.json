@@ -52,7 +52,7 @@
     "name": "TRS-80 Model I",
     "glb": "trs80/trs80.glb",
     "report": "trs80/report.json",
-    "bytes": 1493648,
+    "bytes": 1482448,
     "ambient_occlusion": true
   },
   {
