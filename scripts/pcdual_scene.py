@@ -38,7 +38,8 @@ def pc_round_ring(w,h,y,zc,r=.012):
 def pc_monitor(name,at,yaw,cream,black,badge):
     g=pc_group(name);start=len(PARTS);w=.370;h=.290
     # Wide CRT face, narrowing behind the tube with a falling roof.
-    sections=[(-.125,.370,.290,.151,.016),(-.104,.370,.290,.151,.018),(.095,.344,.268,.148,.023),(.205,.306,.214,.135,.025)]
+    # Step 039: the rijcke photo's 5151 front corners round at about 25 mm.
+    sections=[(-.125,.370,.290,.151,.028),(-.104,.370,.290,.151,.029),(.095,.344,.268,.148,.023),(.205,.306,.214,.135,.025)]
     n=24;verts=[p for y,sw,sh,zc,r in sections for p in pc_round_ring(sw,sh,y,zc,r)]
     faces=[(j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i) for j in range(3) for i in range(n)]+[tuple(range(3*n,4*n))]
     shell=mesh(name+' rounded CRT housing',verts,faces,cream)
@@ -48,15 +49,15 @@ def pc_monitor(name,at,yaw,cream,black,badge):
     # sit on that panel, 14 mm behind the rim face, not on the outermost front.
     ring=lambda a,b:[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)]
     recess=.014;panel=-.128+recess
-    outer=pc_round_ring(.366,.284,-.128,.151,.014)
-    rim=pc_round_ring(.338,.256,-.128,.151,.010)
+    outer=pc_round_ring(.366,.284,-.128,.151,.026)
+    rim=pc_round_ring(.338,.256,-.128,.151,.020)
     mesh(name+' front cream rim',outer+rim,ring(outer,rim),cream)
-    rim_back=pc_round_ring(.338,.256,panel,.151,.010)
+    rim_back=pc_round_ring(.338,.256,panel,.151,.020)
     mesh(name+' rim inner wall',rim+rim_back,ring(rim,rim_back),cream)
-    inner=[(x-.019,y,z) for x,y,z in pc_round_ring(.286,.234,panel,.151,.008)]
+    inner=[(x-.019,y,z) for x,y,z in pc_round_ring(.286,.234,panel,.151,.016)]
     mesh(name+' recessed front panel',rim_back+inner,ring(rim_back,inner),cream)
     # Sloped screen bezel from the panel back to the glass.
-    back=[(x-.019,y,z) for x,y,z in pc_round_ring(.254,.199,panel+.016,.151,.012)]
+    back=[(x-.019,y,z) for x,y,z in pc_round_ring(.254,.199,panel+.016,.151,.014)]
     mesh(name+' deep screen bezel',inner+back,ring(inner,back),cream)
     # The control strip is a separate panel beside the screen: a seam divides them.
     box(name+' control strip seam',(.130,panel-.0003,.151),(.0012,.0006,.230),black,0)
@@ -76,7 +77,8 @@ def pc_monitor(name,at,yaw,cream,black,badge):
     o=mesh(name+' curved luminous CRT',verts,faces,material);layer=o.data.uv_layers.new()
     for loop in o.data.loops:layer.data[loop.index].uv=uv[loop.vertex_index]
     for face in o.data.polygons:face.use_smooth=True
-    pc_plate(name+' IBM badge',(.151,panel-.002,.249),.022,.026,badge)
+    # Step 039: badge at about 92% of the screen height, as in both photos.
+    pc_plate(name+' IBM badge',(.151,panel-.002,.234),.022,.026,badge)
     for z in (.123,.090):
         cyl(name+' contrast brightness collar',(.151,panel-.004,z),.008,.004,black,(0,-1,0),24)
         cyl(name+' contrast brightness knob',(.151,panel-.007,z),.0055,.009,black,(0,-1,0),24)
