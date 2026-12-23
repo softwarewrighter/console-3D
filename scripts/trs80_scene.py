@@ -65,44 +65,36 @@ def build_trs80():
 
     # Keyboard/CPU, museum width 424 mm, depth 205 mm, rear height 85 mm.
     group=trs_group('keyboard CPU assembly');start=len(PARTS);cy=-.235
-    # Case (note 20261222-195627, step 045; binarysequence right end, davejones,
-    # and the side and rear views in references/private/trs80/). Seen from the
-    # side it is two parts: a lower body that is a rectangle with rounded
-    # corners (the bullnose front and a rounded rear), with the shell seam in
-    # it; and above it a slanted top rising toward the rear, ending in a raised
-    # lip at the back whose rear face (the vent grille) is flush with the
-    # body's rear; its front rim is tangent to the body's rounded nose, so the
-    # two read as one curve. The recessed well has rounded corners.
+    # Case (notes 20261222-195627, steps 045/046; user's end-profile sketch,
+    # binarysequence right end and IMG_7201 in references/private/trs80/).
+    # Seen from the side: a stadium body (flat top and bottom, fully rounded
+    # front and rear ends, the shell seam along it) with a thin triangular
+    # wedge on top: it starts on the body top 25 mm behind the front, rises
+    # straight to a sharp peak just behind the key well, then drops steeply
+    # (the vent face) back onto the body top ahead of the rear rounding.
+    # The recessed well, with rounded corners, is cut into wedge and body.
     f=cy-.1025;angle=math.radians(10);R=f+.205
     def deck(y):return .036+(y-f)*math.tan(angle)
-    slope=.114;theta=math.atan(slope);ty=f+.014-.014*math.sin(theta);tz=.042+.014*math.cos(theta)
-    def top(y):return tz+(y-ty)*slope
-    def arc(cy_,cz,r,a0,a1,n=4):return [(cy_+r*math.cos(math.radians(a0+(a1-a0)*i/n)),cz+r*math.sin(math.radians(a0+(a1-a0)*i/n))) for i in range(n+1)]
-    def loft(name,sections,material,bevel):
-        m=len(sections[0][1]);verts=[(x,y,z) for x,prof in sections for y,z in prof];k=len(sections)
-        faces=[tuple(reversed(range(m))),tuple(range((k-1)*m,k*m))]
-        faces+=[(j*m+i,j*m+(i+1)%m,(j+1)*m+(i+1)%m,(j+1)*m+i) for j in range(k-1) for i in range(m)]
-        return mesh(name,verts,faces,material,bevel)
-    wy0,wy1,wx=f+.020,f+.170,.1925;H=.056
-    # Lower body: the same rounded rectangle at every x; under the well its
-    # top dips below the well floor (matched vertex counts, one loft).
-    body_rear=arc(f+.004,.014,.004,180,270)+arc(R-.004,.014,.004,270,360)+arc(R-.012,H-.012,.012,0,90)
-    nose=arc(f+.014,H-.014,.014,90,180)
+    wy0,wy1,wx=f+.020,f+.170,.1925;H=.056;Z0=.010
+    w0,pk,w1,PZ=f+.025,f+.182,f+.189,.083
+    slope=(PZ-H)/(pk-w0)
+    def top(y):return max(H,H+(y-w0)*slope)
+    def ell(cy_,cz,a,b,a0,a1,n=12):return [(cy_+a*math.cos(math.radians(a0+(a1-a0)*i/n)),cz+b*math.sin(math.radians(a0+(a1-a0)*i/n))) for i in range(n+1)]
+    zc,hb=(Z0+H)/2,(H-Z0)/2
+    front=ell(f+.015,zc,.015,hb,90,270);rear=ell(R-.016,zc,.016,hb,-90,90)
     dip=f+.130
-    body_out=body_rear+[(dip,H),(wy0+.001,H),(wy0+.0005,H),(wy0,H)]+nose[1:]
-    body_mid=body_rear+[(dip,H),(wy0,deck(wy0)-.003),(wy0,H-.0005),(wy0-.0005,H)]+nose[1:]
+    body_out=rear+front
+    # Under the well the body's top dips below the well floor.
+    body_mid=rear+[(dip,H),(wy0,deck(wy0)-.003),(wy0,H)]+front
     # Closed prisms (ends and middle) keep the meshes manifold, so normals
     # recalculate outward; no bevel, so the joins are invisible coplanar faces.
     for x0,x1,prof in [(-.212,-wx,body_out),(-wx,wx,body_mid),(wx,.212,body_out)]:profile('CPU silver lower body',x0,x1,prof,silver,0)
-    # Slanted top with the rear lip; the well cut through its middle.
-    # Its front edge is tangent to the body's nose (no ledge); its rear face is
-    # flush with the body's rear (IMG_7201), meeting it edge to edge at z .045.
-    fy0,fy1=f+.176,f+.190
-    lip=[(ty,.030),(R,.045),(R,.0815),(R-.0015,.0845),(R-.004,.085),(fy1,.085),(fy0,top(fy0))]
-    top_out=lip+[(wy1,top(wy1)),(wy1-.0005,top(wy1-.0005)),(wy0+.0005,top(wy0+.0005)),(wy0,top(wy0)),(ty,tz)]
-    top_mid=lip+[(wy1,top(wy1)),(wy1,deck(wy1)-.003),(wy0,deck(wy0)-.003),(wy0,top(wy0)),(ty,tz)]
-    # Ends 0.5 mm inside the body's ends: no coincident faces for the AO bake.
-    for x0,x1,prof in [(-.2115,-wx,top_out),(-wx,wx,top_mid),(wx,.2115,top_out)]:profile('CPU silver slanted top',x0,x1,prof,silver,0)
+    # The wedge, its base 6 mm down inside the body; ends 0.5 mm inside the
+    # body's ends, so no coincident faces for the AO bake.
+    base=[(w0,H),(w0+.001,.050),(w1,.050),(w1,H),(pk,PZ)]
+    wedge_out=base
+    wedge_mid=[(wy1,.050),(w1,.050),(w1,H),(pk,PZ),(wy1,top(wy1))]
+    for x0,x1,prof in [(-.2115,-wx,wedge_out),(-wx,wx,wedge_mid),(wx,.2115,wedge_out)]:profile('CPU silver slanted top',x0,x1,prof,silver,0)
     # Dark seam round the lower body.
     def outline(off,rc=.001):
         pts=[]
@@ -165,12 +157,16 @@ def build_trs80():
         x=k['col']*pitch;y=cy+.053-k['row']*row_pitch
         name=('keypad ' if k['group']=='keypad' else 'CPU ')+k['label']+' key '+str(i)
         trs_key(name,x,y,deck(y)+.008,k['width']*pitch-.002,k.get('cell'),atlas,k['ivory'])
-    # Small Radio Shack | TRS-80 | MICROCOMPUTER SYSTEM strip on the sloped
-    # facet up to the rear lip, behind the number row.
-    facet=math.atan2(.085-top(fy0),fy1-fy0);by=(fy0+fy1)/2
-    trs_plate('CPU model badge',(.009,by,(top(fy0)+.085)/2+.0006),.110,.012,badges['cpu'],(facet,0,0))
+    # Small Radio Shack | TRS-80 | MICROCOMPUTER SYSTEM strip on the wedge's
+    # slope just below the peak, behind the number row.
+    facet=math.atan(slope);by=(wy1+pk)/2+.0003
+    trs_plate('CPU model badge',(.009,by,top(by)+.0006),.110,.010,badges['cpu'],(facet,0,0))
     cyl('CPU power LED',(.104,f+.060,deck(f+.060)+.0105),.0034,.002,RED,(0,-math.sin(angle),math.cos(angle)),24)
-    for i in range(38):box('CPU rear vent '+str(i),(-.1165+i*.0055,R+.0002,.068),(.0025,.0012,.018),dark,0)
+    # Vents on the wedge's steep rear face.
+    tilt=math.atan2(w1-pk,PZ-H);nrm=(math.cos(tilt),math.sin(tilt))
+    vy,vz=(pk+w1)/2+.0004*nrm[0],(PZ+H)/2+.0004*nrm[1]
+    for i in range(38):
+        v=box('CPU rear vent '+str(i),(-.1165+i*.0055,vy,vz),(.0025,.0012,.018),dark,0);v.rotation_euler.x=tilt
     for x in (-.18,.18):
         for y in (cy-.07,cy+.07):cyl('CPU rubber foot',(x,y,.006),.010,.010,RUBBER,(0,0,1),20)
     # DIN sockets on the back, observed in the museum object description.
