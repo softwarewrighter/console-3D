@@ -25,18 +25,19 @@ l:p_rinterParts := { z ->
   # 3 mm into it so the dust cover clears the display above)
   t := (("console printer", -0.370 0.170 0.772, flat) bp:g_roup 0)
 
-  # Printer lower base chassis
-  t := t c_at (("printer chassis", 0.0 0.0 0.020, 0.52 0.34 0.04, flat, co:charcoalCabinet, 0.0) bp:b_ox 0)
+  # Printer lower base chassis (body and chassis 0.016 m longer at the left,
+  # from the joint fit to both CHM photos)
+  t := t c_at (("printer chassis", -0.008 0.0 0.020, 0.536 0.34 0.04, flat, co:charcoalCabinet, 0.0) bp:b_ox 0)
 
   # Sculpted main cover housing
-  t := t c_at (("printer main body", 0.0 0.0 0.095, 0.48 0.30 0.11, flat, co:charcoalCabinet, 0.0) bp:b_ox 0)
+  t := t c_at (("printer main body", -0.008 0.0 0.095, 0.496 0.30 0.11, flat, co:charcoalCabinet, 0.0) bp:b_ox 0)
 
   # Platen roller (horizontal rubber cylinder along X)
   t := t c_at (("printer platen", 0.0 0.020 0.135, 0.022 0.022 0.42, 0.0 90.0 0.0, co:platenRubber, 0.0) bp:c_ylinder 0)
 
   # Left & right platen twirler knobs
-  t := t c_at (("printer knob left", -0.225 0.020 0.135, 0.028 0.028 0.025, 0.0 90.0 0.0, co:charcoalCabinet, 0.0) bp:c_ylinder 0)
-  t := t c_at (("printer knob left hub", -0.238 0.020 0.135, 0.012 0.012 0.006, 0.0 90.0 0.0, co:chromeSilver, 0.0) bp:c_ylinder 0)
+  t := t c_at (("printer knob left", -0.241 0.020 0.135, 0.028 0.028 0.025, 0.0 90.0 0.0, co:charcoalCabinet, 0.0) bp:c_ylinder 0)
+  t := t c_at (("printer knob left hub", -0.254 0.020 0.135, 0.012 0.012 0.006, 0.0 90.0 0.0, co:chromeSilver, 0.0) bp:c_ylinder 0)
   t := t c_at (("printer knob right", 0.225 0.020 0.135, 0.028 0.028 0.025, 0.0 90.0 0.0, co:charcoalCabinet, 0.0) bp:c_ylinder 0)
   t := t c_at (("printer knob right hub", 0.238 0.020 0.135, 0.012 0.012 0.006, 0.0 90.0 0.0, co:chromeSilver, 0.0) bp:c_ylinder 0)
 
@@ -47,8 +48,9 @@ l:p_rinterParts := { z ->
   # Smoked acrylic transparent dust cover over platen
   t := t c_at (("printer dust cover", 0.0 0.020 0.170, 0.44 0.16 0.045, flat, co:smokedAcrylic, 0.0) bp:b_ox 0)
 
-  # Rear paper guide / tray
-  t := t c_at (("printer paper guide", 0.0 0.130 0.160, 0.40 0.010 0.120, -35.0 0.0 0.0, co:charcoalCabinet, 0.0) bp:b_ox 0)
+  # Rear paper guide / tray (1 cm lower than f6301d7 so it clears the fitted,
+  # lower display box bottom at z 0.976)
+  t := t c_at (("printer paper guide", 0.0 0.130 0.150, 0.40 0.010 0.120, -35.0 0.0 0.0, co:charcoalCabinet, 0.0) bp:b_ox 0)
 
   ### Front Apron: 16 Data Bit Switches (bits 0 to 15)
   # Apron faceplate band

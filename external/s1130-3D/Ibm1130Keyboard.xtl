@@ -42,15 +42,15 @@ l:k_eyboardParts := { z ->
   # Start group for the console well, tilted with the white front panel of
   # the desk top (11 degrees, down toward the operator). Its origin is the
   # dark panel's center, 11.5 mm under the panel's top surface. The panel
-  # (x -0.615 to -0.080, y -0.36 to -0.14 in plan) was triangulated from
-  # both CHM photos.
-  t := (("keyboard well", -0.3475 -0.2478 0.7525, 11.0 0.0 0.0) bp:g_roup 0)
+  # (x -0.640 to -0.105, y -0.353 to -0.121 in plan) comes from a joint
+  # camera and part fit to both CHM photos.
+  t := (("keyboard well", -0.3725 -0.2348 0.7551, 11.0 0.0 0.0) bp:g_roup 0)
 
   # Dark keyboard panel, its top flush with the white panel (0.5 mm proud)
-  t := t c_at (("console bezel plate", 0.0 0.0 0.0, 0.535 0.224 0.024, flat, co:faceplateCharcoal, 0.0) bp:b_ox 0)
+  t := t c_at (("console bezel plate", 0.0 0.0 0.0, 0.535 0.2363 0.024, flat, co:faceplateCharcoal, 0.0) bp:b_ox 0)
   # Left part of the white sloping front panel (x -0.744 to 0.061, from the
   # desk front to the gray shelf at y -0.03), with the cutout for the panel
-  t := t c_at (("console trim border", 0.006 0.0497 -0.006, 0.805 0.3489 0.035, flat, co:desktopCream, 0.0) bp:b_ox 0)
+  t := t c_at (("console trim border", 0.031 0.0365 -0.006, 0.805 0.3489 0.035, flat, co:desktopCream, 0.0) bp:b_ox 0)
 
   ### 1. Left: Status Indicator Panel (2 columns x 4 rows)
   # Laid out from the CHM photos (panel corners mapped to the photo), the

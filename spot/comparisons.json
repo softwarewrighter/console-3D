@@ -82,56 +82,71 @@
      "id": "chm-2022",
      "source": "1130-chm-2022",
      "camera": {
-      "location": [
-       -0.895,
-       -0.6904,
-       1.2956
-      ],
-      "rotation_matrix": [
-       [
-        0.70438,
-        0.28627,
-        -0.64954
+      "exact": {
+       "position": [
+        -0.82442,
+        -0.61286,
+        1.20234
        ],
-       [
-        -0.70236,
-        0.41348,
-        -0.57942
+       "target": [
+        -0.20024,
+        -0.01425,
+        0.70028
        ],
-       [
-        0.10271,
-        0.86434,
-        0.49231
+       "up": [
+        0.28861,
+        0.42049,
+        0.86017
+       ],
+       "fov_vertical_deg": 83.9501,
+       "shift": [
+        0.0,
+        0.0
        ]
-      ],
-      "lens": 17.36
+      }
      },
      "hide": [
       "ground"
      ],
      "frame": [
       "ibm1130"
-     ]
+     ],
+     "note": "Camera solved from photo landmarks jointly with the other 1130 photo (2026-12-22 pilot)."
     },
     {
      "id": "chm",
      "source": "1130-chm",
      "camera": {
-      "azimuth": 26,
-      "elevation": 26,
-      "lens": 24,
-      "fill": 1.17,
-      "at": [
-       0.52,
-       0.65
-      ]
+      "exact": {
+       "position": [
+        0.8304,
+        -1.27114,
+        1.38333
+       ],
+       "target": [
+        0.3195,
+        -0.53131,
+        0.94556
+       ],
+       "up": [
+        -0.20177,
+        0.39182,
+        0.89764
+       ],
+       "fov_vertical_deg": 43.0504,
+       "shift": [
+        0.05033,
+        0.00239
+       ]
+      }
      },
      "hide": [
       "ground"
      ],
      "frame": [
       "ibm1130"
-     ]
+     ],
+     "note": "Camera solved from photo landmarks jointly with the other 1130 photo (2026-12-22 pilot)."
     }
    ]
   },

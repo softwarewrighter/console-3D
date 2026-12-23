@@ -35,48 +35,48 @@ h:b_and := { (name, at, size, rgb) z ->
 
 l:d_isplayParts := { z ->
   # Start group for display panel
-  t := (("console display panel", -0.370 0.320 1.070, flat) bp:g_roup 0)
+  t := (("console display panel", -0.370 0.346 1.039, flat) bp:g_roup 0)
 
   # Two Support Posts rising from desk (world z 0.74 to 1.05), beside the
   # printer, standing on the desk top, as the CHM photos show (x +-0.240 ran
   # through the printer body)
-  t := t c_at (("display post left", -0.295 0.010 -0.175, 0.035 0.035 0.310, flat, co:charcoalCabinet, 0.0) bp:b_ox 0)
-  t := t c_at (("display post right", 0.295 0.010 -0.175, 0.035 0.035 0.310, flat, co:charcoalCabinet, 0.0) bp:b_ox 0)
+  t := t c_at (("display post left", -0.295 -0.002 -0.154, 0.035 0.035 0.290, flat, co:charcoalCabinet, 0.0) bp:b_ox 0)
+  t := t c_at (("display post right", 0.295 -0.002 -0.154, 0.035 0.035 0.290, flat, co:charcoalCabinet, 0.0) bp:b_ox 0)
 
   # Main Display Enclosure: off-white sheet metal casing. A long, low, deep
-  # box as both CHM photos show (face height about 0.2 of its width, side
-  # depth about 0.15 m; fitted from both photos), set 8 cm further back than
-  # f6301d7 (face at y 0.265) on the same posts.
-  t := t c_at (("display enclosure body", 0.0 0.020 0.0, 0.720 0.150 0.145, flat, co:panelOffWhite, 0.0) bp:b_ox 0)
+  # box as both CHM photos show. Dimensions from a joint camera and part fit
+  # to both photos (desk fixed as reference): face 0.720 x 0.126 m, 0.115 m
+  # deep, face at y 0.291, back at 0.406, z 0.976 to 1.102.
+  t := t c_at (("display enclosure body", 0.0 0.0025 0.0, 0.720 0.115 0.126, flat, co:panelOffWhite, 0.0) bp:b_ox 0)
 
   # Dark Charcoal Recessed Faceplate
   # Only the lamp field is black; the light enclosure shows at both ends
   # (behind the EPO knob and the mode switch), as both CHM photos show
-  t := t c_at (("display faceplate", 0.0 -0.055 0.0, 0.516 0.006 0.130, flat, co:faceplateCharcoal, 0.0) bp:b_ox 0)
+  t := t c_at (("display faceplate", 0.0 -0.055 0.0, 0.516 0.006 0.112, flat, co:faceplateCharcoal, 0.0) bp:b_ox 0)
 
   ### Nameplate Sign on Top of Enclosure
   # As in the CHM photos: a white plate standing on the top LEFT of the
-  # display (x -0.234 to 0.066), a black IBM block with white letters at its
+  # display (world x -0.624 to -0.366, from the joint fit), a black IBM block with white letters at its
   # left end, then black "1130 Computing System" lettering on white.
-  t := t c_at (("badge standoff left", -0.200 0.0 0.0745, 0.004 0.004 0.004, flat, co:chromeSilver, 0.0) bp:c_ylinder 0)
-  t := t c_at (("badge standoff right", 0.030 0.0 0.0745, 0.004 0.004 0.004, flat, co:chromeSilver, 0.0) bp:c_ylinder 0)
+  t := t c_at (("badge standoff left", -0.2248 0.0 0.0650, 0.004 0.004 0.004, flat, co:chromeSilver, 0.0) bp:c_ylinder 0)
+  t := t c_at (("badge standoff right", -0.0270 0.0 0.0650, 0.004 0.004 0.004, flat, co:chromeSilver, 0.0) bp:c_ylinder 0)
   # White sign plate
-  t := t c_at (("badge bar", -0.084 0.0 0.0965, 0.300 0.008 0.040, flat, co:tickWhite, 0.0) bp:b_ox 0)
+  t := t c_at (("badge bar", -0.1250 0.0 0.0842, 0.2580 0.008 0.0344, flat, co:tickWhite, 0.0) bp:b_ox 0)
   # Left IBM block: white letters on black
-  t := t c_at (("badge ibm background", -0.197 -0.005 0.0965, 0.070 0.003 0.036, flat, co:epoBezel, 0.0) bp:b_ox 0)
+  t := t c_at (("badge ibm background", -0.2222 -0.005 0.0842, 0.0602 0.003 0.0310, flat, co:epoBezel, 0.0) bp:b_ox 0)
   # letters I, B and M as three white blocks (one solid block read as a
   # hollow frame)
-  t := t c_at (("badge ibm letters", -0.218 -0.007 0.0965, 0.010 0.001 0.024, flat, co:tickWhite, 0.0) bp:b_ox 0)
-  t := t c_at (("badge ibm letter B", -0.201 -0.007 0.0965, 0.016 0.001 0.024, flat, co:tickWhite, 0.0) bp:b_ox 0)
-  t := t c_at (("badge ibm letter M", -0.180 -0.007 0.0965, 0.018 0.001 0.024, flat, co:tickWhite, 0.0) bp:b_ox 0)
+  t := t c_at (("badge ibm letters", -0.2402 -0.007 0.0842, 0.0086 0.001 0.0206, flat, co:tickWhite, 0.0) bp:b_ox 0)
+  t := t c_at (("badge ibm letter B", -0.2256 -0.007 0.0842, 0.0138 0.001 0.0206, flat, co:tickWhite, 0.0) bp:b_ox 0)
+  t := t c_at (("badge ibm letter M", -0.2076 -0.007 0.0842, 0.0155 0.001 0.0206, flat, co:tickWhite, 0.0) bp:b_ox 0)
   # "1130 Computing System": black lettering on the white plate
-  t := t c_at (("badge 1130 plate", -0.047 -0.005 0.0965, 0.222 0.003 0.036, flat, co:tickWhite, 0.0) bp:b_ox 0)
+  t := t c_at (("badge 1130 plate", -0.0932 -0.005 0.0842, 0.1909 0.003 0.0310, flat, co:tickWhite, 0.0) bp:b_ox 0)
   # digits 1 1 3 0 in black, then two thin lines of "Computing System"
-  t := t c_at (("badge 1130 text", -0.146 -0.007 0.0965, 0.008 0.001 0.030, flat, co:epoBezel, 0.0) bp:b_ox 0)
-  t := t c_at (("badge 1130 digit 2", -0.130 -0.007 0.0965, 0.008 0.001 0.030, flat, co:epoBezel, 0.0) bp:b_ox 0)
-  t := t c_at (("badge 1130 digit 3", -0.108 -0.007 0.0965, 0.020 0.001 0.030, flat, co:epoBezel, 0.0) bp:b_ox 0)
-  t := t c_at (("badge 1130 digit 4", -0.080 -0.007 0.0965, 0.020 0.001 0.030, flat, co:epoBezel, 0.0) bp:b_ox 0)
-  t := t c_at (("badge computing system text", -0.025 -0.007 0.0965, 0.070 0.001 0.012, flat, co:nibbleDark, 0.0) bp:b_ox 0)
+  t := t c_at (("badge 1130 text", -0.1783 -0.007 0.0842, 0.0069 0.001 0.0258, flat, co:epoBezel, 0.0) bp:b_ox 0)
+  t := t c_at (("badge 1130 digit 2", -0.1646 -0.007 0.0842, 0.0069 0.001 0.0258, flat, co:epoBezel, 0.0) bp:b_ox 0)
+  t := t c_at (("badge 1130 digit 3", -0.1456 -0.007 0.0842, 0.0172 0.001 0.0258, flat, co:epoBezel, 0.0) bp:b_ox 0)
+  t := t c_at (("badge 1130 digit 4", -0.1216 -0.007 0.0842, 0.0172 0.001 0.0258, flat, co:epoBezel, 0.0) bp:b_ox 0)
+  t := t c_at (("badge computing system text", -0.0743 -0.007 0.0842, 0.0602 0.001 0.0103, flat, co:nibbleDark, 0.0) bp:b_ox 0)
 
   ### Controls on Faceplate
   # 1. Emergency Power Off (EPO) on the left
@@ -89,19 +89,19 @@ l:d_isplayParts := { z ->
   t := t c_at (("mode switch pointer", 0.309 -0.077 -0.005, 0.003 0.002 0.022, flat, co:tickWhite, 0.0) bp:b_ox 0)
 
   ### 3. Left Register Area (6 Rows): Nibble Bands and Lamps
-  # (Row heights are 0.8 of f6301d7's for the lower face.
+  # (Row heights are 0.69 of f6301d7's for the lower face.
   # All lamp-field x positions are 0.9 of f6301d7's, so the black field is
   # 0.516 m wide and the light end panels 0.102 m, as in the CHM photos.)
   # Rows at z = 0.065, 0.038, 0.011, -0.016, -0.043, -0.070
   # Nibble columns: N0 (x = -0.190), N1 (x = -0.135), N2 (x = -0.080), N3 (x = -0.025)
   r_ow := { (regName, zpos, litPattern) z0 ->
     # Label strip on left
-    a := (("label " c_at regName, -0.2250 -0.059 c_at zpos, 0.043 0.002 0.0145, co:nibbleLight) h:b_and 0)
+    a := (("label " c_at regName, -0.2250 -0.059 c_at zpos, 0.043 0.002 0.0125, co:nibbleLight) h:b_and 0)
     # Nibble background bands (alternating light/dark gray)
-    a := a c_at ((regName c_at " nibble 0", -0.1710 -0.059 c_at zpos, 0.045 0.002 0.0145, co:nibbleLight) h:b_and 0)
-    a := a c_at ((regName c_at " nibble 1", -0.1215 -0.059 c_at zpos, 0.045 0.002 0.0145, co:nibbleDark) h:b_and 0)
-    a := a c_at ((regName c_at " nibble 2", -0.0720 -0.059 c_at zpos, 0.045 0.002 0.0145, co:nibbleLight) h:b_and 0)
-    a := a c_at ((regName c_at " nibble 3", -0.0225 -0.059 c_at zpos, 0.045 0.002 0.0145, co:nibbleDark) h:b_and 0)
+    a := a c_at ((regName c_at " nibble 0", -0.1710 -0.059 c_at zpos, 0.045 0.002 0.0125, co:nibbleLight) h:b_and 0)
+    a := a c_at ((regName c_at " nibble 1", -0.1215 -0.059 c_at zpos, 0.045 0.002 0.0125, co:nibbleDark) h:b_and 0)
+    a := a c_at ((regName c_at " nibble 2", -0.0720 -0.059 c_at zpos, 0.045 0.002 0.0125, co:nibbleLight) h:b_and 0)
+    a := a c_at ((regName c_at " nibble 3", -0.0225 -0.059 c_at zpos, 0.045 0.002 0.0125, co:nibbleDark) h:b_and 0)
     # Indicator lamps across the 4 nibbles (16 lamps per row)
     l_ampAt := { (bitNum, xpos, isLit) z1 ->
       ("lamp " c_at regName c_at " " c_at bitNum, xpos c_at -0.061 c_at zpos, isLit) h:l_amp 0
@@ -123,17 +123,17 @@ l:d_isplayParts := { z ->
 
   # Build the 6 register rows with authentic active execution states:
   # Instruction Address: 0x082A
-  t := t c_at (("IAR", 0.0520, 0 0 0 0  1 0 0 0  0 0 1 0  1 0 1 0) r_ow 0)
+  t := t c_at (("IAR", 0.0448, 0 0 0 0  1 0 0 0  0 0 1 0  1 0 1 0) r_ow 0)
   # Storage Address: 0x082A
-  t := t c_at (("SAR", 0.0304, 0 0 0 0  1 0 0 0  0 0 1 0  1 0 1 0) r_ow 0)
+  t := t c_at (("SAR", 0.0262, 0 0 0 0  1 0 0 0  0 0 1 0  1 0 1 0) r_ow 0)
   # Storage Buffer: 0x7400
-  t := t c_at (("SBR", 0.0088, 0 1 1 1  0 1 0 0  0 0 0 0  0 0 0 0) r_ow 0)
+  t := t c_at (("SBR", 0.0076, 0 1 1 1  0 1 0 0  0 0 0 0  0 0 0 0) r_ow 0)
   # Arithmetic Factor: 0x0001
-  t := t c_at (("AFR", -0.0128, 0 0 0 0  0 0 0 0  0 0 0 0  0 0 0 1) r_ow 0)
+  t := t c_at (("AFR", -0.0110, 0 0 0 0  0 0 0 0  0 0 0 0  0 0 0 1) r_ow 0)
   # Accumulator: 0x1130 (IBM 1130 in hex!)
-  t := t c_at (("ACC", -0.0344, 0 0 0 1  0 0 0 1  0 0 1 1  0 0 0 0) r_ow 0)
+  t := t c_at (("ACC", -0.0296, 0 0 0 1  0 0 0 1  0 0 1 1  0 0 0 0) r_ow 0)
   # Accumulator Extension: 0x0000
-  t := t c_at (("EXT", -0.0560, 0 0 0 0  0 0 0 0  0 0 0 0  0 0 0 0) r_ow 0)
+  t := t c_at (("EXT", -0.0482, 0 0 0 0  0 0 0 0  0 0 0 0  0 0 0 0) r_ow 0)
 
   ### 4. Center Timing & Control Lamps (6 rows)
   # Rows match the register rows: z = 0.065, 0.038, 0.011, -0.016, -0.043, -0.070
@@ -142,64 +142,64 @@ l:d_isplayParts := { z ->
     ("lamp " c_at name, xpos c_at -0.060 c_at zpos, lit) h:l_amp 0
   }
   # Row 1: T0 to T7
-  t := t c_at (("T0", 0.0315, 0.0520, 1) c_lamp 0) c_at (("T1", 0.0450, 0.0520, 0) c_lamp 0)
-  t := t c_at (("T2", 0.0585, 0.0520, 0) c_lamp 0) c_at (("T3", 0.0720, 0.0520, 0) c_lamp 0)
-  t := t c_at (("T4", 0.0855, 0.0520, 0) c_lamp 0) c_at (("T5", 0.0990, 0.0520, 0) c_lamp 0)
-  t := t c_at (("T6", 0.1125, 0.0520, 0) c_lamp 0) c_at (("T7", 0.1260, 0.0520, 0) c_lamp 0)
+  t := t c_at (("T0", 0.0315, 0.0448, 1) c_lamp 0) c_at (("T1", 0.0450, 0.0448, 0) c_lamp 0)
+  t := t c_at (("T2", 0.0585, 0.0448, 0) c_lamp 0) c_at (("T3", 0.0720, 0.0448, 0) c_lamp 0)
+  t := t c_at (("T4", 0.0855, 0.0448, 0) c_lamp 0) c_at (("T5", 0.0990, 0.0448, 0) c_lamp 0)
+  t := t c_at (("T6", 0.1125, 0.0448, 0) c_lamp 0) c_at (("T7", 0.1260, 0.0448, 0) c_lamp 0)
 
   # Row 2: I1 I2 IX IA E1 E2 E3 X7
-  t := t c_at (("I1", 0.0315, 0.0304, 1) c_lamp 0) c_at (("I2", 0.0450, 0.0304, 0) c_lamp 0)
-  t := t c_at (("IX", 0.0585, 0.0304, 0) c_lamp 0) c_at (("IA", 0.0720, 0.0304, 0) c_lamp 0)
-  t := t c_at (("E1", 0.0855, 0.0304, 0) c_lamp 0) c_at (("E2", 0.0990, 0.0304, 0) c_lamp 0)
-  t := t c_at (("E3", 0.1125, 0.0304, 0) c_lamp 0) c_at (("X7", 0.1260, 0.0304, 0) c_lamp 0)
+  t := t c_at (("I1", 0.0315, 0.0262, 1) c_lamp 0) c_at (("I2", 0.0450, 0.0262, 0) c_lamp 0)
+  t := t c_at (("IX", 0.0585, 0.0262, 0) c_lamp 0) c_at (("IA", 0.0720, 0.0262, 0) c_lamp 0)
+  t := t c_at (("E1", 0.0855, 0.0262, 0) c_lamp 0) c_at (("E2", 0.0990, 0.0262, 0) c_lamp 0)
+  t := t c_at (("E3", 0.1125, 0.0262, 0) c_lamp 0) c_at (("X7", 0.1260, 0.0262, 0) c_lamp 0)
 
   # Row 3: P1 P2 W Add AC SC
-  t := t c_at (("P1", 0.0315, 0.0088, 0) c_lamp 0) c_at (("P2", 0.0495, 0.0088, 0) c_lamp 0)
-  t := t c_at (("W", 0.0720, 0.0088, 1) c_lamp 0) c_at (("Add", 0.0945, 0.0088, 0) c_lamp 0)
-  t := t c_at (("AC", 0.1125, 0.0088, 0) c_lamp 0) c_at (("SC", 0.1305, 0.0088, 0) c_lamp 0)
+  t := t c_at (("P1", 0.0315, 0.0076, 0) c_lamp 0) c_at (("P2", 0.0495, 0.0076, 0) c_lamp 0)
+  t := t c_at (("W", 0.0720, 0.0076, 1) c_lamp 0) c_at (("Add", 0.0945, 0.0076, 0) c_lamp 0)
+  t := t c_at (("AC", 0.1125, 0.0076, 0) c_lamp 0) c_at (("SC", 0.1305, 0.0076, 0) c_lamp 0)
 
   # Row 4: AS TC ZR
-  t := t c_at (("AS", 0.0945, -0.0128, 1) c_lamp 0) c_at (("TC", 0.1125, -0.0128, 0) c_lamp 0)
-  t := t c_at (("ZR", 0.1305, -0.0128, 0) c_lamp 0)
+  t := t c_at (("AS", 0.0945, -0.0110, 1) c_lamp 0) c_at (("TC", 0.1125, -0.0110, 0) c_lamp 0)
+  t := t c_at (("ZR", 0.1305, -0.0110, 0) c_lamp 0)
 
   # Row 5: 1 2 3 4 5 6
-  t := t c_at (("S1", 0.0315, -0.0344, 0) c_lamp 0) c_at (("S2", 0.0495, -0.0344, 1) c_lamp 0)
-  t := t c_at (("S3", 0.0675, -0.0344, 0) c_lamp 0) c_at (("S4", 0.0855, -0.0344, 0) c_lamp 0)
-  t := t c_at (("S5", 0.1035, -0.0344, 0) c_lamp 0) c_at (("S6", 0.1215, -0.0344, 0) c_lamp 0)
+  t := t c_at (("S1", 0.0315, -0.0296, 0) c_lamp 0) c_at (("S2", 0.0495, -0.0296, 1) c_lamp 0)
+  t := t c_at (("S3", 0.0675, -0.0296, 0) c_lamp 0) c_at (("S4", 0.0855, -0.0296, 0) c_lamp 0)
+  t := t c_at (("S5", 0.1035, -0.0296, 0) c_lamp 0) c_at (("S6", 0.1215, -0.0296, 0) c_lamp 0)
 
   # Row 6: 7 8 9 10 11 12
-  t := t c_at (("S7", 0.0315, -0.0560, 0) c_lamp 0) c_at (("S8", 0.0495, -0.0560, 0) c_lamp 0)
-  t := t c_at (("S9", 0.0675, -0.0560, 0) c_lamp 0) c_at (("S10", 0.0855, -0.0560, 0) c_lamp 0)
-  t := t c_at (("S11", 0.1035, -0.0560, 0) c_lamp 0) c_at (("S12", 0.1215, -0.0560, 0) c_lamp 0)
+  t := t c_at (("S7", 0.0315, -0.0482, 0) c_lamp 0) c_at (("S8", 0.0495, -0.0482, 0) c_lamp 0)
+  t := t c_at (("S9", 0.0675, -0.0482, 0) c_lamp 0) c_at (("S10", 0.0855, -0.0482, 0) c_lamp 0)
+  t := t c_at (("S11", 0.1035, -0.0482, 0) c_lamp 0) c_at (("S12", 0.1215, -0.0482, 0) c_lamp 0)
 
   ### 5. Right Operations & Control Area
   # Spanning x = 0.170 to 0.270
   # Row 1: OPERATION REGISTER (bits 0 to 4)
-  t := t c_at (("OP0", 0.1890, 0.0520, 0) c_lamp 0) c_at (("OP1", 0.2025, 0.0520, 1) c_lamp 0)
-  t := t c_at (("OP2", 0.2160, 0.0520, 1) c_lamp 0) c_at (("OP3", 0.2295, 0.0520, 1) c_lamp 0)
-  t := t c_at (("OP4", 0.2430, 0.0520, 0) c_lamp 0)
+  t := t c_at (("OP0", 0.1890, 0.0448, 0) c_lamp 0) c_at (("OP1", 0.2025, 0.0448, 1) c_lamp 0)
+  t := t c_at (("OP2", 0.2160, 0.0448, 1) c_lamp 0) c_at (("OP3", 0.2295, 0.0448, 1) c_lamp 0)
+  t := t c_at (("OP4", 0.2430, 0.0448, 0) c_lamp 0)
 
   # Row 2: OPERATION FLAGS (F5 T6 T7 M8 M9)
-  t := t c_at (("F5", 0.1890, 0.0304, 0) c_lamp 0) c_at (("T6", 0.2025, 0.0304, 1) c_lamp 0)
-  t := t c_at (("T7", 0.2160, 0.0304, 0) c_lamp 0) c_at (("M8", 0.2295, 0.0304, 0) c_lamp 0)
-  t := t c_at (("M9", 0.2430, 0.0304, 0) c_lamp 0)
+  t := t c_at (("F5", 0.1890, 0.0262, 0) c_lamp 0) c_at (("T6", 0.2025, 0.0262, 1) c_lamp 0)
+  t := t c_at (("T7", 0.2160, 0.0262, 0) c_lamp 0) c_at (("M8", 0.2295, 0.0262, 0) c_lamp 0)
+  t := t c_at (("M9", 0.2430, 0.0262, 0) c_lamp 0)
 
   # Row 3: INDEX REGISTER (1 2 3)
-  t := t c_at (("XR1", 0.2070, 0.0088, 1) c_lamp 0) c_at (("XR2", 0.2232, 0.0088, 0) c_lamp 0)
-  t := t c_at (("XR3", 0.2394, 0.0088, 0) c_lamp 0)
+  t := t c_at (("XR1", 0.2070, 0.0076, 1) c_lamp 0) c_at (("XR2", 0.2232, 0.0076, 0) c_lamp 0)
+  t := t c_at (("XR3", 0.2394, 0.0076, 0) c_lamp 0)
 
   # Row 4: INTERRUPT LEVELS (0 1 2 3 4 5)
-  t := t c_at (("IL0", 0.1800, -0.0128, 0) c_lamp 0) c_at (("IL1", 0.1935, -0.0128, 1) c_lamp 0)
-  t := t c_at (("IL2", 0.2070, -0.0128, 0) c_lamp 0) c_at (("IL3", 0.2205, -0.0128, 0) c_lamp 0)
-  t := t c_at (("IL4", 0.2340, -0.0128, 0) c_lamp 0) c_at (("IL5", 0.2475, -0.0128, 0) c_lamp 0)
+  t := t c_at (("IL0", 0.1800, -0.0110, 0) c_lamp 0) c_at (("IL1", 0.1935, -0.0110, 1) c_lamp 0)
+  t := t c_at (("IL2", 0.2070, -0.0110, 0) c_lamp 0) c_at (("IL3", 0.2205, -0.0110, 0) c_lamp 0)
+  t := t c_at (("IL4", 0.2340, -0.0110, 0) c_lamp 0) c_at (("IL5", 0.2475, -0.0110, 0) c_lamp 0)
 
   # Row 5: CYCLE CONTROL COUNTER (32 16 8 4 2 1)
-  t := t c_at (("CC32", 0.1800, -0.0344, 0) c_lamp 0) c_at (("CC16", 0.1935, -0.0344, 0) c_lamp 0)
-  t := t c_at (("CC8", 0.2070, -0.0344, 1) c_lamp 0) c_at (("CC4", 0.2205, -0.0344, 0) c_lamp 0)
-  t := t c_at (("CC2", 0.2340, -0.0344, 0) c_lamp 0) c_at (("CC1", 0.2475, -0.0344, 0) c_lamp 0)
+  t := t c_at (("CC32", 0.1800, -0.0296, 0) c_lamp 0) c_at (("CC16", 0.1935, -0.0296, 0) c_lamp 0)
+  t := t c_at (("CC8", 0.2070, -0.0296, 1) c_lamp 0) c_at (("CC4", 0.2205, -0.0296, 0) c_lamp 0)
+  t := t c_at (("CC2", 0.2340, -0.0296, 0) c_lamp 0) c_at (("CC1", 0.2475, -0.0296, 0) c_lamp 0)
 
   # Row 6: CONDITION REGISTER (C O)
-  t := t c_at (("CR_C", 0.1980, -0.0560, 0) c_lamp 0) c_at (("CR_O", 0.2205, -0.0560, 0) c_lamp 0)
+  t := t c_at (("CR_C", 0.1980, -0.0482, 0) c_lamp 0) c_at (("CR_O", 0.2205, -0.0482, 0) c_lamp 0)
 
   t c_at bp:ungroup
 }

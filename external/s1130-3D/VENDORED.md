@@ -9,7 +9,7 @@ Copied paths (from the commit, `git show f6301d7:<path>`):
 
 - COPYRIGHT
 - LICENSE
-- README.md (changed: two-part desk top, plain door, display face, 446 parts)
+- README.md (changed: two-part desk top, plain door, display face, 437 parts)
 - justfile (the source repository's recipes, for reference; not used here)
 - make-ibm1130.xtl (changed: viewer card text)
 - Ibm1130.xtl
@@ -97,5 +97,36 @@ full diff.
   long, low, deep box, 0.720 x 0.145 m face and 0.150 m deep (was 0.210
   high, 0.110 deep), lamp rows re-fitted to the lower face, sign lowered,
   the whole display 8 cm further back with its posts.
+- Joint camera and part fit (pilot): the coordinator fitted both CHM
+  cameras and the part outlines together (6-7 px rms) and gave these
+  dimensions, in Blender x right, y back, z up, metres:
+  - Ibm1130Desk.xtl: the pedestal divider, the blue door's left edge and the
+    kickplate boundary are 0.10 m further left (door x -0.013 to 0.7225, was
+    0.0875; divider x -0.045, was 0.055); the rear panel, modesty panel and
+    left rear kickplate follow; the right end is unchanged.
+  - Ibm1130DisplayPanel.xtl: display box 0.720 x 0.126 x 0.115 m (was
+    0.145 high, 0.150 deep), face y 0.291 (was 0.265), back 0.406 (0.415),
+    z 0.976 to 1.102 (0.998 to 1.143); faceplate 0.112 high, lamp rows
+    scaled to it (0.86); posts end at z 1.03, inside the box.
+  - The sign rests on the new top (about 4 cm lower), 0.258 m wide (was
+    0.300), x -0.624 to -0.366; all its parts scaled by 0.86.
+  - Ibm1130Keyboard.xtl: the dark recess plate 0.025 m left, back edge y
+    +0.019, front edge +0.007 (x -0.640 to -0.105, y -0.353 to -0.117); the
+    white sloped panel around it is unchanged.
+  - Ibm1130Printer.xtl: chassis and body 0.016 m longer at the left (body x
+    -0.626, chassis -0.646); left knob and hub follow; the paper guide is
+    1 cm lower so it clears the lowered display box.
+- Ibm1130Desk.xtl (left section, spot note 20261222-224858): the white
+  top's left part is cantilevered; the full-depth left side, its top fill,
+  the left kickplates, the modesty panel and the two left casters are gone.
+  A dark "printer pedestal box" stands set back under the gray shelf:
+  x -0.735 to -0.052 (0.683 m wide, flush with the desk's left end, up to
+  the pedestal divider), y -0.043 to 0.362 (front face 0.043 m behind the
+  shelf's front edge, 0.405 m deep), z 0.05 to 0.705, on a plinth inset
+  0.04 m (z 0 to 0.05). Measured from its front-left vertical edge seen in
+  both photos (chm: (272,570)-(293,763) px; chm-2022: (370,690)-(440,937)
+  px, the boundary between its lit left face and dark front face) through
+  the solved cameras; residuals 1-8 px in chm, up to about 25 px in
+  chm-2022 (the bottom edge there is lost in floor shadow).
 - README.md, make-ibm1130.xtl: describe the flush panel and the plain door
-  with its badge; 446 parts, 12,036 triangles.
+  with its badge, the cantilevered left section; 437 parts, 11,864 triangles.

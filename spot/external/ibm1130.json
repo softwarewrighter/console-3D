@@ -3,7 +3,7 @@
  "commit": "f6301d7",
  "vendored_copy": "external/s1130-3D (see its VENDORED.md), built in console-3D with 'just build-1130'",
  "path": "work/ibm1130-local/work/ibm1130/out/ibm1130.glb",
- "sha256": "17e6e6bdefe42694c755033a148d91c96ebc60385ca93fa5b7490fccc85b2efb",
- "generated_utc": "2026-12-23T06:31:37+00:00",
- "note": "Built from the vendored copy of s1130-3D at f6301d7 with fixes from the spot photos: the desk top is two parts (notes 20261222-194013, -194116), a flat gray rear shelf under the printer and display posts and a white full-width front panel sloping down 11 degrees toward the operator, with the dark keyboard panel (0.535 x 0.224 m, triangulated from both photos) inset flush in its cutout (note 20261222-112718); the keys follow the photos (2 x 4 left block of gray, teal, maroon and olive keys, light gray typewriter keys with blue function keys and space bar, 2 x 4 right switch cluster); the IBM 1130 sign is a white plate with black lettering at the top left of the display (letters and digits as separate blocks); the display is a long, low, deep box (0.720 x 0.145 face, 0.150 deep, 8 cm further back; note 20261222-222553) whose face is black only over the lamp field, with light end panels behind the EPO knob and the mode switch (note 20261222-220356); the display posts stand beside the printer; the blue door is plain with an IBM badge near its upper right; the 2315 front door is lowered to stay under the desk top. The changes are offered upstream in sagas/spot-feedback-20261222/handoff/s1130-3D.md; s1130-3D owns the model."
+ "sha256": "c47a71b5e79e5d77fe8f9a4be395468f7092197bc383620b7b56a760f5a1c0b2",
+ "generated_utc": "2026-12-23T07:02:01Z",
+ "note": "Built from the vendored copy external/s1130-3D (source f6301d7 plus local changes listed in VENDORED.md); latest pass applies part dimensions from a joint camera and part fit to both CHM photos (door/divider, display box, sign, keyboard recess, printer)."
 }

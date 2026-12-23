@@ -41,10 +41,10 @@ l:d_eskParts := { z ->
   # 2. Flat gray rear shelf: left part (under the printer) and right part
   t := t c_at (("desk top left rear", -0.3415 0.169 0.740, 0.805 0.398 0.070, flat, co:shelfGray, 0.0) bp:b_ox 0)
   t := t c_at (("desk top right rear", 0.402 0.169 0.740, 0.682 0.398 0.070, flat, co:shelfGray, 0.0) bp:b_ox 0)
-  # 3. Side and divider fills under the sloping white panel (wedge gaps
-  # above the 0.705 tops of the side panels)
-  t := t c_at (("pedestal left side top fill", -0.736 -0.1879 0.7045, 0.014 0.3489 0.070, 11.0 0.0 0.0, co:charcoalCabinet, 0.0) bp:b_ox 0)
-  t := t c_at (("pedestal divider top fill", 0.055 -0.1879 0.7045, 0.014 0.3489 0.070, 11.0 0.0 0.0, co:charcoalCabinet, 0.0) bp:b_ox 0)
+  # 3. Divider and right side fills under the sloping white panel (wedge
+  # gaps above the 0.705 tops of the side panels). The left end has none:
+  # the white panel's left part is cantilevered (spot note 20261222-224858).
+  t := t c_at (("pedestal divider top fill", -0.045 -0.1879 0.7045, 0.014 0.3489 0.070, 11.0 0.0 0.0, co:charcoalCabinet, 0.0) bp:b_ox 0)
   t := t c_at (("pedestal right side top fill", 0.736 -0.1879 0.7045, 0.014 0.3489 0.070, 11.0 0.0 0.0, co:charcoalCabinet, 0.0) bp:b_ox 0)
 
   # Desk perimeter trim
@@ -55,27 +55,32 @@ l:d_eskParts := { z ->
   t := t c_at (("desk trim left", -0.744 0.169 0.741, 0.005 0.398 0.072, flat, co:deskEdgeTrim, 0.0) bp:b_ox 0)
 
   # Kickplates (recessed base plinth)
-  t := t c_at (("kickplate right", 0.405 0.0 0.045, 0.63 0.68 0.07, flat, co:charcoalCabinet, 0.0) bp:b_ox 0)
-  t := t c_at (("kickplate left rear", -0.325 0.26 0.045, 0.76 0.16 0.07, flat, co:charcoalCabinet, 0.0) bp:b_ox 0)
-  t := t c_at (("kickplate left end", -0.715 0.0 0.045, 0.04 0.68 0.07, flat, co:charcoalCabinet, 0.0) bp:b_ox 0)
+  t := t c_at (("kickplate right", 0.355 0.0 0.045, 0.73 0.68 0.07, flat, co:charcoalCabinet, 0.0) bp:b_ox 0)
 
   # Caster wheels under base corners
   t := t c_at (("caster front right", 0.67 -0.28 0.035) h:c_aster 0)
-  t := t c_at (("caster front left", -0.67 -0.28 0.035) h:c_aster 0)
   t := t c_at (("caster rear right", 0.67 0.28 0.035) h:c_aster 0)
-  t := t c_at (("caster rear left", -0.67 0.28 0.035) h:c_aster 0)
 
-  # Right Pedestal: outer walls, rear panel, divider
+  # Right Pedestal: outer walls, rear panel, divider. The divider, the blue
+  # door's left edge and the kickplate boundary are 0.10 m further left than
+  # f6301d7 (door left edge x -0.013), as a joint camera and part fit to
+  # both CHM photos measured; the right end is unchanged.
   t := t c_at (("pedestal right side", 0.736 0.0 0.3925, 0.014 0.725 0.625, flat, co:charcoalCabinet, 0.0) bp:b_ox 0)
-  t := t c_at (("pedestal divider left", 0.055 0.0 0.3925, 0.014 0.725 0.625, flat, co:charcoalCabinet, 0.0) bp:b_ox 0)
-  t := t c_at (("pedestal rear panel", 0.405 0.364 0.3925, 0.648 0.012 0.625, flat, co:charcoalCabinet, 0.0) bp:b_ox 0)
+  t := t c_at (("pedestal divider left", -0.045 0.0 0.3925, 0.014 0.725 0.625, flat, co:charcoalCabinet, 0.0) bp:b_ox 0)
+  t := t c_at (("pedestal rear panel", 0.355 0.364 0.3925, 0.748 0.012 0.625, flat, co:charcoalCabinet, 0.0) bp:b_ox 0)
 
-  # Left Section: outer left side panel and knee-hole modesty panel
-  t := t c_at (("pedestal left side", -0.736 0.0 0.3925, 0.014 0.725 0.625, flat, co:charcoalCabinet, 0.0) bp:b_ox 0)
-  t := t c_at (("modesty panel rear", -0.340 0.260 0.4125, 0.780 0.016 0.585, flat, co:charcoalCabinet, 0.0) bp:b_ox 0)
+  # Left Section (spot note 20261222-224858): no full-depth left side. The
+  # white panel's front-left part is cantilevered over a shallow knee space;
+  # the support is a dark box set back under the gray shelf and printer,
+  # running down to the floor on a recessed plinth. Its front-left edge was
+  # placed from both CHM photos through their solved cameras: left face
+  # x -0.735 (flush with the desk end), front face y -0.043; it runs right
+  # to the pedestal divider and back to the rear panel, z 0.05 to 0.705.
+  t := t c_at (("printer pedestal box", -0.3935 0.1595 0.3775, 0.683 0.405 0.655, flat, co:charcoalCabinet, 0.0) bp:b_ox 0)
+  t := t c_at (("printer pedestal plinth", -0.3735 0.1785 0.025, 0.643 0.365 0.050, flat, co:charcoalCabinet, 0.0) bp:b_ox 0)
 
   # Right Pedestal Front Door: The Signature IBM Blue Panel!
-  t := t c_at (("panel blue front", 0.405 -0.364 0.3925, 0.635 0.012 0.615, flat, co:ibmBlue, 0.0) bp:b_ox 0)
+  t := t c_at (("panel blue front", 0.355 -0.364 0.3925, 0.735 0.012 0.615, flat, co:ibmBlue, 0.0) bp:b_ox 0)
 
   # The CHM photos show the blue door plain (no grille, no handle), with an
   # IBM badge near its upper right: a dark IBM block, then a dark bar with
