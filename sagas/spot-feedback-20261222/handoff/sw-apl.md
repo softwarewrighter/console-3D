@@ -43,3 +43,46 @@ The accepted GLBs are in `work/<model>/out/` (not committed) and published
 under `docs/live/<model>/` and `docs/spot/data/<model>/`. The 1130 and 5100
 are built from the vendored copies in `external/` (see their `VENDORED.md`);
 their upstream owners have their own hand-offs beside this file.
+
+## IBM 029: the punched card node (2026-12-23)
+
+The IBM 029 GLB (`spot/web/data/029/ibm029.glb`, sha256 `6863b567d4e7...`) has
+changed. The model is now at IBM/CHM size (0.91 m wide desk; it was 1.30 m).
+
+- The node **`static 029 punched card print`** is now one card: the card being
+  punched, lying in the card bed at the punch station. It is a single quad
+  (4 vertices, 2 triangles) with the material `029 punched card print`
+  (texture `textures/029-card.png`). No other part uses that material.
+- **The card holder above the keyboard pod has been removed**, together with its
+  card (the user said it is not standard: it appears in one photo only). It
+  was not given another material. It is gone, and the pod's top is flat.
+
+### Card bounds (Blender coordinates: metres, Z up, front -Y, right +X)
+
+    x 0.112 .. 0.299   (187 mm, one real card)
+    y 0.0409 .. 0.0907
+    z 0.802 .. 0.868   (82.6 mm along the inclined bed, 37 degrees from vertical)
+
+In glTF (Y up), (x, y, z) maps to (x, z, -y).
+
+The card lies on the inclined card bed (normal (0, -0.88, 0.47) before the
+model's height scale, so it faces the operator and upward), 0.24 mm in front
+of the bed. A 0.18 mm cream card-stock body behind it is part of the node
+`static 029 cream card stock.001`.
+
+### UV orientation
+
+| corner (Blender xyz) | uv | card |
+|---|---|---|
+| (0.112, 0.0409, 0.802) | (0, 0) | column 1, 9-edge (bottom) |
+| (0.299, 0.0409, 0.802) | (1, 0) | column 80, 9-edge |
+| (0.299, 0.0907, 0.868) | (1, 1) | column 80, 12-edge (top) |
+| (0.112, 0.0907, 0.868) | (0, 1) | column 1, 12-edge |
+
+- **u** runs from column 1 (u = 0, left, at the punch line) to column 80 (u = 1, right).
+- **v** runs from the 9-edge (v = 0) up the bed to the 12-edge (v = 1).
+- The texture's image top is the 12-edge, and it is printed IBM 29 CARD PUNCH there.
+
+Cards travel right to left, so column 1 is registered at the punch station, at
+x = 0.112. The columns still to be punched lie to its right, toward the feed.
+Source: FETOM S225-3358-4 Fig 1-2, GA24-3332-6 p11.

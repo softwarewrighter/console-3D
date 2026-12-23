@@ -7,10 +7,11 @@ from mathutils import Matrix
 
 def kp_box(name,loc,size,material,bevel=.001):return box('029 '+name,loc,size,material,bevel)
 
-def kp_keycap(k,index,center,scale,angle,atlas,gray,blue):
+def kp_keycap(k,index,center,scale,angle,atlas,gray,blue,sx=1):
     x0,y0,x1,y1=k['rect'];origin=Vector(center);rot=Matrix.Rotation(angle,4,'X')
     # Source Fig. 8 has y increasing downward; local key-plane Y increases rearward.
-    def local(p,z):return Vector(((p[0]-1115)*scale,(440-p[1])*scale,z))
+    # sx: rows are pre-shrunk in depth so the caps are square after REFRAME's x scale.
+    def local(p,z):return Vector(((p[0]-1115)*scale,(440-p[1])*scale*sx,z))
     outline=k['shape'] or [[x0,y1],[x1,y1],[x1,y0],[x0,y0]]
     points=[local(p,0) for p in outline];cx=sum(p.x for p in points)/len(points);cy=sum(p.y for p in points)/len(points)
     n=len(points);verts=[]
@@ -22,7 +23,7 @@ def kp_keycap(k,index,center,scale,angle,atlas,gray,blue):
     px=(x0+x1)/2;py=(y0+y1)/2
     if k['legend']=='ERROR\nRESET':py=y1-60
     if k['legend']=='LEFT\nZERO':py=y0+55
-    w=min((x1-x0)*scale*.75,.029);h=min((y1-y0)*scale*.70,.019)
+    w=min((x1-x0)*scale*.75,.029);h=min((y1-y0)*scale*sx*.70,.019*sx)
     c=local([px,py],.0108)
     o=decal('029 legend '+str(index),[origin+rot@(c+Vector((u*w/2,v*h/2,0))) for u,v in [(-1,-1),(1,-1),(1,1),(-1,1)]],atlas)
     layer=o.data.uv_layers.active
@@ -38,10 +39,26 @@ def kp_keycap(k,index,center,scale,angle,atlas,gray,blue):
 # bed, right to left through punch and read stations, stacker upper left.
 FACE_B=Vector((0,-.045,.869));FACE_D=Vector((0,.4757,.8796));FACE_N=Vector((0,-.8796,.4757))
 FACE_A=math.atan2(.8796,.4757);TOP=1.165
-# Cards measured in the photos (hopper stack, stacker, card holder) are 1.3x a
-# real 187 x 83 mm card relative to this cabinet: the model's scale is about 1.3x
-# the museum machine (UQ: 90 cm wide). Cards follow the cabinet, not the inch.
-CARD_W,CARD_H=.187*1.3,.0826*1.3
+# Re-proportion (2026-12-23). Coordinates in build_029 are the earlier design frame;
+# REFRAME maps them to metres at the end of the build. Evidence: the CHM catalogue
+# size, 35.75-36 W x 29.5 D x 38-40 in H (0.91 x 0.75 x 0.97-1.02 m), against
+# the old 1.30 x 0.76 m desk; and a landmark fit (scripts/landmark_fit/029) with
+# the photos' EXIF focal lengths held fixed (waelder Canon A430 5.4 mm, vfov
+# 36.7; lcm Nikon D5000 32 mm, vfov 27.5): width x0.715, heights x0.716 with
+# depth fixed (lcm 5.9, waelder 8.4 px mean; 13 and 23 px before). So: x x0.70
+# (CHM width), y x1, everything on the desk x0.715 in height from the desk top,
+# and the desk top lowered to .7165 so the cabinet top lands at 0.99 m (CHM 39 in).
+SX,SZ,DESK_TOP=.70,.715,.7165
+# Real cards (187 x 82.6 mm) once reframed, so the hopper and stacker hold a real
+# deck; the old 1.3x card enlargement made up for the 1.43x width.
+CARD_W,CARD_H=.187/SX,.0826/SZ
+
+def reframe(parts,T):
+    """Bake the world-space affine T into each part's mesh (bevels stay round)."""
+    bpy.context.view_layer.update();seen=set()
+    for o in parts:
+        if o.type!='MESH' or o.data.name in seen:continue
+        seen.add(o.data.name);W=o.matrix_world.copy();o.data.transform(W.inverted()@T@W);o.data.update()
 
 def FP(s,w=0):return FACE_B+FACE_D*s+FACE_N*w
 
@@ -70,6 +87,8 @@ def build_029():
     paper=mat('029 cream card stock',(.69,.64,.47),0,.8)
     labelmat=print_material('029 IBM 29 nameplate print','029-nameplate.png')
     cardmat=print_material('029 punched card print','029-card.png')
+    # '029 punched card print' is only the card in the punch station (sw-apl's
+    # demo draws its punch holes and text on that node).
     panelmat=print_material('029 operator switch panel print','029-switch-panel.png')
     scalemat=print_material('029 stacker card count scale','029-stacker-scale.png')
     # Fixed tabletop/legs coordinates are shared with the earlier baselines.
@@ -85,7 +104,7 @@ def build_029():
             kp_box('slender steel leg',(x,y,.38),(.029,.029,.75),legs,.001)
             kp_box('leg foot pad',(x,y,.005),(.027,.027,.005),RUBBER,.001)
         kp_box('lower side rail',(x,0,.18),(.025,.60,.025),legs,.001)
-    eq_own(g,start)
+    eq_own(g,start);desk_parts=PARTS[start:len(PARTS)];machine_start=len(PARTS)
 
     g=eq_group('029 structural head enclosure');start=len(PARTS)
     # End cheeks are trapezoids: short lower band, long inclined front edge, flat top.
@@ -111,7 +130,7 @@ def build_029():
     for x in (-.405,-.37,-.335,-.205,-.175):
         c=mid+m*.0045;o=kp_box('stacker plate rib',(x,c.y,c.z),(.004,length*.9,.004),alu,0);o.rotation_euler.x=tilt
     c=mid+m*.0034+u*.01;pc_plate('029 stacker count scale',(-.268,c.y,c.z),.032,length*.75,scalemat,tilt)
-    kp_fbox('stacker card stack edge',-.42,-.16,.228,.252,-.035,-.006,paper,.001)
+    kp_fbox('stacker card stack edge',-.29-CARD_W/2,-.29+CARD_W/2,.228,.252,-.035,-.006,paper,.001)
     kp_fbox('stacker card stop lip',-.425,-.155,.221,.229,-.04,-.004,alu,.0005)
     # Stacker feed: chrome rollers either side of a dark pressure block.
     c=FP(.175,-.03)
@@ -137,6 +156,16 @@ def build_029():
     for x0,x1 in ((-.10,-.02),(0,.10),(.205,.40)):kp_box('bed lip strip',((x0+x1)/2,-.012,.905),(x1-x0,.024,.002),alu,0)
     c=FP(.115,-.03);cyl('029 thin centre post',(.178,c.y,c.z),.005,.09,alu,tuple(FACE_D),12)
     kp_fbox('centre post foot',.13,.20,.04,.075,-.035,0,body,.002)
+    # The card being punched. Cards travel right to left; the punch station is just
+    # right of the print unit, under the program unit's right side (FETOM S225-3358-4
+    # Fig 1-2), with the read station about one card length to its left (GA24-3332-6
+    # p11). Registered: column 1 at the punch line (x .16, the dark bed's right end),
+    # face up toward the operator, 12-edge up the slope, 9-edge on the bed's foot
+    # (s .07), lying on the bed (w -.06). One real card once reframed: CARD_W wide,
+    # 82.6 mm along the reframed slope, 0.18 mm thick.
+    sl=math.hypot(FACE_D.y,FACE_D.z*SZ);ch=.0826/sl;px=.16;w0=-.06
+    kp_fbox('punch station card stock',px,px+CARD_W,.07,.07+ch,w0,w0+.00019,paper,0)
+    c=FP(.07+ch/2,w0+.00024);pc_plate('029 punch station card',(px+CARD_W/2,c.y,c.z),CARD_W,ch,cardmat,FACE_A)
     eq_own(g,start)
 
     g=eq_group('029 program drum cover');start=len(PARTS)
@@ -170,14 +199,16 @@ def build_029():
     # 1.175, between the rim and the finger tops (lcm, righto, vysotsky).
     kp_box('hopper base',(.321,.17,1.047),(.43,.25,.034),body,.001)
     # Walls stop at the right cheek and sit just under the top, clear of its faces.
-    kp_box('hopper front wall',(.3425,.053,1.114),(.271,.017,.100),body,.001)
+    # Inner width .2005-.4765 (.276, 193 mm reframed): a 187 mm card plus clearance.
+    kp_box('hopper front wall',(.339,.053,1.114),(.278,.017,.100),body,.001)
     kp_box('hopper rear wall',(.292,.285,1.114),(.372,.03,.100),body,.002)
-    kp_box('hopper left rim',(.1565,.165,1.114),(.101,.21,.100),body,.001)
-    kp_box('hopper dark floor',(.3425,.166,1.066),(.271,.208,.004),black,0)
-    kp_box('hopper rear wall liner',(.3425,.2685,1.115),(.267,.001,.096),black,0)
-    for x in (.2085,.4765):kp_box('hopper side wall liner',(x,.166,1.115),(.001,.203,.096),black,0)
+    kp_box('hopper left rim',(.15275,.165,1.114),(.0935,.21,.100),body,.001)
+    kp_box('hopper dark floor',(.3385,.166,1.066),(.275,.208,.004),black,0)
+    kp_box('hopper rear wall liner',(.3385,.2685,1.115),(.275,.001,.096),black,0)
+    for x in (.2005,.4765):kp_box('hopper side wall liner',(x,.166,1.115),(.001,.203,.096),black,0)
     cyl('029 hopper rear rod',(.326,.25,1.133),.008,.228,alu,(1,0,0),16)
-    kp_box('hopper card deck',(.3425,.108,1.1215),(CARD_W,.022,.107),paper,.001)
+    # A real deck on its 9-edge, face forward: CARD_W wide, CARD_H tall (reframed).
+    kp_box('hopper card deck',(.3385,.108,1.066+.002+CARD_H/2),(CARD_W,.022,CARD_H),paper,.001)
     # Two card fingers stand on the front lip only: x .256-.305 and .383-.431
     # at the rim, tapering to .041 wide at their tops 3.3 cm above it (lcm
     # 38 -> 31 px; waelder 54 -> 44 px). The vertical front face carries a short
@@ -198,10 +229,10 @@ def build_029():
     kp_fbox('right feed dark window',.37,.40,.075,.10,-.06,-.054,black,0)
     eq_own(g,start)
 
-    g=eq_group('029 combination keyboard and operator switches');start=len(PARTS)
+    g=eq_group('029 combination keyboard and operator switches');start=len(PARTS);pod_start=start
     # Desk pod inside the cabinet's width (lcm camera, back-projected onto the
     # desk): a shallow deck slanting toward the operator, then the steep
-    # three-field switch panel, then a flat top with the card holder.
+    # three-field switch panel, then a flat top.
     x0,x1=.075,.51;cx=(x0+x1)/2
     deck0,deck1,panel1=Vector((0,-.375,.806)),Vector((0,-.215,.834)),Vector((0,-.185,.925))
     profile('029 keyboard pod body',x0,x1,[(-.38,.7825),(-.38,.80),(deck0.y,deck0.z),(deck1.y,deck1.z),(panel1.y,panel1.z),(-.13,panel1.z),(-.13,.7825)],podwhite,.003)
@@ -211,7 +242,7 @@ def build_029():
     atlas=print_material('029 keycap legend atlas','029-keyboard-legends.png',True)
     c=deck0+dd*((deck1-deck0).length/2+.008)+dn*.004
     for i,k in enumerate(json.loads((ROOT/'models/029-keyboard.json').read_text())['keys']):
-        kp_keycap(k,i,(cx,c.y,c.z),.000168,deckangle,atlas,keygray,blue)
+        kp_keycap(k,i,(cx,c.y,c.z),.000168,deckangle,atlas,keygray,blue,SX)
     pd=(panel1-deck1).normalized();pn=Vector((0,-pd.z,pd.y));panelangle=math.atan2(pd.z,pd.y)
     pw,ph=x1-x0-.02,(panel1-deck1).length-.008
     pc=(deck1+panel1)/2+pn*.0015
@@ -221,7 +252,18 @@ def build_029():
         p=Vector((x0+.01+u*pw,pc.y,pc.z))+pd*(ph*.13)
         cyl('029 operator toggle bushing',p+pn*.002,.0045,.004,metal,tuple(pn),12)
         cyl('029 operator toggle lever',p+pn*.004+lever*.008,.0019,.016,metal,tuple(lever),10)
-    # A punched card stands in the holder behind the switch panel.
-    kp_box('card holder slot',(.277,-.158,panel1.z+.002),(.27,.016,.004),black,0)
-    pc_plate('029 card in holder',(.277,-.158,panel1.z+CARD_H/2-.055),CARD_W,CARD_H,cardmat,math.radians(82))
-    eq_own(g,start)
+    # No card holder: the card standing above the pod is in lcm only, not standard
+    # (user, 2026-12-23); the pod's top stays flat with no add-ons.
+    eq_own(g,start);pod_end=len(PARTS)
+
+    # REFRAME (see SX, SZ above): desk and legs scale from the floor, the machine
+    # and keyboard from the desk top, which drops from .7825 to DESK_TOP.
+    reframe(desk_parts,Matrix.Diagonal((SX,1,DESK_TOP/.7825,1)))
+    reframe(PARTS[machine_start:],Matrix.Translation((0,0,DESK_TOP-.7825*SZ))@Matrix.Diagonal((SX,1,SZ,1)))
+    # Pod placement against the cabinet, from the same EXIF-camera landmark fit
+    # with the cameras solved on the cabinet and desk and the pod kept on the desk
+    # (its 8 corners in each view, 40.7 -> 15.2 px mean): 24 mm left, 16 mm back,
+    # 1.6% wider, 5% deeper, height above the desk x0.72 (top of the switch panel
+    # .818 -> .790 m). About its foot centre (x .205, y -.2275, the desk top).
+    c=Vector((.2047,-.2275,DESK_TOP))
+    reframe(PARTS[pod_start:pod_end],Matrix.Translation(c+Vector((-.024,.016,0)))@Matrix.Diagonal((1.016,1.05,.72,1))@Matrix.Translation(-c))

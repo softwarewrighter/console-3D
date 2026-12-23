@@ -1,0 +1,31 @@
+"""Named 3D landmarks on the IBM 029 (Blender coords, metres), from scripts/keypunch_scene.py
+(design frame of d28eecfb01cd, reframed as the build does: SX, SZ, DESK_TOP). Group = first word; 'cab' (end cheeks and plinth) is the fixed
+reference, 'pod' (keyboard pod) and 'desk' get fitted shifts and scales."""
+XO, XI_L, XI_R = .5725, -.435, .478      # cheek outer x, inner x (left, right)
+TOP, YT, YR = 1.165, .12, .33             # top, top front edge y, rear y
+MODEL = {
+    'cab plinthFL': (-XO, -.057, .794), 'cab plinthFR': (XO, -.057, .794),
+    'cab bandFL': (-XO, -.045, .869), 'cab bandFR': (XO, -.045, .869),
+    'cab topFLo': (-XO, YT, TOP), 'cab topFLi': (XI_L, YT, TOP), 'cab topFRo': (XO, YT, TOP),
+    'cab topRLo': (-XO, YR, TOP), 'cab topRRo': (XO, YR, TOP),
+    # keyboard pod, x .075-.51: front foot, deck front, deck rear (switch panel foot), panel top, top rear
+    'pod frontBL': (.075, -.38, .7825), 'pod frontBR': (.51, -.38, .7825),
+    'pod deckRL': (.075, -.215, .834), 'pod deckRR': (.51, -.215, .834),
+    'pod panelTL': (.075, -.185, .925), 'pod panelTR': (.51, -.185, .925),
+    'pod topRL': (.075, -.13, .925), 'pod topRR': (.51, -.13, .925),
+    # desk top corners (z .7825)
+    'desk topFR': (.65, -.38, .7825), 'desk topBR': (.65, .38, .7825),
+}
+
+# keypunch_scene.py REFRAME: x*SX, y, desk z*DESK_TOP/.7825, machine z from the desk top *SZ.
+SX, SZ, DESK_TOP = .70, .715, .7165
+def _reframe(n, p):
+    x, y, z = p
+    return (x * SX, y, z * DESK_TOP / .7825 if n.startswith('desk') else DESK_TOP + SZ * (z - .7825))
+MODEL = {n: _reframe(n, p) for n, p in MODEL.items()}
+# keypunch_scene.py pod placement (after REFRAME): about (.2047, -.2275, desk top), scale
+# (1.016, 1.05, .72), then 24 mm left and 16 mm back.
+def _pod(p):
+    c = (.2047, -.2275, DESK_TOP)
+    return tuple(c[i] + (p[i] - c[i]) * k + d for i, (k, d) in enumerate(zip((1.016, 1.05, .72), (-.024, .016, 0))))
+MODEL = {n: (_pod(p) if n.startswith('pod') else p) for n, p in MODEL.items()}

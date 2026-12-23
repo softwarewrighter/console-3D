@@ -291,25 +291,25 @@
    "comparisons": [
     {
      "id": "lcm",
-     "note": "camera fitted to the cabinet's corners (plinth, band, top front and rear) and the keyboard pod's corners; the museum table is not the 029 desk, so the desk is left out of the fit",
+     "note": "camera solved by the landmark fit (scripts/landmark_fit/029) on the cabinet's corners, focal length fixed from the photo's EXIF (Nikon D5000, 32 mm, vfov 27.5); the museum table is not the 029 desk, and the keyboard pod's corners are in the fit",
      "camera": {
       "exact": {
        "position": [
-        0.3177,
-        -1.6851,
-        1.7109
+        0.0879,
+        -1.7487,
+        1.3065
        ],
        "target": [
-        0.0593,
-        0.0896,
-        1.0931
+        0.0532,
+        -0.7691,
+        1.1084
        ],
        "up": [
-        0.0094,
-        0.3299,
-        0.944
+        -0.0119,
+        0.1977,
+        0.9802
        ],
-       "fov_vertical_deg": 37.189,
+       "fov_vertical_deg": 27.532,
        "shift": [
         0,
         0
@@ -321,25 +321,25 @@
     {
      "id": "waelder",
      "source": "029-waelder",
-     "note": "camera fitted to the cabinet's plinth and top corners, the badge, the program window, the keyboard pod's corners and the desk's front right corner (about 30 px RMS at 2272 px wide)",
+     "note": "camera solved by the landmark fit (scripts/landmark_fit/029) on the cabinet's corners and the desk's front right corner, focal length fixed from the photo's EXIF (Canon PowerShot A430, 5.4 mm, vfov 36.7), and the keyboard pod's corners",
      "camera": {
       "exact": {
        "position": [
-        0.3071,
-        -1.0206,
-        1.4887
+        0.1739,
+        -1.1395,
+        1.2912
        ],
        "target": [
-        0.0502,
-        -0.0448,
-        0.8074
+        0.0449,
+        -0.2567,
+        0.8393
        ],
        "up": [
-        -0.0389,
-        0.5651,
-        0.8241
+        -0.023,
+        0.4529,
+        0.8913
        ],
-       "fov_vertical_deg": 51.676,
+       "fov_vertical_deg": 36.696,
        "shift": [
         0,
         0
