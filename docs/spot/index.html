@@ -3,16 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>Spot the differences · Console 3D</title>
   <link rel="icon" href="data:,">
   <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/three-addons/"}}</script>
-  <link rel="stylesheet" href="/console-3D/spot/style-1322e1542f6032e.css" integrity="sha384-qw+C2cPeG2yM8BpT4JQ5H/LdAtB29WbYacX9n6tXJfmal0AesaJokPO1Htl25isq"/>
+  <link rel="stylesheet" href="/console-3D/spot/style-ab37d1d062feeac3.css" integrity="sha384-P7aQaVBRPuL0hzPXg3yTjbD9l5mairMA2Bh3Hu8LiRUin8P2V8mHOf0T4kz1yxZs"/>
   
   
   
 <script type="module">
-import init, * as bindings from '/console-3D/spot/spot-web-98abfc2be3a714a1.js';
-const wasm = await init({ module_or_path: '/console-3D/spot/spot-web-98abfc2be3a714a1_bg.wasm' });
+import init, * as bindings from '/console-3D/spot/spot-web-b9a86d39ebcb45ed.js';
+const wasm = await init({ module_or_path: '/console-3D/spot/spot-web-b9a86d39ebcb45ed_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -21,6 +24,6 @@ window.wasmBindings = bindings;
 dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
-<link rel="modulepreload" href="/console-3D/spot/spot-web-98abfc2be3a714a1.js" crossorigin="anonymous" integrity="sha384-0VSC6Sb3LIuImpeixevfXWq2MKhvPe+QBH5xgowiAdZhVwUYud8N4BkR5PFD1HRZ"><link rel="modulepreload" href="/console-3D/spot/snippets/spot-web-a46cd0268647d628/viewer.js" crossorigin="anonymous" integrity="sha384-91wBH3MjbhQzH0XJAPflRNeW+ikwF36MN3S0kxJL8TMzcONr2B7wmFYvWMkVCISs"><link rel="preload" href="/console-3D/spot/spot-web-98abfc2be3a714a1_bg.wasm" crossorigin="anonymous" integrity="sha384-z1oi8rYqgVurvoXSrZkfoBcIZxlkATOhnPqdzgq02Zuqif9aY51/DV8QsalYhEO/" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="/console-3D/spot/spot-web-b9a86d39ebcb45ed.js" crossorigin="anonymous" integrity="sha384-DMm26PiJusDtg8lEf0iKvj58idCOZl6+HnrEDQUQy3fwUJSyNeqRmtUvjHveG8k8"><link rel="modulepreload" href="/console-3D/spot/snippets/spot-web-a46cd0268647d628/viewer.js" crossorigin="anonymous" integrity="sha384-MnHdKtqIzG9cWw90DQaeJMOyzKCMw6X0FUsotPp99BZAxpy4eBnkl8+l2lOiTNFX"><link rel="preload" href="/console-3D/spot/spot-web-b9a86d39ebcb45ed_bg.wasm" crossorigin="anonymous" integrity="sha384-9300GnEALbMuNJaDFNkXvDI2+mU95xqpC6f2Uyc3DbbfXCRRgdRZMJygx0Q179PC" as="fetch" type="application/wasm"></head>
 <body></body>
 </html>

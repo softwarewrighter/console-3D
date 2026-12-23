@@ -1,24 +1,24 @@
 {
   "model": "2741",
-  "generated_utc": "2026-12-21T03:50:02.277662+00:00",
+  "generated_utc": "2026-12-22T21:08:18.692843+00:00",
   "blender": "5.3.0",
   "mesh_count": 14,
   "triangle_count": 13432,
   "draw_calls": 17,
-  "glb_bytes": 1119584,
+  "glb_bytes": 1120288,
   "dimensions_m": [
-    0.5720000267028809,
-    0.40800000727176666,
-    0.21607406712995214
+    0.6720000505447388,
+    0.4060000032186508,
+    0.21607406846784905
   ],
   "glb_round_trip": "mesh names and bounds passed",
   "dimension_status": "Provisional photographic proportions. 2741 OEM desk envelope does not constrain desktop shell.",
   "ambient_occlusion": {
     "image": "ibm2741-ao.jpg",
     "size_px": 1024,
-    "jpeg_bytes": 186983,
+    "jpeg_bytes": 183766,
     "samples": 512,
-    "distance_m": 0.0601,
+    "distance_m": 0.0706,
     "uv_map": "ambient occlusion",
     "texcoord": 1,
     "ground_plane": true,
@@ -33,9 +33,11 @@
       "black printed scale on aluminum"
     ],
     "clear_without_occlusion": [],
-    "hidden_while_baking": [],
+    "hidden_while_baking": [
+      "2741 loaded paper sheet"
+    ],
     "clear_faces_removed_while_baking": [],
     "uv_packing": "smart_project margin (pack_islands left islands outside the image)",
-    "uv_coverage": 0.702
+    "uv_coverage": 0.703
   }
 }

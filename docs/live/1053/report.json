@@ -1,14 +1,14 @@
 {
   "model": "1053",
-  "generated_utc": "2026-12-14T20:07:17.623918+00:00",
+  "generated_utc": "2026-12-22T22:17:25.357670+00:00",
   "blender": "5.3.0",
-  "mesh_count": 33,
-  "triangle_count": 13125,
-  "draw_calls": 58,
-  "glb_bytes": 1069088,
+  "mesh_count": 34,
+  "triangle_count": 11180,
+  "draw_calls": 59,
+  "glb_bytes": 981412,
   "dimensions_m": [
     0.5920000076293945,
-    0.24111395329236984,
+    0.24071643501520157,
     0.19947697222232819
   ],
   "glb_round_trip": "mesh names and bounds passed",
@@ -16,7 +16,7 @@
   "ambient_occlusion": {
     "image": "ibm1053-ao.jpg",
     "size_px": 1024,
-    "jpeg_bytes": 200370,
+    "jpeg_bytes": 197625,
     "samples": 512,
     "distance_m": 0.0622,
     "uv_map": "ambient occlusion",
@@ -28,7 +28,8 @@
     ],
     "decal_area_share_below": 0.02,
     "decals_without_occlusion": [
-      "black printed scale on aluminum"
+      "1053 white key labels",
+      "white printed scale on black"
     ],
     "clear_without_occlusion": [
       "1053 lightly smoked clear acrylic"
@@ -38,6 +39,6 @@
       "removable acrylic hood"
     ],
     "uv_packing": "smart_project margin (pack_islands left islands outside the image)",
-    "uv_coverage": 0.724
+    "uv_coverage": 0.72
   }
 }

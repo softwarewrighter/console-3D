@@ -4,7 +4,7 @@
     "name": "IBM 2741 APL terminal",
     "glb": "2741/ibm2741.glb",
     "report": "2741/report.json",
-    "bytes": 1119584,
+    "bytes": 1120288,
     "ambient_occlusion": true
   },
   {
@@ -12,7 +12,7 @@
     "name": "IBM 1053 console printer",
     "glb": "1053/ibm1053.glb",
     "report": "1053/report.json",
-    "bytes": 1069088,
+    "bytes": 981412,
     "ambient_occlusion": true
   },
   {
@@ -28,7 +28,7 @@
     "name": "IBM 3279 graphics terminal",
     "glb": "3279/ibm3279.glb",
     "report": "3279/report.json",
-    "bytes": 734216,
+    "bytes": 770632,
     "ambient_occlusion": true
   },
   {
@@ -44,7 +44,7 @@
     "name": "IBM PC, two monitors",
     "glb": "pcdual/pcdual.glb",
     "report": "pcdual/report.json",
-    "bytes": 2011800,
+    "bytes": 1888704,
     "ambient_occlusion": true
   },
   {
@@ -52,7 +52,7 @@
     "name": "TRS-80 Model I",
     "glb": "trs80/trs80.glb",
     "report": "trs80/report.json",
-    "bytes": 1432936,
+    "bytes": 1505068,
     "ambient_occlusion": true
   },
   {
@@ -68,7 +68,7 @@
     "name": "MacBook Pro M1 Max",
     "glb": "macbook/macbook.glb",
     "report": "macbook/report.json",
-    "bytes": 355336,
+    "bytes": 341504,
     "ambient_occlusion": true
   }
 ]

@@ -152,6 +152,7 @@ async function load(model) {
   if (root) { scene.remove(root); dispose(root); }
   meshes = []; aoImage = ''; glbBytes = data.byteLength; root = gltf.scene;
   root.traverse(o => {
+    if (o.userData.hidden) o.visible = false;  // optional parts shipped hidden, such as loaded paper
     if (!o.isMesh) return;
     o.castShadow = true;
     const m = o.material;
