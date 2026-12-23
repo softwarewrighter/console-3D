@@ -21,7 +21,8 @@ h:s_witch := { (name, at, deg) z ->
 
 l:p_rinterParts := { z ->
   # Start group for console printer at its desk location
-  t := (("console printer", -0.370 0.110 0.740, flat) bp:g_roup 0)
+  # 6 cm further back than f6301d7, behind the deeper keyboard panel
+  t := (("console printer", -0.370 0.170 0.740, flat) bp:g_roup 0)
 
   # Printer lower base chassis
   t := t c_at (("printer chassis", 0.0 0.0 0.020, 0.52 0.34 0.04, flat, co:charcoalCabinet, 0.0) bp:b_ox 0)

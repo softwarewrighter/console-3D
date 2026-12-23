@@ -39,9 +39,9 @@ l:d_eskParts := { z ->
   t := t c_at bp:ungroup
   t := t c_at (("desk top right hinge", "open", "rotation", 0.0 1.0, 2 3 r_eshape 0.0 0.0 0.0  -88.0 0.0 0.0) bp:k_eys 0)
   # 2. Left rear tabletop (under/behind console printer)
-  t := t c_at (("desk top left rear", -0.342 0.139 0.7225, 0.802 0.458 0.035, flat, co:desktopCream, 0.0) bp:b_ox 0)
+  t := t c_at (("desk top left rear", -0.342 0.1815 0.7225, 0.802 0.373 0.035, flat, co:desktopCream, 0.0) bp:b_ox 0)
   # 3. Left side tabletop margin
-  t := t c_at (("desk top left side", -0.706 -0.229 0.7225, 0.074 0.278 0.035, flat, co:desktopCream, 0.0) bp:b_ox 0)
+  t := t c_at (("desk top left side", -0.706 -0.1865 0.7225, 0.074 0.363 0.035, flat, co:desktopCream, 0.0) bp:b_ox 0)
 
   # Desk perimeter trim
   # (runs the whole left section's front edge, under the flush keyboard panel)
