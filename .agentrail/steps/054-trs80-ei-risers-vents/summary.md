@@ -1,0 +1,1 @@
+EI risers inboard, rounded vent edge, openings, two-tone case; sha256 25062deab8c9.
