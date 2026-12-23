@@ -2,7 +2,7 @@
 
 ### [Live demo: softwarewrighter.github.io/console-3D/live](https://softwarewrighter.github.io/console-3D/live/)
 
-[<img src="images/live-all-models.jpg" width="640" alt="All nine models in the live demo, lit with baked ambient occlusion: IBM 2741, 1053, 5471, 3279 and 029, the dual-monitor IBM PC, TRS-80 Model I, COR24-TB board and MacBook Pro">](https://softwarewrighter.github.io/console-3D/live/)
+[<img src="images/live-all-models.jpg" width="640" alt="All nine models, rendered from the current builds: IBM 2741, 1053, 5471, 3279 and 029, the dual-monitor IBM PC, TRS-80 Model I, COR24-TB board and MacBook Pro">](https://softwarewrighter.github.io/console-3D/live/)
 
 **Three machines. One remarkable mechanism.** Compact procedural models of the
 **IBM 1053 console (used on IBM 1130/1800 systems)**, **IBM 2741 APL terminal**, and **IBM 5471 System/3
