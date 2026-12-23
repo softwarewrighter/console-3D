@@ -1,6 +1,7 @@
-## Desktop APL variant in the supplied photograph; dimensions inferred.
+## Desktop APL variant in the supplied photograph, at true scale (step 056): 0.500 m body on a
+## 0.506 x 0.381 m dark base pan, cover top 190.5 mm (IBM A27-3002-0 p15, 36.5 in less a 29 in desk).
 ## The OEM's 28.75 x 25.25 inch dimensions describe a complete desk assembly.
 "bp:" u_se< "Bpy"
 l:s_cene := { z ->
-  (bp:p_iece "IBM 2741 desktop APL terminal") c_at (("2741 lower chassis", 0.0 0.0 0.007, 0.640 0.400 0.014, 0.0 0.0 0.0, 0.035 0.040 0.045, 0.0) bp:b_ox 0) c_at "build_2741(width=0.640, depth=0.400)\nfinish('2741')\n"
+  (bp:p_iece "IBM 2741 desktop APL terminal") c_at (("2741 lower chassis", 0.0 0.0275 0.011, 0.506 0.381 0.022, 0.0 0.0 0.0, 0.035 0.040 0.045, 0.0) bp:b_ox 0) c_at "build_2741(width=0.506, depth=0.381)\nfinish('2741')\n"
 }

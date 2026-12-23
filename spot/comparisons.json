@@ -10,15 +10,30 @@
     {
      "id": "front",
      "camera": {
-      "azimuth": 0,
-      "elevation": 52,
-      "lens": 45,
-      "fill": 1.14,
-      "at": [
-       0.5,
-       0.5
-      ]
+      "exact": {
+       "position": [
+        -0.00459,
+        -0.3402,
+        0.47623
+       ],
+       "target": [
+        -0.00725,
+        -0.07095,
+        0.18043
+       ],
+       "up": [
+        0.00465,
+        0.73953,
+        0.67311
+       ],
+       "fov_vertical_deg": 48.1865,
+       "shift": [
+        0.0,
+        0.0
+       ]
+      }
      },
+     "note": "camera solved from photo landmarks on the true-scale model (scripts/landmark_fit/2741/fit.py, step 056): focal from the iPhone 6 Plus EXIF of the Commons original (29 mm equivalent), metric scale from the 13 in position scale and 0.75 in key pitch, cover top 190.5 mm (IBM A27-3002-0)",
      "source": "2741-nierstrasz"
     }
    ]

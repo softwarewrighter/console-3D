@@ -237,15 +237,16 @@ def decal(name, verts, material):
     return o
 
 
-def printed_ruler(y,z,tilt,height=.020,dark=False):
+def printed_ruler(y,z,tilt,height=.020,dark=False,width=.43):
     from mathutils import Matrix
-    o=box('carrier scale recessed surround',(0,y+.0008,z),(.438,.004,height+.003),BLACK,.0012)
+    k=width/.43
+    o=box('carrier scale recessed surround',(0,y+.0008,z),(width+.008*k,.004,height+.003),BLACK,.0012)
     o.rotation_euler.x=tilt
-    o=box('carrier scale metal frame',(0,y,z),(.43,.003,height),BLACK if dark else CHROME,.0006)
+    o=box('carrier scale metal frame',(0,y,z),(width,.003,height),BLACK if dark else CHROME,.0006)
     o.rotation_euler.x=tilt
     pivot=Vector((0,y,z));rotation=Matrix.Rotation(tilt,4,'X')
     h=height/2-.0008
-    verts=[pivot+rotation@Vector((x,-.0018,dz)) for x,dz in [(-.213,-h),(.213,-h),(.213,h),(-.213,h)]]
+    verts=[pivot+rotation@Vector((x*k,-.0018,dz)) for x,dz in [(-.213,-h),(.213,-h),(.213,h),(-.213,h)]]
     decal('carrier scale printed graduations',verts,print_material('white printed scale on black','1053-carrier-scale-dark.png') if dark
           else print_material('black printed scale on aluminum','1053-carrier-scale.png'))
 
@@ -342,9 +343,10 @@ def build_1053(width, depth):
     text('1131 installation badge print','IBM   1131',(0,-.052,.1564),.005,BLACK,(0,0,0))
 
 
-def keycap(name, label, x, y, width=.017, depth=.019, atlas=None, shell_material=KEY):
+def keycap(name, label, x, y, width=.017, depth=.019, atlas=None, shell_material=KEY, z=None):
     # Tapered, slightly dished cap: a bevel around two stacked profiles.
-    z = .035+(y+.20)*.12
+    # z is the cap's base; by default the 1053/5471 deck under it.
+    if z is None: z = .035+(y+.20)*.12
     verts = [(x+dx*w/2, y+dy*d/2, z+h) for w,d,h in [(width,depth,0),(width*.86,depth*.86,.011)] for dx,dy in [(-1,-1),(1,-1),(1,1),(-1,1)]]
     o = mesh(name, verts, [(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)], shell_material, .0018)
     o['keycap']=True
@@ -361,67 +363,103 @@ def keycap(name, label, x, y, width=.017, depth=.019, atlas=None, shell_material
 
 
 def build_2741(width, depth):
-    # Low desktop shell from the supplied 2741 reconstruction. The loaded
-    # paper is an explicit configuration, not extra enclosure height.
-    # Spot-the-differences feedback 2026-12-22 ("add more body to casing"):
-    # the photo's casing is one block. Its keyboard spans ~60% of the body
-    # width (it was ~75% here), so the body is 0.64 m wide around the same
-    # 0.54 m mechanism; the side walls are solid full-height blocks that carry
-    # the top cover beside the carriage opening, and the deck runs flat to a
-    # plain front face (no raised palm rail).
-    half=width/2
-    yz=[(-.205,.012),(.195,.012),(.195,.073),(.187,.096),(.172,.112),(.038,.112),(-.040,.073),(-.058,.047),(-.205,.029)]
-    # Feedback 2026-12-22 ("the cover that opens has diagonal lines not
-    # square"; then "diagonal should go to left edge of case, not to the
-    # printing area"): the opening cover spans nearly the whole body, its side
-    # seams running straight down 2 cm inside the case edges; only its lower
-    # corners are cut diagonally, from the case edge down to the ends of the
-    # scale. The narrow cheeks follow that seam and widen beside the deck.
-    def cover_half(y):
-        return .235+(half-.02-.235)*min(max((y+.058)/.016,0),1)
-    for side in (-1, 1):
-        profile_xs=(lambda y,s=side:(-half,-cover_half(y))) if side<0 else (lambda y:(cover_half(y),half))
-        tapered_profile(f'2741 outer cheek {side}',profile_xs,yz,CREAM,.006)
-    for side in (-1, 1):  # the cover's top beside the carriage opening
-        box(f'2741 top cover beside opening {side}',(side*(.25+half-.02)/2,.1075,.108),(half-.02-.25,.095,.008),CREAM,.002)
-    profile('2741 rear cover',-(half-.02),half-.02,[(.155,.012),(.195,.012),(.195,.073),(.187,.096),(.172,.112),(.155,.112)],CREAM,.006)
-    profile('2741 low keyboard deck',-.235,.235,[(-.205,.017),(-.055,.017),(-.055,.047),(-.205,.029)],CREAM,.008)
-    box('2741 front face',(0,-.2,.0205),(width,.012,.021),CREAM,.003)
-    tapered_profile('2741 nameplate shoulder',lambda y:(-cover_half(y),cover_half(y)),[(-.058,.047),(-.042,.077),(.038,.112),(.060,.112),(-.025,.075)],CREAM,.006)
-    # Spot-the-differences feedback 2026-12-20 ("keyboard keys differ"): the
-    # keys fill a recess just larger than the packed rows, and the tall keys
-    # at either side sit in their own slots in the light cover.
-    # The keyboard as measured from the photo (feedback 2026-12-20). KS and
-    # KDY scale it about its center and move it, should a later photo need it;
-    # with the 0.64 m body it already spans the photo's ~60% of the width.
-    KS,KX,KY,KDY=1,.0066,-.1075,0
-    def kxy(x,y):return KX+(x-KX)*KS,KY+(y-KY)*KS+KDY
-    x,y=kxy(.0066,-.1075);o=box('2741 keyboard well',(x,y,.035+(y+.20)*.12-.0016),(.333*KS,.102*KS,.008),BLACK,.004);o.rotation_euler.x=.12
-    x,y=kxy(.0046,-.1695);o=box('2741 space bar slot',(x,y,.035+(y+.20)*.12-.00116),(.209*KS,.025*KS,.007),BLACK,.002);o.rotation_euler.x=.12
+    # True scale (step 056, feedback 20261223-095137: "the photo shows a taller unit";
+    # "cover edge goes from the knob to the position indicator"). Sources:
+    #  - IBM A27-3002-0 p15: overall height 36 1/2 in on a 29 in desk top, so the cover
+    #    top stands 7 1/2 in (190.5 mm) above the desk; V&A M.225-2007 gives a Selectric I
+    #    19 cm high and 37.5 cm deep.
+    #  - Photo fit (scripts/landmark_fit/2741/fit.py) of the Commons original of the
+    #    front photo: iPhone 6 Plus, focal known; metric scale from the 0..130 position
+    #    scale at 10 cpi (13 in writing line, A27-3002-0 p6) and the 0.75 in key pitch.
+    #    Body 0.500 m wide; base front, deck, keys, scale, knee and top heights below.
+    #  - S225-1726-7 Fig. 3-359: spacebar top about 1 1/2 in above the bottom cover.
+    # width/depth from Ibm2741.xtl give the dark base pan; the shell is derived from it.
+    W=width/2-.003                       # cream body half-width (pan overhangs 3 mm)
+    F,B=-depth/2+.0275+.003,depth/2+.0275-.003  # body front and rear (pan centred at y .0275)
+    PZ,TZ=.022,.1905                     # pan top; cover top (IBM 7 1/2 in)
+    SY,SZ=-.035,.115                     # position scale: its face plane and height
+    def deck(y):                         # keyboard deck: 45 mm at the front edge, rising 0.39
+        return .045+(y-F)*.39            # (21 deg; key rows 0 and 3 tops at 93 and 69 mm)
+    TK=math.atan(.39)
+    # Cover side edge, one polyline seen from the front (photo landmarks, fit rays): it
+    # leaves the cheek beside the knob at S, runs forward and inward down the cheek's
+    # sloping top to the knee K at the top of the front band, then down the band to the
+    # scale's end E. Inboard of it is the top cover; outboard, the cheek.
+    S,K,E=(W-.008,.060,TZ),(.207,SY-.002,.158),(.200,SY-.003,deck(SY-.003))
+    def seam_x(y):
+        if y>=S[1]:return S[0]
+        if y>=K[1]:return K[0]+(S[0]-K[0])*(y-K[1])/(S[1]-K[1])
+        return E[0]+(K[0]-E[0])*max(0,(y-E[1]))/(K[1]-E[1])
+    OY0,OY1,OX=.002,.115,.196            # carriage opening at the top: front, rear, half-width
+    # Lower body: full width, the deck plane up to the cover's front band and level
+    # behind it at the band's foot (LZ). Cheeks and rear cover stand on LZ, sharing
+    # edges, not faces: coplanar overlaps render as dark bands in Cycles, and n-gon
+    # caps must stay convex.
+    LZ=deck(SY)
+    profile('2741 lower body',-W,W,[(F,PZ-.002),(B,PZ-.002),(B,LZ),(SY,LZ),(F,deck(F)),(F,PZ+.012)],CREAM,.008)
+    # Upper shell: one profile across the whole width, as photographed: the band above the
+    # scale up to the knee, the sloped nameplate face, the flat top and the rear lid. The
+    # cheeks and the top cover are the same surface; the cover's side edge is a parting
+    # line on it (below). Side strips outside the carriage opening, front and rear pieces
+    # between them (convex caps; inner caps meet only inside the shell).
+    upper=[(SY-.001,deck(SY-.001)+.002),(K[1],K[2]),(OY0,TZ),(.164,TZ),(B-.025,TZ-.001),(B-.008,TZ-.010),(B,TZ-.030),(B,LZ),(SY+.001,LZ)]
+    for side in (-1,1):
+        x0,x1=sorted((side*OX,side*W))
+        profile(f'2741 upper shell side {side}',x0,x1,upper,CREAM,.006)
+    profile('2741 cover front band and nameplate face',-OX,OX,[(SY-.001,deck(SY-.001)+.002),(K[1],K[2]),(OY0,TZ),(OY0+.012,TZ),(-.012,deck(-.012))],CREAM,.006)
+    profile('2741 rear cover',-OX,OX,[(OY1,TZ),(.164,TZ),(B-.025,TZ-.001),(B-.008,TZ-.010),(B,TZ-.030),(B,LZ),(OY1,LZ)],CREAM,.006)
+    box('2741 rear lid seam',(0,.164,TZ+.0002),(2*W-.012,.0012,.0006),BLACK,0)
+    # The cover's side edge (feedback 095137: "from the knob to the position indicator"):
+    # a parting line from beside the knob across the top, down the nameplate face to the
+    # knee and down the band to the scale's end; 1.5 mm wide, 0.4 mm proud of the shell.
+    face=Vector((0,OY0-K[1],TZ-K[2])).normalized();fn=Vector((0,-face.z,face.y))
+    T=(seam_x(OY0),OY0,TZ)
+    segments=[((W-.002,S[1]+.006,TZ),S,Vector((0,0,1))),(S,T,Vector((0,0,1))),(T,K,fn),(K,(E[0],SY-.001,SZ+.0045),Vector((0,-1,0)))]
+    verts,faces=[],[]
+    for sx in (-1,1):
+        for a_,b_,n in segments:
+            a_=Vector((sx*a_[0],a_[1],a_[2]));b_=Vector((sx*b_[0],b_[1],b_[2]))
+            d=(b_-a_).normalized();w=n.cross(d).normalized()*.00075;o=n*.0004
+            i=len(verts);verts+=[a_-w+o,a_+w+o,b_+w+o,b_-w+o];faces.append((i,i+1,i+2,i+3))
+    mesh('2741 cover side edge parting line',[tuple(v) for v in verts],faces,BLACK)
+    # Keyboard: the measured layout at the Selectric pitch (KS = 19.05/23 mm), rows 0..3
+    # where the photo fit puts them (row 0 at y -.065).
+    # Rows at the Selectric's 19.05 mm too (KSY; the measured layout had 24.5 mm).
+    KS,KSY,KX,KY,KDY=19.05/23,19.05/24.5,.0066,-.1075,.0141
+    def kxy(x,y):return KX-.0055+(x-KX)*KS,KY+(y-KY)*KSY+KDY  # 5.5 mm left, as photographed
+    x,y=kxy(.0066,-.1075);o=box('2741 keyboard well',(x,y,deck(y)-.0016),(.333*KS,.102*KSY,.008),BLACK,.004);o.rotation_euler.x=TK
+    x,y=kxy(.0046,-.1695);o=box('2741 space bar slot',(x,y,deck(y)-.00116),(.209*KS,.025*KSY,.007),BLACK,.002);o.rotation_euler.x=TK
     for name,x,y,w,d in [('left margin',-.1783,-.071,.023,.027),('index',-.1794,-.120,.022,.064),
                          ('attention',.1872,-.071,.025,.027),('power rocker',.1863,-.120,.023,.064)]:
         x,y=kxy(x,y)
-        o=box(f'2741 {name} key slot',(x,y,.035+(y+.20)*.12+.0005),(w*KS,d*KS,.006),BLACK,.002);o.rotation_euler.x=.12
-    mechanism(.54,.080,.100,CHROME,-.06,agile=True,carrier_y=.074,knob_sides=())
-    for side in (-1, 1):  # the knobs stand just outside the wider body
-        knob(f'platen knob {side}', side*(half+.003), .105, .100, CHROME, True)
+        o=box(f'2741 {name} key slot',(x,y,deck(y)+.0005),(w*KS,d*KSY,.006),BLACK,.002);o.rotation_euler.x=TK
+    # Platen axis 12 mm under the cover top, on the knobs' photo rays; opening .002...115.
+    PY,PLZ=.078,.178
+    mechanism(.50,PY-.025,PLZ,CHROME,-.05,agile=True,carrier_y=.040,knob_sides=())
+    # The shared dark well reaches 70 mm ahead of the platen; here its front-top edge
+    # would break through the nameplate face, so it starts 10 mm further back.
+    well=bpy.data.objects['mechanism dark well'];well.scale.y*=.12/.14;well.location.y+=.01
+    for side in (-1, 1):  # the knobs stand just outside the body, beside the cheek tops
+        knob(f'platen knob {side}', side*(W+.022), PY, PLZ, CHROME, True)
     atlas=print_material('2741 printed APL keyboard legends','2741-apl-keyboard.png',True)
     keys=json.loads((ROOT/'models/2741-keyboard.json').read_text())['keys']
     key_material=mat('2741 graphite key plastic',(.025,.030,.033),.05,.4)
     for index,key in enumerate(keys):
         x,y=kxy(key['x'],key['y'])
-        keycap(key['name'],key['legend'],x,y,key['width']*KS,key['depth']*KS,(index,atlas),key_material)
-    printed_ruler(-.048,.071,-.17,height=.006)
-    tilt=math.atan2(.035,.080)
-    flat_badge('2741',(0,.004,.098),tilt)
-    for side in (-1, 1):
-        box(f'2741 top control slot {side}',(side*.225,.165,.113),(.009,.030,.001),BLACK,.001)
-        box(f'2741 top control lever {side}',(side*.225,.166,.116),(.004,.014,.008),CHROME,.0006)
+        keycap(key['name'],key['legend'],x,y,key['width']*KS,key['depth']*KSY,(index,atlas),key_material,z=deck(y))
+    # The scale strip: 0..130 at 10 cpi is 330 mm; the strip runs 398 mm, seam end to seam end.
+    printed_ruler(SY-.0025,SZ,-.17,height=.007,width=2*E[0]-.004)
+    tilt=math.atan2(TZ-K[2],OY0-K[1])
+    t=.43  # nameplate 43% of the way down the face, as photographed
+    flat_badge('2741',(0,OY0+(K[1]-OY0)*t-.0009*math.sin(tilt),TZ+(K[2]-TZ)*t+.0009*math.cos(tilt)),tilt)
+    for side in (-1, 1):  # rear-lid control slots (multiple-copy and line-space levers)
+        box(f'2741 top control slot {side}',(side*.20,.188,TZ-.0010),(.009,.026,.001),BLACK,.001)
+        box(f'2741 top control lever {side}',(side*.20,.189,TZ+.003),(.004,.013,.008),CHROME,.0006)
     paper=mat('loaded cream paper',(.82,.81,.74),0,.85)
     verts=[]
     for i in range(9):
-        t=i/8;y=.093+.061*t+.004*math.sin(math.pi*t);z=.108+.108*t
-        verts.extend([(-.193,y,z),(.193,y,z)])
+        t=i/8;y=PY-.006+.061*t+.004*math.sin(math.pi*t);z=PLZ+.008+.108*t
+        verts.extend([(-.17,y,z),(.17,y,z)])
     sheet=mesh('2741 loaded paper sheet',verts,[(i*2,i*2+1,i*2+3,i*2+2) for i in range(8)],paper)
     solid=sheet.modifiers.new('paper thickness','SOLIDIFY');solid.thickness=.00018
     # Spot-the-differences feedback 2026-12-22 ("remove paper"): the photo shows
@@ -429,9 +467,9 @@ def build_2741(width, depth):
     # it (sw-apl) but is hidden by default: glTF extras {"hidden": true}, which
     # every viewer here honours; it is also left out of the AO bake.
     sheet['hidden']=True
-    for x in (-.22,.22):
-        for y in (-.16,.16):
-            cyl(f'2741 rubber foot {x} {y}', (x*half/.27,y,.004), .014,.008,RUBBER,(0,0,1))
+    for x in (-1,1):
+        for y in (F+.04,B-.04):
+            cyl(f'2741 rubber foot {x} {y:.3f}', (x*(W-.04),y,.0035), .012,.007,RUBBER,(0,0,1))
 
 
 def build_5471(width,depth):
@@ -815,6 +853,7 @@ def finish(model):
     views = [('overview',(.70,-.9,.68),(0,0,.12),.86),('front',(0,-1,.38),(0,0,.12),.72),('left',(-.75,-.8,.52),(0,0,.12),.82),('right',(.75,-.8,.52),(0,0,.12),.82),('top',(0,-.05,1.2),(0,0,.10),.70),('detail',(.23,-.50,.48),(0,-.07,.14),.48)]
     if model == '2741':
         views[0] = ('overview',(.70,-.9,.74),(0,0,.10),.90)
+        scene['dimension_status'] = 'True scale: cover top 190.5 mm above the desk (IBM A27-3002-0 p15: 36.5 in overall on a 29 in desk top); width, depth and vertical proportions from the photo fit (scripts/landmark_fit/2741/fit.py: 0.75 in key pitch, 13 in position scale, known focal length).'
     if model=='trs80':
         scene['dimension_status']='Keyboard 424 x 205 x 85 mm and monitor 400 x 310 x 280 mm constrained by Museums Victoria HT1839; photo-led expansion fascia and upright disk orientation, rear fittings inferred.'
         views=[('overview',(.85,-1.30,.91),(.035,-.015,.205),.92),('front',(.035,-1.4,.68),(.035,-.015,.205),.82),('left',(-.9,-1.2,.8),(.035,-.015,.205),.94),('right',(.9,-1.2,.8),(.035,-.015,.205),.94),('top',(.035,-.015,1.5),(.035,-.015,0),.92),('detail',(.40,-.72,.66),(.05,-.20,.065),.53)]
