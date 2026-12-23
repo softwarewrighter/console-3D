@@ -1,6 +1,6 @@
 number = 12
 slug = "publish-early"
-status = "pending"
+status = "completed"
 description = """
 # Early publish after the 3279
 
@@ -8,4 +8,5 @@ The user asked (2026-12-22) to publish once t..."""
 role = "production"
 context_files = []
 created_at = "2026-12-22T12:46:21"
-commits = []
+completed_at = "2026-12-22T16:02:19"
+commits = ["0bfe402404fdc65a4efde53455a19500080d4bd9"]
