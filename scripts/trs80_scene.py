@@ -54,7 +54,9 @@ def build_trs80():
     # Warm champagne brushed silver, as in binarysequence, jueden and davejones.
     # Base colours from step 049: photo patches in linear RGB, each photo
     # white-balanced on a neutral area, the render on its gray background.
-    silver=mat('TRS-80 silver painted ABS',(.534,.537,.492),.85,.26)
+    # Measured neutral (.534,.537,.492) moved a third of the way in hue toward
+    # the unbalanced binarysequence photo, brightness kept (user, step 052).
+    silver=mat('TRS-80 silver painted ABS',(.570,.552,.441),.85,.26)
     edge_silver=mat('TRS-80 bright trim',(.57,.59,.60),.7,.25)
     mat('TRS-80 cream keycaps',(.955,.81,.54),0,.45)
     charcoal=mat('TRS-80 textured charcoal',(.018,.021,.022),.07,.52)
@@ -79,13 +81,14 @@ def build_trs80():
     f=cy-.1025;angle=math.radians(10);R=f+.205
     def deck(y):return .036+(y-f)*math.tan(angle)
     wy0,wy1,wx=f+.020,f+.183,.1925;H=.056;Z0=.002;SZ=.022
-    # Rear (step 051; IMG_7201 end, IMG_7164 rear, binarysequence silhouette):
-    # the slope peaks at PZ, drops DZ onto a flat strip FL deep, whose rounded
-    # rear edge turns into a near-vertical back face (the vents) that leans
-    # back LEAN toward the bottom and runs down to the body's foot.
-    w0,pk,PZ,DZ,FL,LEAN=f+.025,f+.190,.085,.005,.0105,.003
-    FZ=PZ-DZ;fr=pk+.0015+FL
-    def bf(z):return R-(z-.008)/(FZ-.003-.008)*LEAN
+    # Rear (step 052; user's shelf sketch, IMG_7201 end, IMG_7164 rear): the
+    # wedge's rear face drops from the peak all the way to the body top,
+    # leaning back RL (from vertical) as it goes down; behind its foot the
+    # body top runs on as a shelf to the body's rounded rear edge, and the
+    # body's back face (vents, DIN sockets) leans back LEAN toward the foot.
+    w0,pk,PZ,RL,LEAN=f+.025,f+.185,.085,math.radians(12),.0015
+    foot=pk+(PZ-H)*math.tan(RL)
+    def bf(z):return R-(z-.008)/(H-.008)*LEAN
     slope=(PZ-H)/(pk-w0)
     def top(y):return max(H,H+(y-w0)*slope)
     def ell(cy_,cz,a,b,a0,a1,n=12):return [(cy_+a*math.cos(math.radians(a0+(a1-a0)*i/n)),cz+b*math.sin(math.radians(a0+(a1-a0)*i/n))) for i in range(n+1)]
@@ -95,7 +98,7 @@ def build_trs80():
     # nearly straight to the table, seam 39% up); at the rear a small foot
     # rounding, then the back face.
     front=ell(f+.015,zc,.015,hb,90,180,8)+ell(f+.008,.016,.008,.014,180,270,4)
-    rear=ell(R-.006,.008,.006,.006,-90,0,3)+[(bf(.030),.030),(bf(H),H)]
+    rear=ell(R-.006,.008,.006,.006,-90,0,3)+[(bf(.030),.030)]+ell(bf(H-.004)-.004,H-.004,.004,.004,0,90,3)
     dip=f+.130
     body_out=rear+front
     # Under the well the body's top dips below the well floor.
@@ -105,7 +108,7 @@ def build_trs80():
     for x0,x1,prof in [(-.212,-wx,body_out),(-wx,wx,body_mid),(wx,.212,body_out)]:profile('CPU silver lower body',x0,x1,prof,silver,0)
     # The wedge, its base 6 mm down inside the body; ends 0.5 mm inside the
     # body's ends, so no coincident faces for the AO bake.
-    back=[(bf(.050)-.0003,.050),(bf(FZ-.003),FZ-.003),(bf(FZ-.003)-.0009,FZ-.0009),(fr-.003+.0003,FZ),(pk+.0015,FZ),(pk,PZ)]
+    back=[(foot,.050),(foot,H),(pk,PZ)]
     wedge_out=[(w0,H),(w0+.001,.050)]+back
     wedge_mid=[(wy1,.050)]+back+[(wy1,top(wy1))]
     for x0,x1,prof in [(-.2115,-wx,wedge_out),(-wx,wx,wedge_mid),(wx,.2115,wedge_out)]:profile('CPU silver slanted top',x0,x1,prof,silver,0)
@@ -179,9 +182,9 @@ def build_trs80():
     facet=math.atan2(fz1-fz0,yb-yf);n_=(-math.sin(facet),math.cos(facet))
     trs_plate('CPU model badge',(-.001,(yf+yb)/2+.0006*n_[0],(fz0+fz1)/2+.0006*n_[1]),.110,.012,badges['cpu'],(facet,0,0))
     cyl('CPU power LED',(.104,f+.060,deck(f+.060)+.0105),.0034,.002,RED,(0,-math.sin(angle),math.cos(angle)),24)
-    # Vents on the wedge's steep rear face.
-    tilt=math.atan2(LEAN,FZ-.011);nrm=(math.cos(tilt),math.sin(tilt))
-    vz=FZ-.016;vy=bf(vz)+.0004*nrm[0];vz+=.0004*nrm[1]
+    # Vents high on the body's back face, under the shelf's rear edge.
+    tilt=math.atan2(LEAN,H-.008);nrm=(math.cos(tilt),math.sin(tilt))
+    vz=.040;vy=bf(vz)+.0004*nrm[0];vz+=.0004*nrm[1]
     for i in range(38):
         v=box('CPU rear vent '+str(i),(-.1165+i*.0055,vy,vz),(.0025,.0012,.018),dark,0);v.rotation_euler.x=tilt
     for x in (-.18,.18):
