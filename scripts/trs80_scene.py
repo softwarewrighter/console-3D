@@ -74,10 +74,37 @@ def build_trs80():
     rear=[(f,.012),(f+.205,.012),(f+.205,.072),(f+.2025,.0775),(f+.197,.080),(f+.186,.080)]
     wy0,wy1,wx=f+.020,f+.180,.1925
     outer=rear+[(wy1,top(wy1)),(wy0,top(wy0))]+list(reversed(nose))
-    for x0,x1 in [(-.212,-wx),(wx,.212)]:profile('CPU silver case end',x0,x1,outer,silver,.004)
+    # End caps lofted through slices that round the plan-view corners (15 mm
+    # radius, binarysequence and davejones), the same outline at every height.
+    rc=.015;R=f+.205
+    def end_cap(side):
+        slices=[(wx,0)]+[(.212-rc+rc*math.sin(math.radians(t)),t) for t in (0,30,55,80)]
+        verts=[]
+        for x,t in slices:
+            c=math.cos(math.radians(t))
+            for y,z in outer:
+                if y<f+rc:y=f+rc-(f+rc-y)*c
+                elif y>R-rc:y=R-rc+(y-(R-rc))*c
+                verts.append((side*x,y,z))
+        m=len(outer);k=len(slices)
+        faces=[tuple(reversed(range(m))),tuple(range((k-1)*m,k*m))]
+        faces+=[(j*m+i,j*m+(i+1)%m,(j+1)*m+(i+1)%m,(j+1)*m+i) for j in range(k-1) for i in range(m)]
+        o=mesh('CPU silver case end',verts,faces,silver)
+        for face in o.data.polygons[2+m:]:face.use_smooth=True
+    for side in (-1,1):end_cap(side)
     well=rear+[(wy1,top(wy1)),(wy1,deck(wy1)-.003),(wy0,deck(wy0)-.003),(wy0,top(wy0))]+list(reversed(nose))
     profile('CPU silver case',-wx,wx,well,silver,.002)
-    box('CPU lower dark seam',(0,cy,.031),(.4252,.2062,.0012),charcoal,0)
+    # Dark seam between the shells, following the rounded plan outline.
+    def outline(off):
+        pts=[]
+        for cx,cyy,a0 in [(.212-rc,R-rc,0),(-.212+rc,R-rc,90),(-.212+rc,f+rc,180),(.212-rc,f+rc,270)]:
+            for j in range(6):
+                a=math.radians(a0+j*18);pts.append((cx+(rc+off)*math.cos(a),cyy+(rc+off)*math.sin(a)))
+        return pts
+    o_out=outline(.0006);o_in=outline(-.003);m=len(o_out)
+    verts=[(x,y,z) for ring_,z in [(o_out,.0304),(o_out,.0316),(o_in,.0316),(o_in,.0304)] for x,y in ring_]
+    faces=[(r*m+i,r*m+(i+1)%m,((r+1)%4)*m+(i+1)%m,((r+1)%4)*m+i) for r in range(4) for i in range(m)]
+    mesh('CPU lower dark seam',verts,faces,charcoal)
     # Black well walls from the silver rim down to the well floor.
     # A closed 1 mm ring, so recalculated normals face into the well.
     ring=[]
@@ -129,13 +156,14 @@ def build_trs80():
     # Front after flominator: a cover at the left, a round hole, and a central
     # opening with the black card-edge connector inside.
     x,w=-.155,.096
-    box('EI removable connector cover',(x,-.0005,.038),(w,.003,.032),silver,.0008)
-    for side in (-1,1):box('EI cover seam',(x+side*w/2,-.002,.038),(.0007,.001,.030),charcoal,0)
+    box('EI removable connector cover',(x,-.0005,.033),(w,.003,.024),silver,.0008)
+    for side in (-1,1):box('EI cover seam',(x+side*w/2,-.002,.033),(.0007,.001,.022),charcoal,0)
     cyl('EI front round hole',(-.074,.0005,.032),.004,.002,dark,(0,-1,0),20)
     box('EI front connector opening',(0,.0005,.034),(.089,.002,.025),dark,0)
     box('EI front card edge connector',(0,-.0002,.031),(.074,.003,.013),charcoal,.0005)
     for i in range(18):box('EI connector contact',(-.0306+i*.0036,-.0018,.031),(.0016,.0005,.004),CHROME,0)
-    for i in range(32):box('EI top ventilation slot '+str(i),(-.145+i*.008,.068,.0666),(.0023,.044,.001),dark,.0003)
+    # Flominator: the ventilation slots are a band across the top of the front face.
+    for i in range(32):box('EI front ventilation slot '+str(i),(-.125+i*.00565,.0007,.054),(.0023,.001,.011),dark,0)
     trs_plate('EI front badge',(.148,-.0005,.037),.052,.048,badges['expansion'])
     for side in (-1,1):
         box('EI side port surround',(side*.213,.137,.055),(.002,.045,.020),charcoal,.001)
@@ -162,20 +190,20 @@ def build_trs80():
     shell=mesh('monitor rounded sloping cabinet',verts,faces,silver)
     for face in shell.data.polygons:face.use_smooth=True
     # A separate thin, dark inset follows the roof, bounded by silver shoulders.
-    roof=mat('monitor dark brown roof insert',(.012,.008,.006),.08,.32)
+    roof=mat('monitor dark brown roof insert',(.045,.028,.016),.08,.36)
     verts=[]
-    for y,w,bottom,top,r in sections[1:]:verts.extend([(-w/2+.018,y,z0+top+.0005),(w/2-.018,y,z0+top+.0005)])
-    mesh('monitor recessed sloping roof insert',verts,[(2*j,2*j+1,2*j+3,2*j+2) for j in range(len(sections)-2)],roof)
+    for y,w,bottom,top,r in sections:verts.extend([(-w/2+.018,y,z0+top+.0005),(w/2-.018,y,z0+top+.0005)])
+    mesh('monitor recessed sloping roof insert',verts,[(2*j,2*j+1,2*j+3,2*j+2) for j in range(len(sections)-1)],roof)
     box('monitor bottom silver rail',(0,.025,z0+.013),(.388,.031,.026),silver,.004)
     # Front (flominator, jueden): a silver frame round one black face panel that
     # holds the CRT and the badge column; below it a silver strip with one row of
     # tall grille slots and the controls.
-    ring_pts=cabinet_ring(.012,.400,0,.280,.008)+cabinet_ring(.012,.374,.040,.262,.004)
+    ring_pts=cabinet_ring(.012,.400,0,.280,.008)+cabinet_ring(.012,.374,.040,.272,.004)
     mesh('monitor silver front frame',ring_pts,[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)],silver)
     box('monitor lower fascia',(0,.008,z0+.020),(.386,.012,.040),silver,.002)
     for i in range(37):box('monitor lower grille slot',(-.125+i*.0051,.0012,z0+.020),(.0022,.001,.018),dark,.0005)
-    box('monitor right control fascia',(.142,.011,z0+.151),(.084,.010,.222),charcoal,.002)
-    for name,x,z,w,h in [('CRT left border',-.1805,.151,.015,.224),('CRT right border',.098,.151,.006,.224),('CRT top border',-.039,.2595,.274,.007),('CRT bottom border',-.039,.0425,.274,.007)]:
+    box('monitor right control fascia',(.142,.011,z0+.156),(.084,.010,.232),charcoal,.002)
+    for name,x,z,w,h in [('CRT left border',-.1805,.156,.015,.234),('CRT right border',.098,.156,.006,.234),('CRT top border',-.039,.2645,.274,.017),('CRT bottom border',-.039,.0425,.274,.007)]:
         box(name,(x,.009,z0+z),(w,.016,h),charcoal,.001)
     # Rounded-rectangle rings form the actual deep, sloping CRT bezel.
     def ring(w,h,y,z,r=5,n=64):
