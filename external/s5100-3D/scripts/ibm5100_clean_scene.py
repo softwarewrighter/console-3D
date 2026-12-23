@@ -24,6 +24,12 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 parts=[]
 # Photo-estimated front rake. Positive Y is back into the case.
 FRONT_ASSEMBLY_SETBACK=.020
+# Step 035 (console-3D spot feedback): the photos put the front panel 35 mm further
+# forward and the keyboard deck correspondingly shallower than the overhead-photo
+# homography gave (its rows were 25 mm apart against a 20 mm column pitch). The
+# cover lip, openings and front assembly move forward; the case keeps 609.6 mm.
+FRONT_SHIFT=-.035
+COVER_FRONT=-.123+FRONT_SHIFT
 KEYBOARD_PLANE_LIFT=.005
 FRONT_RAKE_DEG=8.0
 FRONT_SLOPE=math.tan(math.radians(FRONT_RAKE_DEG))
@@ -126,15 +132,19 @@ def decal(name,points,m,uv=None):
 def panel_print(name,x,y,z,w,h,m):
  return decal(name,[(x-w/2,y,z-h/2),(x+w/2,y,z-h/2),(x+w/2,y,z+h/2),(x-w/2,y,z+h/2)],m)
 
+# Keyboard deck slope: 0.19 (10.8 deg) before step 035; the mfk-bern photo's row
+# foreshortening against its column pitch fits about 6 deg.
+DECK_SLOPE=.105
+def case_deck_z(y):return .047+(y+.292)*DECK_SLOPE # the keyboard deck, at the case
 # One continuous clean enclosure; screen and tape recesses are real openings.
-case=profile('continuous molded IBM 5100 enclosure',-.2215,.2215,[(-.305,.012),(.305,.012),(.305,.184),(.291,.200),(front_y(-.107,.200),.200),(front_y(-.123,.187),.187),(-.123,.079),(-.292,.047),(-.305,.040)],shell,.008)
-cut(case,(-.1395,-.120,.142),(.125,.045,.096),raked=True)
+case=profile('continuous molded IBM 5100 enclosure',-.2215,.2215,[(-.305,.012),(.305,.012),(.305,.184),(.291,.200),(front_y(-.107+FRONT_SHIFT,.200),.200),(front_y(COVER_FRONT,.187),.187),(COVER_FRONT,case_deck_z(COVER_FRONT)),(-.292,.047),(-.305,.040)],shell,.008)
+cut(case,(-.1395,-.120+FRONT_SHIFT,.142),(.125,.045,.096),raked=True)
 # Tape slot runs 101.5 mm deep (was 45 mm) so the cartridge can sit in the bay
 # (spot note 20261222-113830). One cut: a separate deeper cut after the common
 # pocket left an exact-boolean bridge triangle across the front opening.
-cut(case,(.1165,-.09175,.120),(.174,.1015,.054),raked=True)
+cut(case,(.1165,-.09175+FRONT_SHIFT,.120),(.174,.1015,.054),raked=True)
 # Common pocket leaves the top lip and side cheeks overhanging the complete fascia.
-cut(case,(0,-.115,.139),(.416,.080,.112),raked=True)
+cut(case,(0,-.115+FRONT_SHIFT,.139),(.416,.080,.112),raked=True)
 box('lower case joint',(0,0,.014),(.439,.604,.010),base,.003)
 box('lower front trim',(0,-.304,.022),(.435,.004,.018),shell,.002)
 for x in (-.177,.177):
@@ -250,25 +260,35 @@ for obj in parts[front_parts_start:]:
  transform=obj.matrix_world.inverted()@front_shear@obj.matrix_world
  for vertex in obj.data.vertices:
   world=obj.matrix_world@vertex.co
-  world.y+=FRONT_ASSEMBLY_SETBACK
+  world.y+=FRONT_ASSEMBLY_SETBACK+FRONT_SHIFT
   vertex.co=obj.matrix_world.inverted()@front_shear@world
  obj.data.update()
 # Acceptance uses rake-relative depth, not world Y alone.
-assert -.1311+FRONT_ASSEMBLY_SETBACK>-.123, 'Control faces must be behind cover'
-assert -.123+FRONT_ASSEMBLY_SETBACK>-.123, 'Bezel must be behind cover'
+assert -.1311+FRONT_ASSEMBLY_SETBACK+FRONT_SHIFT>COVER_FRONT, 'Control faces must be behind cover'
+assert -.123+FRONT_ASSEMBLY_SETBACK+FRONT_SHIFT>COVER_FRONT, 'Bezel must be behind cover'
 assert -.108-.0045>- .123, 'Glass must remain behind bezel'
 
 # Sloping keyboard tray, separated caps, and original printed legends.
-slope=.19;angle=math.atan(slope)
+slope=DECK_SLOPE;angle=math.atan(slope)
 def case_deck(y):return .047+(y+.292)*slope
 def deck(y):return case_deck(y)+KEYBOARD_PLANE_LIFT
 # Separate raised mounting panel follows the keyboard slope and has a visible rim.
-yf,yr=-.299,-.124
+yf,yr=-.299,COVER_FRONT-.001
+# Rows and well outlines were traced 25 mm apart (overhead-photo homography);
+# fitted to the mfk-bern photo they are 18 mm apart against a 20 mm column pitch.
+# The top row's back edge (traced -.156) sits 25.6 mm in front of the panel,
+# as in the photo; the block compresses toward it, leaving more palm rest.
+KB_SCALE=.72
+KB_TOP=yr-.0256
+def kb(y):return KB_TOP+(y+.156)*KB_SCALE
 keyboard_mount=profile('raised keyboard mounting plane',-.211,.211,[(yf,case_deck(yf)+.0005),(yr,case_deck(yr)+.0005),(yr,deck(yr)),(yf,deck(yf))],keyboard,.0015)
 # Photo-traced well boundaries preserve group gutters and the spacebar notch.
 # Their floors sit above the lower case, so only the raised mounting panel is cut.
 # Cutting the nearly coplanar case deck creates invalid bridge faces at the fascia.
 keyboard_layout=json.loads((ROOT/'models/keyboard-layout.json').read_text())
+for well in keyboard_layout['wells']:well['outline']=[[x,kb(y)] for x,y in well['outline']]
+for k in keyboard_layout['keys']:
+ k['y']=kb(k['y']);k['depth']*=KB_SCALE;k['outline']=[[x,kb(y)] for x,y in k['outline']];k['legend_center']=[k['legend_center'][0],kb(k['legend_center'][1])]
 def traced_well(name,outline):
  n=len(outline)
  faces=[tuple(reversed(range(n))),tuple(range(n,2*n))]+[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)]
@@ -282,9 +302,9 @@ def traced_well(name,outline):
  bpy.data.objects.remove(cutter,do_unlink=True)
  mesh(name+' floor',[(x,y,deck(y)+height) for height in (-.005,-.001) for x,y in outline],faces,black,.0006)
 for well in keyboard_layout['wells']:traced_well(well['name'],well['outline'])
-strip=box('keyboard instruction strip',(0,-.1385,deck(-.1385)+.004),(.389,.030,.004),keyboard,.001);strip.rotation_euler.x=angle
+strip=box('keyboard instruction strip',(0,kb(-.1385),deck(kb(-.1385))+.004),(.389,.030*KB_SCALE,.004),keyboard,.001);strip.rotation_euler.x=angle
 stripmat=printmat('keyboard instruction print','5100-deck-strip.png',True)
-decal('keyboard instruction legends',[(-.188,-.153,deck(-.153)+.0062),(.188,-.153,deck(-.153)+.0062),(.188,-.124,deck(-.124)+.0062),(-.188,-.124,deck(-.124)+.0062)],stripmat)
+decal('keyboard instruction legends',[(-.188,kb(-.153),deck(kb(-.153))+.0062),(.188,kb(-.153),deck(kb(-.153))+.0062),(.188,kb(-.124),deck(kb(-.124))+.0062),(-.188,kb(-.124),deck(kb(-.124))+.0062)],stripmat)
 labels=json.loads((ROOT/'textures/5100-key-legends.json').read_text())
 atlas=printmat('keycap printed legend atlas','5100-key-legends.png',True)
 gray_atlas=printmat('light legends on gray keycaps','5100-gray-key-legends.png',True)
@@ -517,11 +537,11 @@ box('render only light gray tabletop',(0,0,-.013),(200,200,.02),mat('light gray 
 for name,loc,power,size in [('key',(.45,-.65,1.2),85,.9),('fill',(-.7,-.3,.7),55,.8),('rim',(.2,.7,1.0),100,.7)]:
  data=bpy.data.lights.new(name,'AREA');data.energy=power;data.shape='DISK';data.size=size
  light=bpy.data.objects.new(name,data);scene.collection.objects.link(light);light.location=loc;light.rotation_euler=(Vector((0,0,.09))-light.location).to_track_quat('-Z','Y').to_euler()
-views=[('overview',(.68,-.95,.64),(0,-.015,.095),53),('front',(0,-1.05,.43),(0,-.12,.105),58),('left',(-.68,-.95,.64),(0,-.015,.095),53),('right',(.68,-.95,.64),(0,-.015,.095),53),('top',(0,-.02,1.35),(0,-.02,.04),44),('detail',(.32,-.62,.38),(0,-.17,.095),58),('keyboard-layout',(0,-.21,.70),(0,-.21,.05),50),('power-switch',(-.026,-.325,.176),(-.026,front_y(-.125+FRONT_ASSEMBLY_SETBACK,.1295),.1295),70)]
+views=[('overview',(.68,-.95,.64),(0,-.015,.095),53),('front',(0,-1.05,.43),(0,-.12,.105),58),('left',(-.68,-.95,.64),(0,-.015,.095),53),('right',(.68,-.95,.64),(0,-.015,.095),53),('top',(0,-.02,1.35),(0,-.02,.04),44),('detail',(.32,-.62,.38),(0,-.17,.095),58),('keyboard-layout',(0,-.21,.70),(0,-.21,.05),50),('power-switch',(-.026,-.325+FRONT_SHIFT,.176),(-.026,front_y(-.125+FRONT_ASSEMBLY_SETBACK+FRONT_SHIFT,.1295),.1295),70)]
 for name,loc,aim,lens in views:
  data=bpy.data.cameras.new(name);cam=bpy.data.objects.new(name,data);scene.collection.objects.link(cam);cam.location=loc;cam.rotation_euler=(Vector(aim)-cam.location).to_track_quat('-Z','Y').to_euler();data.lens=lens
  scene.camera=cam;scene.render.filepath=str(out/(name+'.png'));bpy.ops.render.render(write_still=True)
 bpy.ops.wm.save_as_mainfile(filepath=str(out/'ibm5100-clean.blend'))
-report={'variant':'IBM 5100, APL/BASIC Model C exterior study','dimensions_m':[b[1]-b[0] for b in original_bounds],'bounds_m':original_bounds,'logical_parts':logical,'mesh_count':len(hardware),'keycaps':keycount,'triangles':sum(sum(len(f.vertices)-2 for f in o.data.polygons) for o in hardware),'glb_round_trip':'semantic names and bounds passed','screen':{'material':SCREEN_MATERIAL,'mesh':SCREEN_MATERIAL+' assembly','uv':'TEXCOORD_0 spans 0..1; u left to right, v bottom to top in Blender convention (same as the 3279 screen)','visible_mm':[round(1000*(max(v.co.x for v in crt.data.vertices)-min(v.co.x for v in crt.data.vertices)),1),round(1000*(max(v.co.z for v in crt.data.vertices)-min(v.co.z for v in crt.data.vertices)),1)]},'ambient_occlusion':ambient_occlusion,'device':a.device,'samples':a.samples,'reference':'references/ibm5100-front.jpg; UvA IBM 5100 catalogue and keyboard photograph; Museums Victoria ST 38310 envelope','power_switch':power_switch_spec,'keypad_layout':keypad_layout,'presentation_palette':palette,'front_rake_degrees':FRONT_RAKE_DEG,'crt_glass_recess_mm':[10.5,15.0],'bezel_projection_mm':-1000*FRONT_ASSEMBLY_SETBACK,'front_assembly_setback_mm':1000*FRONT_ASSEMBLY_SETBACK,'keyboard_plane_lift_mm':1000*KEYBOARD_PLANE_LIFT,'cartridge_thickness_scale':CARTRIDGE_THICKNESS_SCALE,'cartridge_height_mm':40.25,'cartridge_node':CARTRIDGE_NODE,'cartridge_front_proud_mm':round(1000*(-.1311-CARTRIDGE_FRONT_Y),1),'remaining_mismatches':['Front rake is photo-estimated at 8 degrees, not measured','Six main gray keys identified in photos; requested seventh main gray key needs identification; full APL legends incomplete','Three upper switches with a blank second section, as the mfk-bern photo shows; the IBM Model C drawing has a fourth (BASIC/APL) switch there','Rear fittings and exact vent count/depth provisional','No measured surface radii; photo-led cabinet and key spacing']}
+report={'variant':'IBM 5100, APL/BASIC Model C exterior study','dimensions_m':[b[1]-b[0] for b in original_bounds],'bounds_m':original_bounds,'logical_parts':logical,'mesh_count':len(hardware),'keycaps':keycount,'triangles':sum(sum(len(f.vertices)-2 for f in o.data.polygons) for o in hardware),'glb_round_trip':'semantic names and bounds passed','screen':{'material':SCREEN_MATERIAL,'mesh':SCREEN_MATERIAL+' assembly','uv':'TEXCOORD_0 spans 0..1; u left to right, v bottom to top in Blender convention (same as the 3279 screen)','visible_mm':[round(1000*(max(v.co.x for v in crt.data.vertices)-min(v.co.x for v in crt.data.vertices)),1),round(1000*(max(v.co.z for v in crt.data.vertices)-min(v.co.z for v in crt.data.vertices)),1)]},'ambient_occlusion':ambient_occlusion,'device':a.device,'samples':a.samples,'reference':'references/ibm5100-front.jpg; UvA IBM 5100 catalogue and keyboard photograph; Museums Victoria ST 38310 envelope','power_switch':power_switch_spec,'keypad_layout':keypad_layout,'presentation_palette':palette,'front_rake_degrees':FRONT_RAKE_DEG,'crt_glass_recess_mm':[10.5,15.0],'bezel_projection_mm':-1000*FRONT_ASSEMBLY_SETBACK,'front_assembly_setback_mm':1000*FRONT_ASSEMBLY_SETBACK,'front_shift_mm':1000*FRONT_SHIFT,'keyboard_depth_scale':round(KB_SCALE,4),'deck_slope':DECK_SLOPE,'keyboard_plane_lift_mm':1000*KEYBOARD_PLANE_LIFT,'cartridge_thickness_scale':CARTRIDGE_THICKNESS_SCALE,'cartridge_height_mm':40.25,'cartridge_node':CARTRIDGE_NODE,'cartridge_front_proud_mm':round(1000*(-.1311-CARTRIDGE_FRONT_Y),1),'remaining_mismatches':['Front rake is photo-estimated at 8 degrees, not measured','Six main gray keys identified in photos; requested seventh main gray key needs identification; full APL legends incomplete','Three upper switches with a blank second section, as the mfk-bern photo shows; the IBM Model C drawing has a fourth (BASIC/APL) switch there','Rear fittings and exact vent count/depth provisional','No measured surface radii; photo-led cabinet and key spacing']}
 (out/'report.json').write_text(json.dumps(report,indent=2)+'\n')
 print('PASS clean IBM 5100:',json.dumps(report))

@@ -152,15 +152,15 @@
      "source": "5100-mfk-bern",
      "camera": {
       "azimuth": 0,
-      "elevation": 45,
+      "elevation": 35,
       "lens": 26,
       "fill": 1.27,
       "at": [
        0.5,
-       0.46
+       0.49
       ]
      },
-     "note": "camera fitted to the front panel (screen, switches, cartridge); the model keyboard deck is deeper than the photo's, so its lower rows land about 40 px low"
+     "note": "camera fitted between the front panel (screen, switches, cartridge) and the key rows: the panel lands about 10 px high and the rows about 10-15 px low"
     },
     {
      "id": "norsk-teknisk",
