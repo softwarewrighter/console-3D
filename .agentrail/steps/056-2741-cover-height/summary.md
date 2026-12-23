@@ -1,0 +1,1 @@
+True scale, 190.5 mm cover top, knob-to-scale cover edge; sha256 fa282009e3b6.
