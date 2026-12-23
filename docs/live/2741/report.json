@@ -1,11 +1,11 @@
 {
   "model": "2741",
-  "generated_utc": "2026-12-22T21:08:18.692843+00:00",
+  "generated_utc": "2026-12-23T04:08:52.983027+00:00",
   "blender": "5.3.0",
   "mesh_count": 14,
-  "triangle_count": 13432,
+  "triangle_count": 13648,
   "draw_calls": 17,
-  "glb_bytes": 1120288,
+  "glb_bytes": 1132868,
   "dimensions_m": [
     0.6720000505447388,
     0.4060000032186508,
@@ -16,7 +16,7 @@
   "ambient_occlusion": {
     "image": "ibm2741-ao.jpg",
     "size_px": 1024,
-    "jpeg_bytes": 183766,
+    "jpeg_bytes": 184250,
     "samples": 512,
     "distance_m": 0.0706,
     "uv_map": "ambient occlusion",
@@ -38,6 +38,6 @@
     ],
     "clear_faces_removed_while_baking": [],
     "uv_packing": "smart_project margin (pack_islands left islands outside the image)",
-    "uv_coverage": 0.703
+    "uv_coverage": 0.693
   }
 }

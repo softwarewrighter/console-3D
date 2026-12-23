@@ -1,14 +1,14 @@
 {
   "model": "pcdual",
-  "generated_utc": "2026-12-22T22:16:37.850216+00:00",
+  "generated_utc": "2026-12-23T03:24:36.097761+00:00",
   "blender": "5.3.0",
-  "mesh_count": 31,
-  "triangle_count": 25670,
-  "draw_calls": 31,
-  "glb_bytes": 1888704,
+  "mesh_count": 33,
+  "triangle_count": 27070,
+  "draw_calls": 33,
+  "glb_bytes": 1960924,
   "dimensions_m": [
     0.9784396588802338,
-    0.7437760829925537,
+    0.7462298572063446,
     0.4490000009536743
   ],
   "glb_round_trip": "mesh names and bounds passed",
@@ -16,7 +16,7 @@
   "ambient_occlusion": {
     "image": "pcdual-ao.jpg",
     "size_px": 1024,
-    "jpeg_bytes": 288455,
+    "jpeg_bytes": 287522,
     "samples": 512,
     "distance_m": 0.1027,
     "uv_map": "ambient occlusion",
@@ -32,6 +32,6 @@
     "hidden_while_baking": [],
     "clear_faces_removed_while_baking": [],
     "uv_packing": "smart_project margin (pack_islands left islands outside the image)",
-    "uv_coverage": 0.507
+    "uv_coverage": 0.505
   }
 }
