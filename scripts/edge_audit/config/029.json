@@ -1,0 +1,110 @@
+{
+  "note": "Edge-walk audit settings for the IBM 029 (see docs/refinement.md, 'Edge-walk audit'). Patterns are fnmatch globs against a part's name, its mesh or its group.",
+  "ignore_parts": [
+    "029 key *",
+    "029 legend *",
+    "static 029 keycap legend atlas",
+    "029 operator toggle *"
+  ],
+  "texture_parts": [
+    "029 operator switch panel",
+    "029 card in holder",
+    "029 IBM 29 head nameplate",
+    "029 stacker count scale",
+    "029 keyboard pod body",
+    "029 black keyboard surround"
+  ],
+  "views": {
+    "lcm": {
+      "note": "museum table, not the 029 desk; the A4 sign stands on the machine's top",
+      "ignore_groups": [
+        "029 desk and legs"
+      ],
+      "occluders": [
+        [
+          0.412,
+          0.125,
+          0.565,
+          0.425
+        ]
+      ]
+    },
+    "waelder": {
+      "note": "the desk is the 029's own; the poster wall behind is masked by the silhouette band",
+      "occluders": []
+    }
+  },
+  "weights": {
+    "029 desk and legs": 0.35
+  },
+  "weights_note": "severity multipliers: the desk is secondary to the keypunch itself",
+  "source": "scripts/keypunch_scene.py",
+  "name_prefix": "029 ",
+  "batch_groups_note": "fix-batch categories, first match wins (part, mesh or group glob)",
+  "batch_groups": [
+    [
+      "cabinet",
+      [
+        "029 structural head enclosure",
+        "*end cheek*",
+        "*front band*",
+        "*rear head panel*"
+      ]
+    ],
+    [
+      "card bed",
+      [
+        "*aluminium bed plate*",
+        "*bed lip strip*",
+        "*dark wood punch bed*",
+        "*post shadow bed*",
+        "*bed screw*",
+        "*left bed slot*",
+        "*chrome pressure bar*"
+      ]
+    ],
+    [
+      "read station",
+      [
+        "*read station*"
+      ]
+    ],
+    [
+      "punch station",
+      [
+        "029 central punch and read stations",
+        "*centre post*"
+      ]
+    ],
+    [
+      "hopper-feed",
+      [
+        "029 right card hopper and throat"
+      ]
+    ],
+    [
+      "stacker",
+      [
+        "029 left stacker and curved guides"
+      ]
+    ],
+    [
+      "program unit",
+      [
+        "029 program drum cover"
+      ]
+    ],
+    [
+      "keyboard",
+      [
+        "029 combination keyboard and operator switches"
+      ]
+    ],
+    [
+      "desk",
+      [
+        "029 desk and legs"
+      ]
+    ]
+  ]
+}

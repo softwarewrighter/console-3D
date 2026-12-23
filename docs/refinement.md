@@ -42,6 +42,66 @@ shape is measured, not judged by eye (`scripts/landmark_fit/`):
 
 User notes remain the backstop for colour, material and missing parts.
 
+## Edge-walk audit
+
+`scripts/edge_audit/` walks every comparison photo's edges against the model
+rendered from the same camera and writes the disagreements as a backlog:
+
+    uv run scripts/edge_audit/audit.py 029 [lcm waelder] [--glb PATH] [--no-cache]
+    uv run scripts/edge_audit/audit.py 029 --since work/audit/029/<run> [--batch NN]
+
+- `render_ids.py` (Blender, via `gpu_slot.py`) renders flat part ids
+  (one id per welded island, named from the mesh's `semantic_parts`), view
+  depth, true normals and a shaded image, cached under `work/audit/<model>/cache`.
+- Alignment first: a similarity fit of model edges to photo edges gives the
+  residual global misalignment. Over 3 px the camera's pose and focal are
+  refined against the photo edges and re-rendered, and the camera is flagged
+  for a landmark re-solve; the refined camera is in `report.md`.
+- The walk: model edges (id, depth, crease, material boundaries) and photo
+  Canny edges are linked into contours, split at corners, and sampled every
+  4 px; each sample searches +-24 px along its normal for a compatible edge,
+  with a sliding consensus along the contour. Bad runs become `offset`,
+  `extra` (model edge, no photo edge), `missing` (photo edge, no model
+  edge), `angle` or `corner` segments, converted to mm with depth and focal.
+- Output in `work/audit/<model>/<YYYYMMDD-HHMM>/`: `backlog.json`,
+  `report.md`/`report.html` (hotspots, then items, by severity),
+  `items/*.jpg` (photo | model | overlay: red photo edges, cyan model edges,
+  green arrows model to photo, magenta x extra, orange x missing),
+  `views/*-walk.jpg`, `batches/NN-<category>.md` with `batches.json`, and
+  `cameras.md`.
+
+Acting on it: take one batch (3-5 items of one category: cabinet, card bed,
+hopper-feed, punch station, read station, stacker, program unit, keyboard,
+desk). Each brief gives the part, its line in the scene script, class, mm
+and the single model axis that best explains the move, views, crops and
+photo evidence, plus an acceptance line. Fix it in one pass, build,
+`spot_render.py`, then `--since <that run> --batch NN`: it reports each item
+fixed / improved / open and new items, and exits 1 unless the batch passed.
+Commit only on a pass. Items where the views disagree, or only one view
+disagrees while the other sees the part fine, go to `cameras.md`: re-solve
+the camera, do not move geometry. Hotspots (items of one assembly chained
+within 7 cm) show where a whole assembly is wrong.
+
+Settings per model in `scripts/edge_audit/config/<model>.json`: ignored
+parts (keys, legends), texture parts (interior photo edges ignored),
+per-view ignored groups and occluders (fractions of the photo), severity
+weights, batch categories and the scene script. Accepted items:
+`scripts/edge_audit/config/<model>.suppress.json` or
+`work/audit/<model>/suppress.json`, `{"suppress": [{"part": glob, "class": ...,
+"view": ..., "near": [view, x, y, px], "key": ..., "reason": ...}]}`.
+
+Limits: only edges are compared, so colour, gloss and texture are not; a
+thin trim (such as a 2 mm strip) or a gap in it within a few px of a larger
+edge is invisible; small parts the build welded together are named "A or B";
+a photo shadow or a mechanism detail the model simplifies reads as
+`missing`; a match beyond +-24 px reads as `extra` + `missing` instead of
+`offset`; a removed or renamed part counts as fixed on re-audit, so check the
+new parts' items in that region too. Two views of 029 give coarse
+cross-checks only: about 10% of the top 20 items were doubtful on review.
+More photos with solved cameras (the private `references/private/029/`
+set, as `extra_views: [{"id", "photo_path", "camera": {"exact": ...}}]` in the config, rendered at the photo's size) would confirm or reject single-view
+items and separate camera from geometry error.
+
 ## Current limitations and next measurements
 
 - Both enclosures: verify width, depth, height, bevels, and slopes from dimensioned
