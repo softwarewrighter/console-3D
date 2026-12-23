@@ -74,11 +74,17 @@ def build_3279():
         cyl('3279 control indicator',(W/2-.041,-.055,top-.099-i*.033),.0017,.001,WHITE,(0,-1,0),12)
     # Two separate round knobs on the bezel (no recess), as both photos show.
     for z in (top-.263,top-.314):cyl('3279 brightness dial',(W/2-.047,-.051,z),.009,.006,keyblack,(0,-1,0),24)
+    # The side slits and seam lie flush on the tapering side (feedback 2026-12-22),
+    # in the flat band below the rounded top edge.
+    def side_at(y):
+        for (y0,w0,h0,z0,r0),(y1,w1,h1,z1,r1) in zip(sections,sections[1:]):
+            if y<=y1 or y1==sections[-1][0]:
+                t=max(0,min(1,(y-y0)/(y1-y0)));return [a+(b-a)*t for a,b in ((w0,w1),(h0,h1),(z0,z1),(r0,r1))]
     for side in (-1,1):
         for i in range(25):
-            y=.16+i*.0075;x=side*(W/2-.001-max(0,y-.255)*.12)
-            box('3279 side cooling slit',(x,y,top-.045-max(0,y-.255)*.12),(.0015,.0023,.043),dark,.0005)
-        pc_cable('3279 side panel seam',[(side*(W/2+.002),.005,zc-.076),(side*(W/2-.002),.255,zc-.040),(side*(W/2-.019),.402,zc-.027),(side*(W/2-.019),.402,zc+.098)],.00065,dark)
+            y=.16+i*.0075;w,h,z,r=side_at(y)
+            box('3279 side cooling slit',(side*(w/2-.0004),y,z+h/2-r-.0225),(.0015,.0023,.043),dark,.0005)
+        pc_cable('3279 side panel seam',[(side*(side_at(y)[0]/2-.0002),y,z) for y,z in ((.005,zc-.076),(.255,zc-.040),(.402,zc-.027),(.402,zc+.098))],.00065,dark)
     eq_own(g,start)
     # Note 115149: a short base set back under the housing, which overhangs
     # it at the front; no front vent (neither photo shows one).
@@ -86,7 +92,7 @@ def build_3279():
     box('3279 stand plinth',(0,.15,.018),(.340,.270,.036),beige,.008)
     box('3279 tilt neck',(0,.15,(.030+base)/2+.003),(.200,.150,base-.030+.006),beige,.010)
     cyl('3279 tilt pivot',(.101,.12,(.036+base)/2),.008,.005,CHROME,(1,0,0),24);eq_own(g,start)
-    g=eq_group('3279 sculpted keyboard');start=len(PARTS);cy=-.330
+    g_kb=eq_group('3279 sculpted keyboard');start=len(PARTS);cy=-.330
     # Notes 114958, 115043: a bulky case, a tall vertical front lip and end
     # walls with broad rounded edges, and a raised flat rear section behind
     # the key wells; the key plane slopes up from the front lip to it.
@@ -96,36 +102,41 @@ def build_3279():
     profile('3279 keyboard body',-.290,.290,[(cy-.13,.004),(cy+.13,.004),(cy+.13,ridge+.002),(rear+.012,ridge+.006),(rear,ridge),(cy-.13,front)],beige,.012)
     # Spot-the-differences feedback 2026-12-20: each key cluster sits in its own
     # dark well in the light case, with raised case-colored ribs between the
-    # wells, not on one wide charcoal bed. Left to right: 2x4 program function
-    # keys | main block | 2x4 cursor keys | 3x5 command keys, colored last column.
-    dx=.0315;rows=[cy+.069-r*.025 for r in range(4)];space=cy-.043
+    # wells. Layout read from the finnegan photo (feedback 2026-12-22), left
+    # to right: 2x4 program function keys | 15-unit staggered typewriter block,
+    # dark modifier keys at its ends and a dark space row | 2x4 cursor keys |
+    # 3x4 command keys, last column red, green, blue, ivory. Wide right margin.
+    u=.0205;g=.0123;pitch=.022;rows=[cy+.066-r*pitch for r in range(4)];space=rows[3]-pitch
     def well(name,x0,x1,y0,y1):
         o=box(name,((x0+x1)/2,(y0+y1)/2,kz((y0+y1)/2)+.001),(x1-x0,y1-y0,.005),keyblack,.002);o.rotation_euler.x=angle
     def rib(x,y0,y1):
         o=box('3279 case rib between key wells',(x,(y0+y1)/2,kz((y0+y1)/2)+.004),(.006,y1-y0,.011),beige,.002);o.rotation_euler.x=angle
-    top,bottom=rows[0]+.0135,rows[3]-.0135;low=space-.0135
-    left=[-.262+dx,-.241+dx];nav=[.101+dx,.122+dx];cmd=[.1535+dx,.1765+dx,.1995+dx];main=[-.2085+dx+c*.023 for c in range(13)]
-    well('3279 program function key well',left[0]-.0125,left[1]+.0125,bottom,top)
-    well('3279 main key well',main[0]-.0135,main[-1]+.0135,low,top)
-    well('3279 cursor key well',nav[0]-.0125,nav[1]+.0125,bottom,top)
-    well('3279 command key well',cmd[0]-.013,cmd[-1]+.013,low,top)
-    for x in (-.2245+dx,.0865+dx,.1385+dx):rib(x,low-.003,top+.003)
-    for y in rows:
-        for col,x in enumerate(main):
-            eq_key('3279 alphanumeric key',(x,y,kz(y)+.003),.021,.022,keywhite if 0<col<12 else keyblack,angle)
-        for name,xs in (('3279 left command key',left),('3279 cursor key',nav)):
-            for x in xs:eq_key(name,(x,y,kz(y)+.003),.019,.022,keyblack,angle)
-    accents=[RED,mat('3279 pink command key',(.62,.18,.34)),mat('3279 green command key',(.08,.32,.15)),mat('3279 yellow command key',(.64,.49,.04)),BLUE]
-    for row,y in enumerate(rows+[space]):
-        for col,x in enumerate(cmd):
-            eq_key('3279 right command key',(x,y,kz(y)+.003),.020,.022,accents[row] if col==2 else keyblack,angle)
-    eq_key('3279 black space row key',(main[0],space,kz(space)+.003),.021,.021,keyblack,angle)
-    eq_key('3279 black space bar',(-.085+dx,space,kz(space)+.003),.22,.021,keyblack,angle)
-    for x in (.0385+dx,.0615+dx):eq_key('3279 black space row key',(x,space,kz(space)+.003),.021,.021,keyblack,angle)
+    top,bottom=rows[0]+pitch/2+.002,rows[3]-pitch/2-.002;low=space-pitch/2-.002
+    lx=-.257;mx=lx+2*u+g;nx=mx+15*u+g;cx=nx+2*u+g
+    well('3279 program function key well',lx-.002,lx+2*u+.002,bottom,top)
+    well('3279 main key well',mx-.002,mx+15*u+.002,low,top)
+    well('3279 cursor key well',nx-.002,nx+2*u+.002,bottom,top)
+    well('3279 command key well',cx-.002,cx+3*u+.002,bottom,top)
+    ribs=[mx-g/2,nx-g/2,cx-g/2]
+    for x in ribs:rib(x,low-.003,top+.003)
+    def key(name,x0,units,y,material):eq_key(name,(x0+units*u/2,y,kz(y)+.003),units*u-.0022,pitch-.002,material,angle)
+    W1,K='w','k'
+    layout=[[(1,W1)]*13+[(2,K)],[(1.5,K)]+[(1,W1)]*12+[(1.5,K)],[(1.75,K)]+[(1,W1)]*11+[(2.25,K)],[(1.25,K)]+[(1,W1)]*11+[(2.75,K)]]
+    for y,row in zip(rows,layout):
+        x=mx
+        for units,c in row:key('3279 alphanumeric key',x,units,y,keywhite if c==W1 else keyblack);x+=units*u
+        for c in range(2):
+            key('3279 left command key',lx+c*u,1,y,keyblack);key('3279 cursor key',nx+c*u,1,y,keyblack)
+    accents=[RED,mat('3279 green command key',(.08,.32,.15)),BLUE,keywhite]
+    for row,y in enumerate(rows):
+        for col in range(3):key('3279 right command key',cx+col*u,1,y,accents[row] if col==2 else keyblack)
+    x=mx
+    for units in (1.5,1,8.5,1.5,2.5):
+        key('3279 black space bar' if units==8.5 else '3279 black space row key',x,units,space,keyblack);x+=units*u
     # The palm rest is three panels: seams at both ends of the main key well.
-    for x in (main[0]-.0135,.0865+dx):
+    for x in ribs[:2]:
         pc_cable('3279 keyboard wrist seam',[(x,cy-.1305,.006),(x,cy-.1305,front-.004),(x,cy-.125,front+.0005),(x,low-.004,kz(low-.004)+.0005)],.00055,keyblack)
-    eq_own(g,start)
+    eq_own(g_kb,start)
     g=eq_group('3279 keyboard lead');start=len(PARTS);pc_cable('3279 black keyboard lead',[(0,cy+.13,.045),(0,-.15,.024),(-.04,-.10,.024),(-.04,.02,.04)],.0035,keyblack);eq_own(g,start)
 
 # IBM 029 builder lives in keypunch_scene.py, composed by make-ibm029.xtl.
