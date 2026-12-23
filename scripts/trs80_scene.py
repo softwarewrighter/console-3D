@@ -70,48 +70,50 @@ def build_trs80():
 
     # Keyboard/CPU, museum width 424 mm, depth 205 mm, rear height 85 mm.
     group=trs_group('keyboard CPU assembly');start=len(PARTS);cy=-.235
-    # Case (notes 20261222-195627, steps 045/046; user's end-profile sketch,
-    # binarysequence right end and IMG_7201 in references/private/trs80/).
-    # Seen from the side: a stadium body (flat top and bottom, fully rounded
-    # front and rear ends, the shell seam along it) with a thin triangular
-    # wedge on top: it starts on the body top 25 mm behind the front, rises
-    # straight to a sharp peak just behind the key well, then drops steeply
-    # (the vent face) back onto the body top ahead of the rear rounding.
+    # Case (notes 20261222-195627, steps 045-053; user's end-profile sketches,
+    # binarysequence right end, IMG_7201 and rama IMG_7206 in references/).
+    # Seen from the side: a rounded-rectangle body (flat top and bottom, a
+    # near-vertical front face, 7 mm corners, the shell seam along it) with a
+    # thin triangular wedge on top: it starts on the body top just behind the
+    # front corner, rises straight to a sharp peak a 16 mm gray band behind
+    # the key well, then drops back onto the body top.
     # The recessed well, with rounded corners, is cut into wedge and body.
+    # Layout from the six-photo landmark fit (step 053, rama added): recess
+    # f+13.7..f+148.5, 23 mm side margin left and 20 mm right; peak f+165
+    # (0.80 of the depth) at z 76; scripts/landmark_fit/trs80/.
     f=cy-.1025;angle=math.radians(10);R=f+.205
     def deck(y):return .036+(y-f)*math.tan(angle)
-    wy0,wy1,wx=f+.020,f+.183,.1925;H=.056;Z0=.002;SZ=.022
-    # Rear (step 052; user's shelf sketch, IMG_7201 end, IMG_7164 rear): the
-    # wedge's rear face drops from the peak all the way to the body top,
-    # leaning back RL (from vertical) as it goes down; behind its foot the
+    wy0,wy1,wl,wr=f+.0137,f+.1485,-.1888,.1922;H=.052;Z0=.002;SZ=.022;RC=.007
+    # Rear (steps 052/053; user's shelf sketch, IMG_7201 end, IMG_7164 rear,
+    # rama triangulation): the wedge's rear face drops from the peak all the
+    # way to the body top, leaning back RL (from vertical); behind its foot the
     # body top runs on as a shelf to the body's rounded rear edge, and the
     # body's back face (vents, DIN sockets) leans back LEAN toward the foot.
-    w0,pk,PZ,RL,LEAN=f+.025,f+.185,.085,math.radians(12),.0015
+    # The body top H (52 mm) is the height that best fits rama's and
+    # binarysequence's foot and rear-edge marks together; shelf 21.8 mm.
+    w0,pk,PZ,RL,LEAN=f+.010,f+.165,.077,math.radians(36),.0015
     foot=pk+(PZ-H)*math.tan(RL)
-    def bf(z):return R-(z-.008)/(H-.008)*LEAN
+    def bf(z):return R-(z-Z0-RC)/(H-Z0-2*RC)*LEAN
     slope=(PZ-H)/(pk-w0)
     def top(y):return max(H,H+(y-w0)*slope)
     def ell(cy_,cz,a,b,a0,a1,n=12):return [(cy_+a*math.cos(math.radians(a0+(a1-a0)*i/n)),cz+b*math.sin(math.radians(a0+(a1-a0)*i/n))) for i in range(n+1)]
-    zc,hb=(Z0+H)/2,(H-Z0)/2
-    # Front end: a large rounding over the top half, a short upright face and
-    # a smaller rounding at the foot (binarysequence: the front face drops
-    # nearly straight to the table, seam 39% up); at the rear a small foot
-    # rounding, then the back face.
-    front=ell(f+.015,zc,.015,hb,90,180,8)+ell(f+.008,.016,.008,.014,180,270,4)
-    rear=ell(R-.006,.008,.006,.006,-90,0,3)+[(bf(.030),.030)]+ell(bf(H-.004)-.004,H-.004,.004,.004,0,90,3)
+    # Rounded-rectangle ends: four 7 mm corners, a plumb front face and a back
+    # face leaning LEAN.
+    front=ell(f+RC,H-RC,RC,RC,90,180,4)+ell(f+RC,Z0+RC,RC,RC,180,270,4)
+    rear=ell(R-RC,Z0+RC,RC,RC,-90,0,4)+ell(R-LEAN-RC,H-RC,RC,RC,0,90,4)
     dip=f+.130
     body_out=rear+front
     # Under the well the body's top dips below the well floor.
     body_mid=rear+[(dip,H),(wy0,deck(wy0)-.003),(wy0,H)]+front
     # Closed prisms (ends and middle) keep the meshes manifold, so normals
     # recalculate outward; no bevel, so the joins are invisible coplanar faces.
-    for x0,x1,prof in [(-.212,-wx,body_out),(-wx,wx,body_mid),(wx,.212,body_out)]:profile('CPU silver lower body',x0,x1,prof,silver,0)
+    for x0,x1,prof in [(-.212,wl,body_out),(wl,wr,body_mid),(wr,.212,body_out)]:profile('CPU silver lower body',x0,x1,prof,silver,0)
     # The wedge, its base 6 mm down inside the body; ends 0.5 mm inside the
     # body's ends, so no coincident faces for the AO bake.
-    back=[(foot,.050),(foot,H),(pk,PZ)]
-    wedge_out=[(w0,H),(w0+.001,.050)]+back
-    wedge_mid=[(wy1,.050)]+back+[(wy1,top(wy1))]
-    for x0,x1,prof in [(-.2115,-wx,wedge_out),(-wx,wx,wedge_mid),(wx,.2115,wedge_out)]:profile('CPU silver slanted top',x0,x1,prof,silver,0)
+    back=[(foot,H-.006),(foot,H),(pk,PZ)]
+    wedge_out=[(w0,H),(w0+.001,H-.006)]+back
+    wedge_mid=[(wy1,H-.006)]+back+[(wy1,top(wy1))]
+    for x0,x1,prof in [(-.2115,wl,wedge_out),(wl,wr,wedge_mid),(wr,.2115,wedge_out)]:profile('CPU silver slanted top',x0,x1,prof,silver,0)
     # Dark seam round the lower body.
     def outline(off,rc=.001):
         pts=[]
@@ -139,14 +141,14 @@ def build_trs80():
         mesh(name,verts,faces,material)
     # Rounded well corners: silver fillets in the rim's corners, black walls round them.
     rw=.012
-    for x,y,sx,sy in [(-wx,wy0,1,1),(wx,wy0,-1,1),(wx,wy1,-1,-1),(-wx,wy1,1,-1)]:
+    for x,y,sx,sy in [(wl,wy0,1,1),(wr,wy0,-1,1),(wr,wy1,-1,-1),(wl,wy1,1,-1)]:
         fillet('CPU well corner fillet',x,y,sx,sy,rw,lambda yy:top(yy)+.0002,lambda yy:deck(yy)+.003,silver)
     ring=[]
     for inset in (0,.001):
-        path=rrect(-wx+inset,wx-inset,wy0+inset,wy1-inset,rw-inset)
+        path=rrect(wl+inset,wr-inset,wy0+inset,wy1-inset,rw-inset)
         ring+=[(x,y,top(y)+.0002) for x,y in path]
     for inset in (0,.001):
-        path=rrect(-wx+inset,wx-inset,wy0+inset,wy1-inset,rw-inset)
+        path=rrect(wl+inset,wr-inset,wy0+inset,wy1-inset,rw-inset)
         ring+=[(x,y,deck(y)+.003) for x,y in path]
     m=len(path);faces=[]
     for i in range(m):
@@ -155,38 +157,43 @@ def build_trs80():
     mesh('CPU black well walls',ring,faces,charcoal)
     def deck_box(name,x0,x1,y0,y1,top_offset,thick,material,bevel=.001):
         y=(y0+y1)/2;o=box(name,((x0+x1)/2,y,deck(y)+top_offset-thick/2),(x1-x0,(y1-y0)/math.cos(angle),thick),material,bevel);o.rotation_euler.x=angle
-    deck_box('CPU inset black keyboard surround',-wx,wx,wy0,wy1,.005,.008,charcoal,.002)
+    deck_box('CPU inset black keyboard surround',wl,wr,wy0,wy1,.005,.008,charcoal,.002)
     # Key beds sunk below a raised plateau: the main bed is L-shaped (a step
     # right of the space bar, under the right SHIFT); the keypad has its own.
-    deck_box('keyboard recessed key bed',-.182,.098,f+.0715,f+.168,.0055,.001,dark,0)
-    deck_box('keyboard space bar bed',-.182,.044,f+.0403,f+.0725,.0055,.001,dark,0)
-    deck_box('keypad recessed key bed',.114,.181,f+.060,f+.155,.0055,.001,dark,0)
-    for x0,x1,y0,y1 in [(-wx,-.182,wy0,wy1),(-.182,wx,wy0,f+.0403),(-.182,wx,f+.168,wy1),(.044,.098,f+.0403,f+.0715),
-                        (.098,.114,f+.0403,f+.168),(.114,.181,f+.0403,f+.060),(.114,.181,f+.155,f+.168),(.181,wx,f+.0403,f+.168)]:
+    # Rows from the fit: number row centre f+122, 19.8 mm row pitch, space bar f+37.
+    layout=json.loads((ROOT/'models/trs80-keyboard.json').read_text())
+    pitch=layout['pitch_m'];row_pitch=layout['row_pitch_m'];ky0=f+.122
+    def row_y(r):return ky0-r*row_pitch
+    mb0,mb1,sb0=row_y(3.5),row_y(0)+.0125,row_y(4.3)-.012
+    px0,px1,py0,py1=.118,.185,row_y(3.5)-.0115,row_y(.5)+.0115
+    deck_box('keyboard recessed key bed',-.182,.098,mb0,mb1,.0055,.001,dark,0)
+    deck_box('keyboard space bar bed',-.182,.044,sb0,mb0+.001,.0055,.001,dark,0)
+    deck_box('keypad recessed key bed',px0,px1,py0,py1,.0055,.001,dark,0)
+    for x0,x1,y0,y1 in [(wl,-.182,wy0,wy1),(-.182,wr,wy0,sb0),(-.182,wr,mb1,wy1),(.044,.098,sb0,mb0),
+                        (.098,px0,sb0,mb1),(px0,px1,sb0,py0),(px0,px1,py1,mb1),(px1,wr,sb0,mb1)]:
         deck_box('CPU keyboard well plateau',x0,x1,y0,y1,.010,.005,charcoal,0)
-    for x,y,sx,sy in [(-.182,f+.168,1,-1),(.098,f+.168,-1,-1),(.098,f+.0715,-1,1),(-.182,f+.0403,1,1),(.044,f+.0403,-1,1),
-                      (.114,f+.060,1,1),(.181,f+.060,-1,1),(.181,f+.155,-1,-1),(.114,f+.155,1,-1)]:
+    for x,y,sx,sy in [(-.182,mb1,1,-1),(.098,mb1,-1,-1),(.098,mb0,-1,1),(-.182,sb0,1,1),(.044,sb0,-1,1),
+                      (px0,py0,1,1),(px1,py0,-1,1),(px1,py1,-1,-1),(px0,py1,1,-1)]:
         fillet('CPU key bed corner fillet',x,y,sx,sy,.006,lambda yy:deck(yy)+.010,lambda yy:deck(yy)+.0055,charcoal,3)
     # Stock Model I layout and legends, key by key from the photos: models/trs80-keyboard.json.
-    layout=json.loads((ROOT/'models/trs80-keyboard.json').read_text())
-    pitch=layout['pitch_m'];row_pitch=layout['row_pitch_m']
     for i,k in enumerate(layout['keys']):
-        x=k['col']*pitch;y=cy+.053-k['row']*row_pitch
+        x=k['col']*pitch;y=row_y(k['row'])
         name=('keypad ' if k['group']=='keypad' else 'CPU ')+k['label']+' key '+str(i)
         trs_key(name,x,y,deck(y)+.008,k['width']*pitch-.002,k.get('cell'),atlas,k['ivory'])
     # Small Radio Shack | TRS-80 | MICROCOMPUTER SYSTEM strip behind the number row.
     # It sits on a black facet at the back of the recess (binarysequence):
     # the recess runs back past the number row and rises to the gray rim.
-    yf,yb=f+.171,wy1;fz0,fz1=deck(yf)+.010,top(yb)-.0003
-    profile('CPU black badge facet',-wx+.001,wx-.001,[(yf,fz0),(yb,fz1),(yb,deck(yb)+.005),(yf,deck(yf)+.005)],charcoal,0)
+    # Fit: badge centre f+143, about 7 mm deep.
+    yf,yb=f+.1375,wy1;fz0,fz1=deck(yf)+.010,top(yb)-.0003
+    profile('CPU black badge facet',wl+.001,wr-.001,[(yf,fz0),(yb,fz1),(yb,deck(yb)+.005),(yf,deck(yf)+.005)],charcoal,0)
     facet=math.atan2(fz1-fz0,yb-yf);n_=(-math.sin(facet),math.cos(facet))
-    trs_plate('CPU model badge',(-.001,(yf+yb)/2+.0006*n_[0],(fz0+fz1)/2+.0006*n_[1]),.110,.012,badges['cpu'],(facet,0,0))
-    cyl('CPU power LED',(.104,f+.060,deck(f+.060)+.0105),.0034,.002,RED,(0,-math.sin(angle),math.cos(angle)),24)
+    trs_plate('CPU model badge',(-.001,(yf+yb)/2+.0006*n_[0],(fz0+fz1)/2+.0006*n_[1]),.110,.008,badges['cpu'],(facet,0,0))
+    cyl('CPU power LED',(.104,f+.045,deck(f+.045)+.0105),.0034,.002,RED,(0,-math.sin(angle),math.cos(angle)),24)
     # Vents high on the body's back face, under the shelf's rear edge.
-    tilt=math.atan2(LEAN,H-.008);nrm=(math.cos(tilt),math.sin(tilt))
-    vz=.040;vy=bf(vz)+.0004*nrm[0];vz+=.0004*nrm[1]
+    tilt=math.atan2(LEAN,H-Z0-2*RC);nrm=(math.cos(tilt),math.sin(tilt))
+    vz=.034;vy=bf(vz)+.0004*nrm[0];vz+=.0004*nrm[1]
     for i in range(38):
-        v=box('CPU rear vent '+str(i),(-.1165+i*.0055,vy,vz),(.0025,.0012,.018),dark,0);v.rotation_euler.x=tilt
+        v=box('CPU rear vent '+str(i),(-.1165+i*.0055,vy,vz),(.0025,.0012,.016),dark,0);v.rotation_euler.x=tilt
     for x in (-.18,.18):
         for y in (cy-.07,cy+.07):cyl('CPU rubber foot',(x,y,.0012),.010,.0024,RUBBER,(0,0,1),20)
     # DIN sockets on the back, observed in the museum object description.
@@ -198,21 +205,24 @@ def build_trs80():
 
     # Expansion interface: shallow front section with a raised rear monitor shelf.
     group=trs_group('expansion interface assembly');start=len(PARTS)
-    profile('EI enclosure',-.212,.212,[(.005,.009),(.212,.009),(.212,.110),(.105,.110),(.105,.066),(.005,.066)],silver,.004)
-    box('EI bottom seam',(0,.108,.012),(.420,.200,.005),charcoal,.001)
-    box('EI front fascia',(0,.003,.037),(.408,.004,.047),silver,.002)
+    # Front from the step-053 fit (rama, flominator, jueden): the front face
+    # stands z 18..93 above a dark recessed base; vents in a band near its
+    # top, a 64 mm badge at the right; x relative to the EI's own centre.
+    profile('EI enclosure',-.212,.212,[(.005,.018),(.212,.018),(.212,.110),(.105,.110),(.105,.093),(.005,.093)],silver,.004)
+    box('EI recessed base',(0,.108,.0105),(.410,.196,.017),charcoal,.001)
+    box('EI front fascia',(0,.003,.0555),(.408,.004,.075),silver,.002)
     # Front after flominator: a cover at the left, a round hole, and a central
     # opening with the black card-edge connector inside.
-    x,w=-.155,.096
-    box('EI removable connector cover',(x,-.0005,.033),(w,.003,.024),silver,.0008)
-    for side in (-1,1):box('EI cover seam',(x+side*w/2,-.002,.033),(.0007,.001,.022),charcoal,0)
-    cyl('EI front round hole',(-.074,.0005,.032),.004,.002,dark,(0,-1,0),20)
-    box('EI front connector opening',(0,.0005,.034),(.089,.002,.025),dark,0)
-    box('EI front card edge connector',(0,-.0002,.031),(.074,.003,.013),charcoal,.0005)
-    for i in range(18):box('EI connector contact',(-.0306+i*.0036,-.0018,.031),(.0016,.0005,.004),CHROME,0)
+    x,w=-.1535,.095;cz=.0498
+    box('EI removable connector cover',(x,-.0005,cz),(w,.003,.032),silver,.0008)
+    for side in (-1,1):box('EI cover seam',(x+side*w/2,-.002,cz),(.0007,.001,.030),charcoal,0)
+    cyl('EI front round hole',(-.0733,.0005,.0485),.004,.002,dark,(0,-1,0),20)
+    box('EI front connector opening',(0,.0005,.0512),(.089,.002,.033),dark,0)
+    box('EI front card edge connector',(0,-.0002,.048),(.074,.003,.015),charcoal,.0005)
+    for i in range(18):box('EI connector contact',(-.0306+i*.0036,-.0018,.048),(.0016,.0005,.005),CHROME,0)
     # Flominator: the ventilation slots are a band across the top of the front face.
-    for i in range(32):box('EI front ventilation slot '+str(i),(-.125+i*.00565,.0007,.054),(.0023,.001,.011),dark,0)
-    trs_plate('EI front badge',(.148,-.0005,.037),.052,.048,badges['expansion'])
+    for i in range(32):box('EI front ventilation slot '+str(i),(-.125+i*.00565,.0007,.0776),(.0023,.001,.011),dark,0)
+    trs_plate('EI front badge',(.1466,-.0005,.0551),.0515,.0636,badges['expansion'])
     for side in (-1,1):
         box('EI side port surround',(side*.213,.137,.055),(.002,.045,.020),charcoal,.001)
         box('EI card edge connector',(side*.214,.137,.055),(.001,.035,.005),dark,0)

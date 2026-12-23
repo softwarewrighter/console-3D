@@ -431,25 +431,25 @@
       "mini disk drive assembly",
       "video monitor assembly"
      ],
-     "note": "camera solved from 36 photo points (key legends, keypad, case corners; rms 5.4 px): a long-lens crop, hence the large lens shift",
+     "note": "camera solved with the five other photos from landmarks on the step-053 model (scripts/landmark_fit/trs80, lens distortion held at 0): a long-lens crop, hence the large lens shift",
      "camera": {
       "exact": {
        "position": [
-        1.15521,
-        -1.74771,
-        1.22847
+        1.59816,
+        -2.3568,
+        1.84852
        ],
        "target": [
-        -0.85114,
-        -0.76488,
-        1.01902
+        0.8216,
+        -1.81743,
+        1.52289
        ],
        "up": [
-        0.02775,
-        0.26221,
-        0.96461
+        -0.1444,
+        0.35072,
+        0.92528
        ],
-       "fov_vertical_deg": 10.6075,
+       "fov_vertical_deg": 5.8818,
        "shift": [
         1.94416,
         -1.41066
@@ -468,15 +468,30 @@
      ],
      "crop_subject": "keypad Model I with expansion interface and drives, without the cassette file box",
      "camera": {
-      "azimuth": 0,
-      "elevation": 12,
-      "lens": 50,
-      "fill": 1.38,
-      "at": [
-       0.5,
-       0.57
-      ]
-     }
+      "exact": {
+       "position": [
+        0.07662,
+        -1.98646,
+        0.54417
+       ],
+       "target": [
+        -0.00908,
+        -1.00395,
+        0.37888
+       ],
+       "up": [
+        -0.00246,
+        0.16569,
+        0.98617
+       ],
+       "fov_vertical_deg": 14.2484,
+       "shift": [
+        0.0,
+        -0.0616
+       ]
+      }
+     },
+     "note": "camera solved from landmarks with the five other photos (scripts/landmark_fit/trs80), step-053 model"
     },
     {
      "id": "flominator",
@@ -498,15 +513,30 @@
       "expansion interface assembly"
      ],
      "camera": {
-      "azimuth": 0,
-      "elevation": 12,
-      "lens": 50,
-      "fill": 0.96,
-      "at": [
-       0.49,
-       0.52
-      ]
-     }
+      "exact": {
+       "position": [
+        0.1591,
+        -1.81534,
+        1.19587
+       ],
+       "target": [
+        0.08552,
+        -0.92741,
+        0.74181
+       ],
+       "up": [
+        0.006,
+        0.45568,
+        0.89012
+       ],
+       "fov_vertical_deg": 12.809,
+       "shift": [
+        0.01,
+        -0.02803
+       ]
+      }
+     },
+     "note": "camera solved from landmarks with the five other photos (scripts/landmark_fit/trs80), step-053 model"
     },
     {
      "id": "rama",
@@ -528,16 +558,30 @@
       "expansion interface assembly"
      ],
      "camera": {
-      "azimuth": 32,
-      "elevation": 14,
-      "lens": 50,
-      "fill": 0.95,
-      "at": [
-       0.5,
-       0.55
-      ]
+      "exact": {
+       "position": [
+        -1.03807,
+        -1.1128,
+        0.56202
+       ],
+       "target": [
+        -0.37498,
+        -0.41056,
+        0.30284
+       ],
+       "up": [
+        0.19351,
+        0.17365,
+        0.96561
+       ],
+       "fov_vertical_deg": 10.3026,
+       "shift": [
+        0.06579,
+        -0.2193
+       ]
+      }
      },
-     "note": "starting camera; to be solved from photo landmarks"
+     "note": "camera solved from 39 landmarks with the five other photos (scripts/landmark_fit/trs80), step-053 model; solved on the full photo, re-expressed for the crop"
     }
    ]
   },

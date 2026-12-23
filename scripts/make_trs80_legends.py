@@ -91,24 +91,24 @@ def legends():
 
 
 def badge_strip():
-    # Aspect of the 110 x 12 mm strip in trs80_scene.py.
-    W, H = 1100, 120
+    # Aspect of the 110 x 8 mm strip in trs80_scene.py (step 053 fit: about 7 mm deep).
+    W, H = 1100, 80
     im = Image.new('RGB', (W, H), (150, 152, 148))
     d = ImageDraw.Draw(im)
     silver = (205, 207, 200)
     black = (22, 23, 23)
     white = (236, 236, 226)
-    d.rectangle((0, 0, W - 1, H - 1), outline=(95, 97, 94), width=3)
+    d.rectangle((0, 0, W - 1, H - 1), outline=(95, 97, 94), width=2)
     # Left: the Radio Shack logo plate, black with a bright rim.
-    d.rectangle((8, 10, 352, H - 11), fill=black, outline=silver, width=7)
-    d.text((180, H / 2), 'Radio Shack', font=font(BOLD_ITALIC, 46), fill=white, anchor='mm')
+    d.rectangle((8, 6, 352, H - 7), fill=black, outline=silver, width=5)
+    d.text((180, H / 2), 'Radio Shack', font=font(BOLD_ITALIC, 36), fill=white, anchor='mm')
     # Middle: TRS-80, dark italic letters straight on the strip.
-    d.text((505, H / 2), 'TRS-80', font=font(BOLD_ITALIC, 56), fill=(40, 41, 40), anchor='mm')
+    d.text((505, H / 2), 'TRS-80', font=font(BOLD_ITALIC, 44), fill=(40, 41, 40), anchor='mm')
     # Right: MICROCOMPUTER / SYSTEM plate.
-    d.rectangle((668, 10, W - 9, H - 11), fill=black, outline=silver, width=7)
-    f = font(BOLD, 34)
-    d.text((W - 220, H / 2 - 20), 'MICROCOMPUTER', font=f, fill=white, anchor='mm')
-    d.text((W - 220, H / 2 + 20), 'SYSTEM', font=f, fill=white, anchor='mm')
+    d.rectangle((668, 6, W - 9, H - 7), fill=black, outline=silver, width=5)
+    f = font(BOLD, 24)
+    d.text((W - 220, H / 2 - 13), 'MICROCOMPUTER', font=f, fill=white, anchor='mm')
+    d.text((W - 220, H / 2 + 13), 'SYSTEM', font=f, fill=white, anchor='mm')
     im.quantize(colors=32).save(OUT / 'trs80-cpu-badge.png', optimize=True)
 
 
