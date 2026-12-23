@@ -1,0 +1,7 @@
+spot the differences
+saved: 20261222-194116
+model: 1130 (IBM 1130 computing system), glb sha256 cbbe83fe330c
+prior model: baseline 20261222, glb sha256 fd712aa35a47
+photo id: 1130/chm-2022 (1400 x 1050 px, sha256 c88a08a24907)
+circle: x 398, y 594, radius 173
+note: top half front is sloped white panel, full width, slight angle down (not flat) with cutout for black panel with keyboard).   Model does not slant front white or have back half flat gray
