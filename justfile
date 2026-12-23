@@ -68,6 +68,11 @@ view-serve: viewer
 spot-render *only:
     uv run scripts/spot_render.py {{only}}
 
+# Bob (Metal path tracer) renders of the spot views, below each comparison in the
+# app (spot-render runs this too; cached). ONLY: a model id or model/comparison.
+spot-bob *only:
+    uv run scripts/spot_bob.py {{only}}
+
 spot-test:
     cd spot && cargo test -p spot-core
 
@@ -81,6 +86,7 @@ spot-build:
 # licensed photos only, then the release build for that path.
 spot-publish:
     uv run scripts/spot_render.py --public none
+    uv run scripts/spot_bob.py --all
     cd spot/web && trunk build --release --public-url /console-3D/spot/ --dist ../../docs/spot
 
 # Build the vendored IBM 1130 model (external/s1130-3D, see its VENDORED.md)

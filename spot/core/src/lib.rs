@@ -109,6 +109,13 @@ pub struct Comparison {
     #[serde(default)]
     pub attribution: Option<Attribution>,
     pub view: View,
+    /// The same model and camera rendered by Bob (scripts/spot_bob.py), the
+    /// photo's size, when there is one for the current GLB.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bob: Option<String>,
+    /// How long Bob took to render it, milliseconds.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bob_ms: Option<f64>,
 }
 
 /// One step through the comparisons: model index and comparison index.
@@ -270,6 +277,8 @@ mod tests {
             credit: "test".into(),
             attribution: None,
             view: View { position: [0.0, 1.0, 2.0], target: [0.0; 3], up: [0.0, 1.0, 0.0], fov: 30.0, shift: [0.0; 2], hide: vec![] },
+            bob: None,
+            bob_ms: None,
         }
     }
 

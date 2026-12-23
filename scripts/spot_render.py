@@ -32,11 +32,17 @@ whose photo has no established license, for a published build.
 
 and, for matching the camera, work/spot/<model>-<comparison>-check.jpg: the
 photo, the render, and the two blended.
+
+Then scripts/spot_bob.py renders each view again with Bob (<comparison>-bob.jpg,
+cached, so unchanged views are skipped) and the manifest lists the Bob render of
+every view whose GLB and camera it still matches. SPOT_BOB=0 leaves Bob out; a
+Bob failure is reported and does not stop the run.
 """
 import argparse
 from datetime import datetime, timezone
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -171,6 +177,35 @@ def view(path, hide):
             'fov': cam['fov_vertical_deg'], 'shift': cam['shift'], 'hide': hide}
 
 
+def bob_renders(manifest):
+    """Bob renders of every listed view (scripts/spot_bob.py, which skips the unchanged ones)."""
+    if os.environ.get('SPOT_BOB', '1') == '0' or not manifest['models']:
+        return
+    with tempfile.TemporaryDirectory() as tmp:
+        listed = Path(tmp)/'manifest.json'
+        listed.write_text(json.dumps(manifest))
+        try:
+            run = subprocess.run(['uv', 'run', '--quiet', str(ROOT/'scripts/spot_bob.py'), '--no-manifest', '--manifest', str(listed)],
+                                 timeout=1800)
+            if run.returncode:
+                print(f'  Bob renders: exit {run.returncode} (continuing without the failed ones)')
+        except (OSError, subprocess.TimeoutExpired) as e:
+            print(f'  Bob renders skipped: {e}')
+
+
+def bob_fields(model, c):
+    """The view's Bob render (scripts/spot_bob.py) if it is of this GLB and camera, else nothing."""
+    folder = DATA/model['id']
+    side, jpg, cam = folder/f"{c['id']}-bob.json", folder/f"{c['id']}-bob.jpg", folder/f"{c['id']}-camera.json"
+    if not (side.is_file() and jpg.is_file() and cam.is_file()):
+        return {}
+    s = json.loads(side.read_text())
+    if s.get('glb_sha256') != model['glb_sha256'] or s.get('camera_sha256') != sha(cam)[:12] \
+            or s.get('size') != [c['width'], c['height']] or not s.get('aligned', True):
+        return {}
+    return {'bob': f"data/{model['id']}/{c['id']}-bob.jpg", 'bob_ms': s['ms']}
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--device', default='METAL')
@@ -224,12 +259,16 @@ def main():
         if not entry['comparisons']:
             continue
         manifest['models'].append(entry)
+    bob_renders(manifest)
     # Several agents may render at once: the manifest write and the prune
     # below run one at a time, and each run re-reads every model's files.
     import fcntl
     CHECK.mkdir(parents=True, exist_ok=True)
     lock = open(CHECK/'manifest.lock', 'w')
     fcntl.flock(lock, fcntl.LOCK_EX)
+    for m in manifest['models']:
+        for c in m['comparisons']:
+            c.update(bob_fields(m, c))
     (DATA/'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
     # Keep data/ to what the manifest uses: trunk copies the whole folder, so a
     # left-over photo from a dropped comparison would otherwise be published.
@@ -243,6 +282,9 @@ def main():
                 if f:
                     used.add(f[len('data/'):])
             used.add(c['photo'][len('data/'):].replace('-photo.jpg', '-camera.json'))
+            if c.get('bob'):
+                used.add(c['bob'][len('data/'):])
+                used.add(c['bob'][len('data/'):].replace('-bob.jpg', '-bob.json'))
     for f in sorted(DATA.rglob('*')):
         if f.is_file() and str(f.relative_to(DATA)) not in used:
             f.unlink()

@@ -47,3 +47,7 @@ footer a{color:inherit}
 .version.newer{background:#173d27;border-color:#2fa25f;color:#c9f5d9}
 .version.older{background:#3f3115;border-color:#c98a1d;color:#f7e2b8}
 .version.same{color:var(--muted)}
+/* The Bob render, below the comparison, in the same grid as the panels above. */
+.pair.bob{margin-top:16px}
+.pair.bob figcaption small{font-size:12px}
+.still img{pointer-events:none;user-select:none;-webkit-user-select:none}

@@ -398,6 +398,26 @@ fn App() -> Html {
                     </figure>
                 }
             </section>
+            // Below the comparison: the latest model path traced by Bob from the photo's
+            // camera (scripts/spot_bob.py), a still the size of the photo, in the same grid
+            // so it is as wide as the panels above. Absent when the view has none.
+            if let Some(bob) = &comparison.bob {
+                <section class={classes!("pair", "bob", comparison.before.is_some().then_some("three"))}>
+                    <figure>
+                        <figcaption>
+                            { "Bob render" }
+                            <small>{ " \u{00b7} Bob (Metal path tracer) render of the same model and camera" }
+                                { comparison.bob_ms.map(|ms| format!(" \u{00b7} {:.1} s", ms / 1000.0)).unwrap_or_default() }</small>
+                        </figcaption>
+                        <div class="still" style={fit(w, h)}>
+                            <img src={fresh(bob, &format!("{}-{}", model.glb_sha256, comparison.bob_ms.unwrap_or_default()))}
+                                width={w.to_string()} height={h.to_string()} draggable="false"
+                                alt={format!("Our model of the {}, rendered by Bob from the photo's camera", model.name)} />
+                            <svg viewBox={format!("0 0 {w} {h}")} preserveAspectRatio="none" aria-hidden="true">{ for ring(*circle) }</svg>
+                        </div>
+                    </figure>
+                </section>
+            }
         </main>
         { footer() }
         </>
