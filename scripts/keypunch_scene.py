@@ -234,17 +234,24 @@ def build_029():
     # desk): a shallow deck slanting toward the operator, then the steep
     # three-field switch panel, then a flat top.
     x0,x1=.075,.51;cx=(x0+x1)/2
-    deck0,deck1,panel1=Vector((0,-.375,.806)),Vector((0,-.215,.834)),Vector((0,-.185,.925))
+    deck0,deck1,panel1=Vector((0,-.375,.806)),Vector((0,-.215,.834)),Vector((0,-.185,.937))
     profile('029 keyboard pod body',x0,x1,[(-.38,.7825),(-.38,.80),(deck0.y,deck0.z),(deck1.y,deck1.z),(panel1.y,panel1.z),(-.13,panel1.z),(-.13,.7825)],podwhite,.003)
     dd=(deck1-deck0).normalized();dn=Vector((0,-dd.z,dd.y));deckangle=math.atan2(dd.z,dd.y)
     c=(deck0+deck1)/2+dn*.002
     o=kp_box('black keyboard surround',(cx,c.y,c.z),(x1-x0-.02,(deck1-deck0).length-.004,.004),black,.001);o.rotation_euler.x=deckangle
+    # Batch 02 (audit 20261223-1254, 029-001): the black deck runs down over the
+    # pod's front between the off-white side frames (waelder, cma-11, cma-13); no
+    # white front strip or crease there.
+    kp_box('black keyboard front lip',(cx,-.3805,(.7825+deck0.z)/2),(x1-x0-.02,.002,deck0.z-.7825),black,.0005)
     atlas=print_material('029 keycap legend atlas','029-keyboard-legends.png',True)
     c=deck0+dd*((deck1-deck0).length/2+.008)+dn*.004
     for i,k in enumerate(json.loads((ROOT/'models/029-keyboard.json').read_text())['keys']):
         kp_keycap(k,i,(cx,c.y,c.z),.000168,deckangle,atlas,keygray,blue,SX)
     pd=(panel1-deck1).normalized();pn=Vector((0,-pd.z,pd.y));panelangle=math.atan2(pd.z,pd.y)
-    pw,ph=x1-x0-.02,(panel1-deck1).length-.008
+    # Batch 02 retry (029-006/007): the steel panel reaches the pod's top front
+    # edge (lcm, waelder: no off-white strip above it) and the panel top is 7 mm
+    # higher (z .925 -> .937 here; lcm 10-17 mm, waelder 8 mm).
+    pw,ph=x1-x0-.02,(panel1-deck1).length-.002
     pc=(deck1+panel1)/2+pn*.0015
     pc_plate('029 operator switch panel',(cx,pc.y,pc.z),pw,ph,panelmat,panelangle)
     lever=(pn*.75+Vector((0,0,1))*.66).normalized()
@@ -263,7 +270,9 @@ def build_029():
     # Pod placement against the cabinet, from the same EXIF-camera landmark fit
     # with the cameras solved on the cabinet and desk and the pod kept on the desk
     # (its 8 corners in each view, 40.7 -> 15.2 px mean): 24 mm left, 16 mm back,
-    # 1.6% wider, 5% deeper, height above the desk x0.72 (top of the switch panel
-    # .818 -> .790 m). About its foot centre (x .205, y -.2275, the desk top).
+    # 1.6% wider, 5% deeper. Height above the desk x0.72 from the fit, raised to
+    # x0.818 in batch 02 (audit 029-002: the top rear edge 15 mm low in lcm, 8 mm
+    # in waelder; top .790 -> .800 m). About its foot centre (x .205, y -.2275,
+    # the desk top).
     c=Vector((.2047,-.2275,DESK_TOP))
-    reframe(PARTS[pod_start:pod_end],Matrix.Translation(c+Vector((-.024,.016,0)))@Matrix.Diagonal((1.016,1.05,.72,1))@Matrix.Translation(-c))
+    reframe(PARTS[pod_start:pod_end],Matrix.Translation(c+Vector((-.024,.016,0)))@Matrix.Diagonal((1.016,1.05,.818,1))@Matrix.Translation(-c))
