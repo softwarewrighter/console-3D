@@ -100,43 +100,73 @@ their upstream owners have their own hand-offs beside this file.
 
 ## IBM 029: the punched card node (2026-12-23)
 
-The IBM 029 GLB (`spot/web/data/029/ibm029.glb`, sha256 `6863b567d4e7...`) has
+The IBM 029 GLB (`spot/web/data/029/ibm029.glb`, sha256 `9d826046bcc8...`) has
 changed. The model is now at IBM/CHM size (0.91 m wide desk; it was 1.30 m).
 
-- The node **`static 029 punched card print`** is now one card: the card being
-  punched, lying in the card bed at the punch station. It is a single quad
-  (4 vertices, 2 triangles) with the material `029 punched card print`
-  (texture `textures/029-card.png`). No other part uses that material.
+- The node **`static 029 punched card print`** is the card in the transport, at
+  the punch station. It is one card and nothing else: a 0.18 mm thick box, 24
+  vertices, with the material `029 punched card print` (texture
+  `textures/029-card.png`). Translating the node moves the whole card.
 - **The card holder above the keyboard pod has been removed**, together with its
   card (the user said it is not standard: it appears in one photo only). It
   was not given another material. It is gone, and the pod's top is flat.
 
-### Card bounds (Blender coordinates: metres, Z up, front -Y, right +X)
+### Node, pivot and bounds
 
-    x 0.112 .. 0.299   (187 mm, one real card)
-    y 0.0409 .. 0.0907
-    z 0.802 .. 0.868   (82.6 mm along the inclined bed, 37 degrees from vertical)
+- **Pivot.** The node's origin is the centre line of column 1 on the card's
+  9-edge (bottom), on the printed face.
+  - glTF translation: (0.11838, 0.80203, -0.04091).
+  - Blender (Z up, front -Y): (0.11838, 0.04091, 0.80203).
+  - The node has no rotation or scale, and its parent is the identity.
+- **Bounds at rest** (column 1 under the punch), Blender coordinates:
+  x 0.112 .. 0.299, y 0.0409 .. 0.0907, z 0.802 .. 0.868. That is 187 mm wide
+  and 82.6 mm up the inclined card bed, 37 degrees from vertical. In glTF,
+  (x, y, z) is (x, z, -y).
 
-In glTF (Y up), (x, y, z) maps to (x, z, -y).
+### UVs (printed face, toward the operator)
 
-The card lies on the inclined card bed (normal (0, -0.88, 0.47) before the
-model's height scale, so it faces the operator and upward), 0.24 mm in front
-of the bed. A 0.18 mm cream card-stock body behind it is part of the node
-`static 029 cream card stock.001`.
+- **u** runs from 0 at the card's left edge (the column 1 end, at the punch) to
+  1 at the right edge (the column 80 end).
+- **v**, in Blender's convention, runs from 0 at the 9-edge to 1 at the 12-edge.
+  - Stored in glTF TEXCOORD_0 (top-left origin), the 12-edge is v = 0.
+  - So the image's top row (where the texture prints IBM 29 CARD PUNCH) lies
+    along the 12-edge with glTF's default flipY = false.
+- The card's thin edges and back sample a blank margin of the texture, at uv
+  (0.995, 0.012).
 
-### UV orientation
+### Motion extras (glTF `extras` on the node)
 
-| corner (Blender xyz) | uv | card |
-|---|---|---|
-| (0.112, 0.0409, 0.802) | (0, 0) | column 1, 9-edge (bottom) |
-| (0.299, 0.0409, 0.802) | (1, 0) | column 80, 9-edge |
-| (0.299, 0.0907, 0.868) | (1, 1) | column 80, 12-edge (top) |
-| (0.112, 0.0907, 0.868) | (0, 1) | column 1, 12-edge |
+| key | value |
+|---|---|
+| `punch_x_m` | 0.11838: glTF x of the punch line, where the current column is punched and printed |
+| `column_pitch_m` | 0.0022098 (0.087 in) |
+| `columns` | 80 |
+| `motion_axis` | [-1, 0, 0] in glTF: to the left, along the bed |
+| `start_offset_m` | 0, when column 1 is under the punch |
+| `column1_u` | 0.034034: column 1's centre is 0.251 in from the left edge of a 7.375 in card |
+| `column_step_u` | 0.011797 (0.087 / 7.375) |
+| `note` | "for column n (1-based), translate the node by (n-1)*column_pitch_m along motion_axis; ..." |
 
-- **u** runs from column 1 (u = 0, left, at the punch line) to column 80 (u = 1, right).
-- **v** runs from the 9-edge (v = 0) up the bed to the 12-edge (v = 1).
-- The texture's image top is the 12-edge, and it is printed IBM 29 CARD PUNCH there.
+The card moves; the punch stays still. Cards travel right to left: hopper,
+punch station, read station, stacker (FETOM S225-3358-4 Fig 1-2, GA24-3332-6
+p11). So at column n:
 
-Cards travel right to left, so column 1 is registered at the punch station, at
-x = 0.112. The columns still to be punched lie to its right, toward the feed.
-Source: FETOM S225-3358-4 Fig 1-2, GA24-3332-6 p11.
+- the column being punched is at u = column1_u + (n-1)*column_step_u, on the
+  punch line x = punch_x_m;
+- the holes and print already done (columns < n) lie to its left (smaller u),
+  and appear left of the punch;
+- the columns not yet punched lie to its right, toward the feed.
+
+### Worked example (glTF node translation x; y and z do not change)
+
+| column n | offset along motion_axis | node x | card spans (glTF x) | column n's u |
+|---|---|---|---|---|
+| 1 | 0 | 0.11838 | 0.1120 .. 0.2990 | 0.034034 |
+| 2 | 0.0022098 | 0.11617 | 0.1098 .. 0.2968 | 0.045831 |
+| 80 | 0.1745742 | -0.05619 | -0.0626 .. 0.1244 | 0.966 (= 0.034034 + 79 x 0.011797) |
+
+The whole travel stays inside the card bed opening, which runs from
+x -0.304 to 0.335. The punch station block (x 0.091 .. 0.140) stands in front
+of the card near the punch line, as on the machine. The read station casting
+(x -0.113 .. -0.070) is just beyond the card's left edge at column 80, about
+one card length from the punch.

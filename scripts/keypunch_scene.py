@@ -164,8 +164,18 @@ def build_029():
     # (s .07), lying on the bed (w -.06). One real card once reframed: CARD_W wide,
     # 82.6 mm along the reframed slope, 0.18 mm thick.
     sl=math.hypot(FACE_D.y,FACE_D.z*SZ);ch=.0826/sl;px=.16;w0=-.06
-    kp_fbox('punch station card stock',px,px+CARD_W,.07,.07+ch,w0,w0+.00019,paper,0)
-    c=FP(.07+ch/2,w0+.00024);pc_plate('029 punch station card',(px+CARD_W/2,c.y,c.z),CARD_W,ch,cardmat,FACE_A)
+    # One movable mesh, so the whole card can be translated along the bed for each
+    # column (sw-apl animates it). The printed face (toward the operator) runs
+    # u = 0 -> 1 from column 1 to 80 (left to right), v = 0 -> 1 from the 9-edge up
+    # the bed to the 12-edge. The thin edges sample a blank margin of the texture.
+    t=.00019;corners=[(px,.07),(px+CARD_W,.07),(px+CARD_W,.07+ch),(px,.07+ch)]
+    verts=[tuple(Vector((x,0,0))+FP(sv,w0+t)) for x,sv in corners]+[tuple(Vector((x,0,0))+FP(sv,w0)) for x,sv in corners]
+    faces=[(0,1,2,3),(7,6,5,4),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)]
+    card=mesh('029 punch station card',verts,faces,cardmat)
+    layer=card.data.uv_layers.new();uvs=[(0,0),(1,0),(1,1),(0,1)]
+    for poly in card.data.polygons:
+        front=sorted(card.data.loops[i].vertex_index for i in poly.loop_indices)==[0,1,2,3]
+        for i in poly.loop_indices:layer.data[i].uv=uvs[card.data.loops[i].vertex_index] if front else (.995,.012)
     eq_own(g,start)
 
     g=eq_group('029 program drum cover');start=len(PARTS)
@@ -275,4 +285,19 @@ def build_029():
     # in waelder; top .790 -> .800 m). About its foot centre (x .205, y -.2275,
     # the desk top).
     c=Vector((.2047,-.2275,DESK_TOP))
+    # The transport card's pivot: column 1's centre line on its 9-edge, on the
+    # printed face. IBM card: column 1 centred .251 in from the left edge,
+    # columns .087 in apart, 7.375 x 3.25 in (GA24-3332-6). Card motion data
+    # for sw-apl as glTF extras (glTF axes: x right, y up, z toward the front).
+    bpy.context.view_layer.update();W=card.matrix_world.copy()
+    c1=.251*.0254;pivot=Vector((px*SX+c1,0,0))+Vector((0,*[(Matrix.Translation((0,0,DESK_TOP-.7825*SZ))@Matrix.Diagonal((SX,1,SZ,1))@FP(.07,w0+t).to_4d()).to_3d()[i] for i in (1,2)]))
+    local=W.inverted()@pivot;card.data.transform(Matrix.Translation(-local));card.matrix_world=W@Matrix.Translation(local)
+    card['punch_x_m']=round(pivot.x,5)
+    card['column_pitch_m']=.0022098;card['columns']=80
+    card['motion_axis']=[-1.0,0.0,0.0];card['start_offset_m']=0.0
+    card['column1_u']=round(.251/7.375,6);card['column_step_u']=round(.087/7.375,6)
+    card['note']=('for column n (1-based), translate the node by (n-1)*column_pitch_m along motion_axis; holes/print for columns < n '
+                  'are drawn at u < column1_u+(n-1)*column_step_u and appear left of the punch. Node origin: column 1 centre on the '
+                  '9-edge, at punch_x_m when n = 1. Cards travel right to left (hopper, punch, read station, stacker); at n = 80 the '
+                  'card has moved 0.1746 m left and is still inside the card bed.')
     reframe(PARTS[pod_start:pod_end],Matrix.Translation(c+Vector((-.024,.016,0)))@Matrix.Diagonal((1.016,1.05,.818,1))@Matrix.Translation(-c))

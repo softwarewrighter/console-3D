@@ -11,8 +11,8 @@ MODEL = {
     # keyboard pod, x .075-.51: front foot, deck front, deck rear (switch panel foot), panel top, top rear
     'pod frontBL': (.075, -.38, .7825), 'pod frontBR': (.51, -.38, .7825),
     'pod deckRL': (.075, -.215, .834), 'pod deckRR': (.51, -.215, .834),
-    'pod panelTL': (.075, -.185, .925), 'pod panelTR': (.51, -.185, .925),
-    'pod topRL': (.075, -.13, .925), 'pod topRR': (.51, -.13, .925),
+    'pod panelTL': (.075, -.185, .937), 'pod panelTR': (.51, -.185, .937),
+    'pod topRL': (.075, -.13, .937), 'pod topRR': (.51, -.13, .937),
     # desk top corners (z .7825)
     'desk topFR': (.65, -.38, .7825), 'desk topBR': (.65, .38, .7825),
 }
@@ -24,8 +24,8 @@ def _reframe(n, p):
     return (x * SX, y, z * DESK_TOP / .7825 if n.startswith('desk') else DESK_TOP + SZ * (z - .7825))
 MODEL = {n: _reframe(n, p) for n, p in MODEL.items()}
 # keypunch_scene.py pod placement (after REFRAME): about (.2047, -.2275, desk top), scale
-# (1.016, 1.05, .72), then 24 mm left and 16 mm back.
+# (1.016, 1.05, .818), then 24 mm left and 16 mm back.
 def _pod(p):
     c = (.2047, -.2275, DESK_TOP)
-    return tuple(c[i] + (p[i] - c[i]) * k + d for i, (k, d) in enumerate(zip((1.016, 1.05, .72), (-.024, .016, 0))))
+    return tuple(c[i] + (p[i] - c[i]) * k + d for i, (k, d) in enumerate(zip((1.016, 1.05, .818), (-.024, .016, 0))))
 MODEL = {n: (_pod(p) if n.startswith('pod') else p) for n, p in MODEL.items()}
