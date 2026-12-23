@@ -1,0 +1,7 @@
+spot the differences
+saved: 20261223-095137
+model: 2741 (IBM 2741 APL terminal), glb sha256 a30bac680e46
+prior model: baseline 20261222, glb sha256 bc86ee8e2951
+photo id: 2741/front (1400 x 1050 px, sha256 b80c54a28892)
+circle: x 139, y 431, radius 272
+note: note that cover edge goes from the knob to the position indicator at the bottom of the cover (above top row of keys).   Note that the photo shows a taller unit, model is too short.  Try to find actual plans and dimensions
