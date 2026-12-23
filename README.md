@@ -311,13 +311,13 @@ engines now sit beside it:
    driven by a short declarative pipe language
    (`box(...) | bevel(...) | cut(...)`). It builds watertight solids in
    milliseconds. It was explored in
-   [try-forma](https://github.com/softwarewrighter/try-sculta), now
-   try-sculta.
+   [try-3D-modelling-engines](https://github.com/softwarewrighter/try-3D-modelling-engines)
+   (first named try-forma, then try-sculta).
 3. **[Sculta](https://github.com/wrong-nebula/sculta)**: Forma renamed
    (2026-12-15), with `Sculta-Pipe` and `*.sculta` scripts. The models in
-   [try-sculta](https://github.com/softwarewrighter/try-sculta)
-   ([live](https://softwarewrighter.github.io/try-sculta/)) build unchanged
-   after the rename.
+   [try-3D-modelling-engines](https://github.com/softwarewrighter/try-3D-modelling-engines)
+   ([live](https://softwarewrighter.github.io/try-3D-modelling-engines/))
+   build unchanged after the rename.
 4. **[Bob](https://github.com/Bndrwe/bob)**: a Sculta-Pipe compatible modeling,
    lighting and rendering engine with a path tracer. Its
    [macOS build](https://github.com/Bndrwe/bob/tree/main/tools/metal) runs on
