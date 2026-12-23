@@ -1,0 +1,1 @@
+Rear: peak, 5 mm drop, 10.5 mm flat, back face (limited by 85 mm height). sha256 896d7daf485b.

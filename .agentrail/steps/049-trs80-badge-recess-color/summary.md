@@ -1,0 +1,1 @@
+Badge on the black recess; measured case colour. sha256 896d7daf485b.
