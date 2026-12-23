@@ -12,6 +12,15 @@ def pc_plate(name,loc,w,h,material,angle=math.pi/2):
     rotation=Matrix.Rotation(angle,4,'X')
     return decal(name,[Vector(loc)+rotation@Vector((x,y,0)) for x,y in [(-w/2,-h/2),(w/2,-h/2),(w/2,h/2),(-w/2,h/2)]],material)
 
+def pc_text(name,body,loc,size,material,extrude=0,align='CENTER'):
+    # Like console_scene.text(), with an optional extrude so lettering stands proud.
+    data=bpy.data.curves.new(name,'FONT');data.body=body
+    if FONT:data.font=FONT
+    data.align_x=align;data.align_y='CENTER';data.size=size;data.extrude=extrude;data.resolution_u=4
+    o=bpy.data.objects.new(name,data);bpy.context.collection.objects.link(o);o.location=loc;o.rotation_euler=(math.pi/2,0,0);register(o,material)
+    bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o;bpy.ops.object.convert(target='MESH')
+    return o
+
 def pc_cable(name,points,radius,material):
     data=bpy.data.curves.new(name,'CURVE');data.dimensions='3D';data.resolution_u=10;data.bevel_depth=radius;data.bevel_resolution=1
     sp=data.splines.new('BEZIER');sp.bezier_points.add(len(points)-1)
@@ -127,15 +136,21 @@ def build_pcdual():
     face=mat('PC drive face deep black',(.0025,.003,.003),0,.62)
     face.node_tree.nodes.get('Principled BSDF').inputs['Specular IOR Level'].default_value=.18
     logo=mat('PC drive IBM logo gray',(.17,.18,.18),.05,.5)
+    label=mat('PC drive latch label paper',(.72,.71,.64),0,.6);labelink=mat('PC drive latch label ink',(.02,.02,.02),0,.6)
     for drive,x in enumerate((-.014,.143)):
         d=str(drive)
         box('full height disk drive '+d,(x,-.206,.082),(.152,.014,.092),face,.001)
-        text('disk IBM logo '+d,'IBM',(x-.0655,-.2134,.1140),.0105,logo,align='LEFT')
+        # Step 039: the logo is embossed, standing about 1 mm proud of the face.
+        pc_text('disk IBM logo '+d,'IBM',(x-.0655,-.2135,.1140),.0105,logo,.0005,'LEFT')
         box('disk slot lip '+d,(x,-.2138,.0880),(.140,.002,.0075),lip,.0005)
         box('disk horizontal insertion slot '+d,(x,-.2150,.0880),(.132,.001,.0022),black,0)
         for sx in (-1,1):box('disk slot white guide '+d,(x+sx*.0255,-.2152,.0882),(.0032,.001,.0032),WHITE,0)
         box('disk door latch head '+d,(x,-.2185,.1063),(.040,.011,.027),face,.0015)
         box('disk door latch flap '+d,(x,-.2165,.0745),(.037,.007,.037),gloss,.001)
+        # Step 039: the rijcke photo shows a small white MADE IN SINGAPORE
+        # label on each latch flap, just below the raised head.
+        box('disk latch label '+d,(x,-.2201,.0770),(.030,.0006,.013),label,0)
+        for line,z in (('MADE IN',.0800),('SINGAPORE',.0744)):pc_text('disk latch label text '+d,line,(x,-.2205,z),.0042,labelink)
         cyl('disk activity LED '+d,(x-.0426,-.2135,.0636),.0018,.002,RED,(0,-1,0),12)
     for x in (-.212,.212):
         for y in (-.165,.165):box('system rubber foot',(x,y,.005),(.038,.040,.010),RUBBER,.002)
@@ -149,7 +164,10 @@ def build_pcdual():
     g=pc_group('detached PC keyboard');start=len(PARTS);cy=-.321
     profile('keyboard sloping case',-.245,.245,[(cy-.100,.009),(cy+.100,.009),(cy+.100,.062),(cy-.100,.026)],cream,.004)
     angle=math.radians(9)
-    o=box('keyboard recessed bed',(-.012,cy+.006,.043),(.457,.124,.005),black,.002);o.rotation_euler.x=angle
+    # Step 039: both photos show the Model F keys in a cream case with no black
+    # bed between them; the bed is a slightly shaded cream.
+    bed=mat('PC keyboard bed shaded cream',(.40,.385,.32),.02,.6)
+    o=box('keyboard recessed bed',(-.012,cy+.006,.043),(.457,.124,.005),bed,.002);o.rotation_euler.x=angle
     for i,k in enumerate(json.loads((ROOT/'models/pcdual-keyboard.json').read_text())['keys']):pc_key(k,i,atlas,keycream,keygray,cy)
     pc_plate('keyboard IBM badge',(-.211,cy+.082,.061),.027,.026,badge,0)
     pc_own(g,start)
