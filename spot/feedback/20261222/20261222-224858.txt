@@ -1,0 +1,7 @@
+spot the differences
+saved: 20261222-224858
+model: 1130 (IBM 1130 computing system), glb sha256 c63c232a31bc
+prior model: baseline 20261222, glb sha256 fd712aa35a47
+photo id: 1130/chm (1400 x 1050 px, sha256 fbadff232d2e)
+circle: x 142, y 510, radius 188
+note: in the photo the slanted top panel is not supported by a side panel.  The model shows a side panel.  Note the box under the printer extends down in the photo.
