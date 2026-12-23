@@ -20,6 +20,7 @@ The CC legal code each license names is kept in references/licensed/licenses/.
 Usage: licensed_photos.py [--offline]   (--offline reuses the recorded metadata)
 """
 import argparse
+import html
 from datetime import date
 import hashlib
 import json
@@ -65,6 +66,7 @@ PHOTOS = [
     # The later Model I with the numeric keypad and 5.25-inch drives (the one modelled, 2026-12-22).
     ('trs80-jueden', 'TRS-80 Model I with keypad and drives', 'TRS-80 Model 1 - Setup with drives.png', 'trs80'),
     ('trs80-davejones', 'TRS-80 Model I with keypad', 'Radio Shack Tandy TRS-80 Model I System.JPG', 'trs80'),
+    ('trs80-rama', 'TRS-80 Model I keyboard and expansion interface', 'Radioshack TRS80-IMG 7206.jpg', 'trs80'),
 ]
 # The index's archive holds "Radio_Shack_Tandy_TRS-80_Model_I_System.JPG" only as
 # a resized copy from esocop.org whose bytes match no Commons file; that copy is
@@ -86,10 +88,11 @@ AUTHORS = {'IBM PC 5150.jpg': 'Boffy b'}  # "I, Boffy b took this photo of my IB
 # Photos found by searching Wikimedia Commons rather than through the index.
 FOUND_VIA = {name: 'Wikimedia Commons search, 2026-12-22' for name in
              ('TRS-80 Model 1 - Setup with drives.png', 'Radio Shack Tandy TRS-80 Model I System.JPG')}
+FOUND_VIA['Radioshack TRS80-IMG 7206.jpg'] = 'Suggested by the repository owner, 2026-12-23'
 
 
-def text(html):
-    return re.sub(r'\s*\(talk\)', '', re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', html or ''))).strip()
+def text(markup):
+    return html.unescape(re.sub(r'\s*\(talk\)', '', re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', markup or ''))).strip())
 
 
 def commons(names):

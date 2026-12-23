@@ -507,6 +507,37 @@
        0.52
       ]
      }
+    },
+    {
+     "id": "rama",
+     "source": "trs80-rama",
+     "crop": [
+      0.17,
+      0.53,
+      0.93,
+      0.97
+     ],
+     "crop_subject": "expansion interface and keypad keyboard, the end profile in view; the non-standard monitor above is left out",
+     "hide": [
+      "video monitor assembly",
+      "mini disk drive assembly",
+      "interconnect cables"
+     ],
+     "frame": [
+      "keyboard CPU assembly",
+      "expansion interface assembly"
+     ],
+     "camera": {
+      "azimuth": 32,
+      "elevation": 14,
+      "lens": 50,
+      "fill": 0.95,
+      "at": [
+       0.5,
+       0.55
+      ]
+     },
+     "note": "starting camera; to be solved from photo landmarks"
     }
    ]
   },
