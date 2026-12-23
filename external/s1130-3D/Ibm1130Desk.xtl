@@ -23,24 +23,36 @@ h:c_aster := { (name, at) z ->
 
 l:d_eskParts := { z ->
   # Tabletop Sections with cutout well for the keyboard console
-  # 1. Right hinged tabletop/service hatch (over the disk & electronics pedestal),
-  # its top level with the left desk top (0.740) and resting on the pedestal walls
-  t := (("desk top right hinge", 0.402 0.368 0.7225, flat) bp:g_roup 0)
-  t := t c_at (("desk top right", 0.0 -0.368 0.0, 0.682 0.737 0.035, flat, co:desktopCream, 0.0) bp:b_ox 0)
-  t := t c_at (("desk top right front trim", 0.0 -0.737 0.0, 0.682 0.005 0.037, flat, co:deskEdgeTrim, 0.0) bp:b_ox 0)
-  t := t c_at (("desk top right edge trim", 0.342 -0.368 0.0, 0.005 0.737 0.037, flat, co:deskEdgeTrim, 0.0) bp:b_ox 0)
+  # The desk top is two parts, as both CHM photos show (measured by
+  # triangulating corners seen in both photos through their fitted cameras):
+  # a flat gray rear shelf, full width, y -0.03 to 0.368, top z 0.775, under
+  # the printer and display posts; and a white front panel, full width,
+  # sloping down 11 degrees toward the operator from its back edge (y -0.03,
+  # z 0.807) to its front edge (y -0.3725, z 0.740). The left part of the
+  # white panel, with the keyboard cutout, is in Ibm1130Keyboard.xtl.
+  # 1. Right part of the white front panel: the hinged service hatch, hinged
+  # at its back edge
+  t := (("desk top right hinge", 0.402 -0.030 0.8066, flat) bp:g_roup 0)
+  t := t c_at (("desk top right", 0.0 -0.1679 -0.0505, 0.682 0.3489 0.035, 11.0 0.0 0.0, co:desktopCream, 0.0) bp:b_ox 0)
+  t := t c_at (("desk top right front trim", 0.0 -0.345 -0.0831, 0.682 0.005 0.037, flat, co:deskEdgeTrim, 0.0) bp:b_ox 0)
+  t := t c_at (("desk top right edge trim", 0.342 -0.1679 -0.0505, 0.005 0.3489 0.037, 11.0 0.0 0.0, co:deskEdgeTrim, 0.0) bp:b_ox 0)
   t := t c_at bp:ungroup
   t := t c_at (("desk top right hinge", "open", "rotation", 0.0 1.0, 2 3 r_eshape 0.0 0.0 0.0  -88.0 0.0 0.0) bp:k_eys 0)
-  # 2. Left rear tabletop (under/behind console printer)
-  t := t c_at (("desk top left rear", -0.342 0.1815 0.7225, 0.802 0.373 0.035, flat, co:desktopCream, 0.0) bp:b_ox 0)
-  # 3. Left side tabletop margin
-  t := t c_at (("desk top left side", -0.706 -0.1865 0.7225, 0.074 0.363 0.035, flat, co:desktopCream, 0.0) bp:b_ox 0)
+  # 2. Flat gray rear shelf: left part (under the printer) and right part
+  t := t c_at (("desk top left rear", -0.3415 0.169 0.740, 0.805 0.398 0.070, flat, co:shelfGray, 0.0) bp:b_ox 0)
+  t := t c_at (("desk top right rear", 0.402 0.169 0.740, 0.682 0.398 0.070, flat, co:shelfGray, 0.0) bp:b_ox 0)
+  # 3. Side and divider fills under the sloping white panel (wedge gaps
+  # above the 0.705 tops of the side panels)
+  t := t c_at (("pedestal left side top fill", -0.736 -0.1879 0.7045, 0.014 0.3489 0.070, 11.0 0.0 0.0, co:charcoalCabinet, 0.0) bp:b_ox 0)
+  t := t c_at (("pedestal divider top fill", 0.055 -0.1879 0.7045, 0.014 0.3489 0.070, 11.0 0.0 0.0, co:charcoalCabinet, 0.0) bp:b_ox 0)
+  t := t c_at (("pedestal right side top fill", 0.736 -0.1879 0.7045, 0.014 0.3489 0.070, 11.0 0.0 0.0, co:charcoalCabinet, 0.0) bp:b_ox 0)
 
   # Desk perimeter trim
-  # (runs the whole left section's front edge, under the flush keyboard panel)
+  # (front: the whole left section's front edge, under the white panel's
+  # front; back and left: the gray shelf's edges)
   t := t c_at (("desk trim front left", -0.341 -0.370 0.7225, 0.806 0.005 0.037, flat, co:deskEdgeTrim, 0.0) bp:b_ox 0)
-  t := t c_at (("desk trim back", 0.0 0.370 0.7225, 1.490 0.005 0.037, flat, co:deskEdgeTrim, 0.0) bp:b_ox 0)
-  t := t c_at (("desk trim left", -0.744 0.0 0.7225, 0.005 0.739 0.037, flat, co:deskEdgeTrim, 0.0) bp:b_ox 0)
+  t := t c_at (("desk trim back", 0.0 0.370 0.741, 1.490 0.005 0.072, flat, co:deskEdgeTrim, 0.0) bp:b_ox 0)
+  t := t c_at (("desk trim left", -0.744 0.169 0.741, 0.005 0.398 0.072, flat, co:deskEdgeTrim, 0.0) bp:b_ox 0)
 
   # Kickplates (recessed base plinth)
   t := t c_at (("kickplate right", 0.405 0.0 0.045, 0.63 0.68 0.07, flat, co:charcoalCabinet, 0.0) bp:b_ox 0)

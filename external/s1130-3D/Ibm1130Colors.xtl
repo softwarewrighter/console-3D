@@ -86,6 +86,9 @@ l:buttonBlue := 0.10 0.32 0.75
 l:buttonGreen := 0.10 0.72 0.18
 l:buttonWhite := 0.88 0.88 0.86
 l:buttonAmber := 0.95 0.60 0.08
+## Flat gray rear shelf of the desk top (under the printer and display posts)
+l:shelfGray := 0.26 0.27 0.28
+
 ## Red-orange pushbutton (right cluster, CHM photos)
 l:buttonOrange := 0.90 0.32 0.12
 

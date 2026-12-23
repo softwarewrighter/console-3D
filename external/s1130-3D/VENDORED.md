@@ -9,7 +9,7 @@ Copied paths (from the commit, `git show f6301d7:<path>`):
 
 - COPYRIGHT
 - LICENSE
-- README.md (changed: flush panel, plain door, 437 parts)
+- README.md (changed: two-part desk top, plain door, 440 parts)
 - justfile (the source repository's recipes, for reference; not used here)
 - make-ibm1130.xtl (changed: viewer card text)
 - Ibm1130.xtl
@@ -45,6 +45,8 @@ geometry matched.
 
 ## Local changes
 
+Rounds are listed together; where the two-part desk top (the latest round) differs from an earlier item (the flat, level well; the 0.620 x 0.320 m panel; the hatch hinge at z 0.7225), the desk-top item and the diff below are what the files now hold.
+
 See the hand-off, sagas/spot-feedback-20261222/handoff/s1130-3D.md, for the
 full diff.
 
@@ -77,5 +79,14 @@ full diff.
 - Ibm1130DisplayPanel.xtl (sign): the IBM 1130 sign is a white plate with a
   black IBM block and dark 1130 lettering, standing on the top left of the
   display.
+- Desk top in two parts (spot notes 20261222-194013, -194116): a flat gray
+  rear shelf, full width, under the printer and display posts (top 0.775),
+  and a white full-width front panel sloping down 11 degrees toward the
+  operator, the dark keyboard panel (0.535 x 0.224 m, triangulated from
+  both photos) flush in its cutout ("keyboard well" group tilted 11
+  degrees, keys re-placed); the hinged right hatch is the right part of the
+  white panel, hinged at its back edge; tilted fills close the wedge gaps
+  under the slope; the printer stands on the shelf. Ibm1130Desk.xtl,
+  Ibm1130Keyboard.xtl, Ibm1130Colors.xtl (shelfGray), Ibm1130Printer.xtl.
 - README.md, make-ibm1130.xtl: describe the flush panel and the plain door
-  with its badge; 437 parts, 11,928 triangles.
+  with its badge; 440 parts, 11,964 triangles.
