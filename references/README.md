@@ -26,6 +26,16 @@ the 5471's 44 graphic keys and separate LOCK, SHIFT, RETURN, END, REQ, CANCEL,
 PROCEED, and REQUEST PENDING positions. Control spacing and case dimensions
 remain inferred. The reference GLBs are not measurement authorities.
 
+## Private references
+
+`private/<model>/` holds further photos found to iterate a model, whatever
+their license: web finds, manual figures, museum pages. The whole folder is
+ignored by git, so these photos are never committed, published or shown in
+the spot app; only photos in `licensed/` are. Each folder has a
+`sources.json` recording, for every file, the page it came from, the date it
+was fetched, any credit given, and what it shows. Renders compared against
+these photos stay in `work/`.
+
 ## Measurements
 
 - **1053 installation:** current body width 560 mm and depth 220 mm are provisional

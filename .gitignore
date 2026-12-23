@@ -38,3 +38,8 @@ __pycache__/
 /references/trs80-model-i.jpg
 /images/pcdual-three-way.jpg
 spot/web/rebuild.stamp
+
+# Private reference photos (any license or none): used locally to iterate the
+# models, never committed or published. Each model's folder keeps a
+# sources.json with the page each photo came from. See references/README.md.
+/references/private/
