@@ -29,8 +29,62 @@ refreshed at the end of the saga; `docs/live/models.json` and
    `object.visible = false` for such nodes after loading, and show it when
    sw-apl prints to the 2741. console-3D's viewers do exactly this.
 
+   **Where to print on it (step 057, "prints on the holes in the margin").**
+   The sheet is now a real continuous form with pin-feed strips, placed so
+   column 1 lies just right of the left strip. Don't start text at the
+   sheet's left edge: **start text at `column1_u`; the pin strips are
+   `u < u0` and `u > u1`** (`print_area_uv = [u0, v0, u1, v1]`).
+
+   - Size: 14 7/8 in (377.8 mm) wide, the widest standard form that fits.
+     The 2741 takes forms up to 15 1/2 in with a 13 in writing line
+     (A27-3002-0 p6, GA24-3415 p9). But a 15 1/2 in form with its left strip
+     just left of column 1 would end at x +0.212 m, past the platen end
+     (+0.200) and the carriage opening (+0.196). Pin strips are 1/2 in each
+     side; 13 7/8 in lies between them, enough for the 13 in line.
+   - Position (Blender metres, X right, Y back, Z up; glTF X, Z, -Y): x from
+     -0.1820 to +0.1958. The left strip ends at x -0.1693, 2.9 mm left of
+     column 1's character cell. Column 1 is the position scale's 0, struck by
+     the type element with the carrier at `mechanism.json` `left_x_m` =
+     -0.1651. Column 131 (scale 130) is at +0.1651, inside the right strip
+     (from +0.1831). The sheet wraps the platen front from 50 deg below the
+     strike line and rises back over the rear cover. Its lower edge is under
+     the platen at z 0.164, its top edge at z 0.270 (bounds in glTF:
+     x -0.182..0.196, y 0.164..0.270, z -0.153..-0.060).
+   - UVs (TEXCOORD_0): u runs across the sheet left to right, v up the sheet
+     in the feed direction (v = 0 at the lower edge under the platen, v = 1
+     at the top edge). A Three.js `CanvasTexture` with its default
+     `flipY = true` therefore draws an upright page: canvas top row = top of
+     the sheet. (TEXCOORD_1 is the baked-occlusion set; ignore it.)
+   - Node extras, read as `object.userData` after GLTFLoader:
+
+     | Key | Value | Meaning |
+     |---|---|---|
+     | `print_area_uv` | `[0.03361, 0.0, 0.96639, 1.0]` | `[u0, v0, u1, v1]`: the paper between the pin strips |
+     | `pin_strip_in` | `0.5` | width of each pin-feed strip |
+     | `form_width_in` | `14.875` | form width |
+     | `pitch_cpi` | `10` | characters per inch |
+     | `line_pitch_lpi` | `6` | lines per inch |
+     | `column1_u` | `0.04465` | centre of column 1 (scale 0, carrier at `left_x_m`) |
+     | `column_step_u` | `0.006723` | u per column (2.54 mm) |
+     | `columns` | `131` | scale 0..130 |
+     | `print_line_v` | `0.12029` | v of the current print line (the strike line on the platen front) |
+     | `line_step_v` | `0.028092` | v per line (1/6 in); earlier lines sit at `print_line_v + k * line_step_v` |
+     | `sheet_length_m` | `0.1507` | length of the sheet along v |
+     | `uv_note` | text | the same rules in one sentence |
+     | `hidden` | `true` | unchanged: hide on load, show when printing |
+
+   - Placing character c (1-based) on line k back from the current one:
+     `u = column1_u + (c - 1) * column_step_u`,
+     `v = print_line_v + k * line_step_v`. A glyph cell is `column_step_u`
+     wide and `line_step_v` tall.
+   - Checked with a test render: a texture with pin holes in the strips and a
+     column-1 marker puts the marker under the type element with the carrier
+     at column 1 (`work/ibm2741/sheet-test-20261223/`, not committed).
+
 3. **Shapes changed** (names of interactive parts were kept wherever the
-   part survived): the 2741 is wider (0.640 m) with a new front face; the 1053
+   part survived): the 2741 is at true scale since step 056 (body 0.500 m
+   wide, 0.375 m deep, cover top 0.1905 m; it was 0.640 m wide and 0.11 m
+   high), with the platen axis at x-span 0.40 m, y 0.078, z 0.178 (Blender); the 1053
    has labelled TAB/SPACE/RETURN keys (now left to right in that order) and a
    new tab set/clear button; the 3279 front is 0.528 x 0.370 m with a new
    stand and keyboard case; the TRS-80 is the later Model I with the numeric

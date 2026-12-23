@@ -455,13 +455,53 @@ def build_2741(width, depth):
     for side in (-1, 1):  # rear-lid control slots (multiple-copy and line-space levers)
         box(f'2741 top control slot {side}',(side*.20,.188,TZ-.0010),(.009,.026,.001),BLACK,.001)
         box(f'2741 top control lever {side}',(side*.20,.189,TZ+.003),(.004,.013,.008),CHROME,.0006)
+    # Loaded continuous form for sw-apl to print on (step 057, "prints on the holes in the
+    # margin"). The 2741 takes forms up to 15 1/2 in with a 13 in writing line (A27-3002-0
+    # p6). Its left pin-feed strip (1/2 in) must lie left of column 1 (scale 0, carrier at
+    # mechanism.json left_x_m), the first character just right of the holes; a 15 1/2 in
+    # form placed so would end at x +.212, past the platen (+.200) and the carriage opening
+    # (+.196). So the sheet is the widest standard form that fits: 14 7/8 in (377.8 mm).
+    # Its cross-section wraps the platen front from 50 deg below the strike line, leaves the
+    # platen at 70 deg and rises back over the rear cover. UVs: u across left to right,
+    # v up the sheet in the feed direction; extras give sw-apl the printable area.
     paper=mat('loaded cream paper',(.82,.81,.74),0,.85)
+    IN,PITCH,LINE=.0254,.00254,.0254/6
+    FORM,STRIP=14.875*IN,.5*IN
+    COL1=-130*PITCH/2                          # mechanism.json left_x_m: column 1 strike point
+    XL=COL1-PITCH/2-.0029-STRIP                # 2.9 mm of paper between the holes and column 1's cell
+    XR=XL+FORM
+    PR=.0185                                   # paper radius on the 18 mm platen
+    section=[(PY-PR*math.cos(math.radians(a)),PLZ+PR*math.sin(math.radians(a))) for a in range(-50,71,10)]
+    for i in range(1,9):                       # tangent off the platen, steepening to 60 deg
+        a=math.radians(20+5*i);y,z=section[-1]
+        section.append((y+.014*math.cos(a),z+.014*math.sin(a)))
+    arc=[0.]
+    for (y0,z0),(y1,z1) in zip(section,section[1:]):arc.append(arc[-1]+math.hypot(y1-y0,z1-z0))
+    L=arc[-1]
     verts=[]
-    for i in range(9):
-        t=i/8;y=PY-.006+.061*t+.004*math.sin(math.pi*t);z=PLZ+.008+.108*t
-        verts.extend([(-.17,y,z),(.17,y,z)])
-    sheet=mesh('2741 loaded paper sheet',verts,[(i*2,i*2+1,i*2+3,i*2+2) for i in range(8)],paper)
+    for y,z in section:verts.extend([(XL,y,z),(XR,y,z)])
+    n=len(section)
+    sheet=mesh('2741 loaded paper sheet',verts,[(i*2,i*2+1,i*2+3,i*2+2) for i in range(n-1)],paper)
+    uv=sheet.data.uv_layers.new(name='UVMap')
+    for poly in sheet.data.polygons:
+        for li in poly.loop_indices:
+            vi=sheet.data.loops[li].vertex_index
+            uv.data[li].uv=(vi%2,1-arc[vi//2]/L)  # glTF stores 1-v: exported v = arc/L, up the sheet
     solid=sheet.modifiers.new('paper thickness','SOLIDIFY');solid.thickness=.00018
+    strike=arc[5]+PR*math.asin(.002/PR)  # arc[5] is the platen front; the element centre is 2 mm above the axis
+    u=lambda x:(x-XL)/FORM
+    sheet['print_area_uv']=[round(u(XL+STRIP),5),0.0,round(u(XR-STRIP),5),1.0]
+    sheet['pin_strip_in']=.5
+    sheet['form_width_in']=14.875
+    sheet['pitch_cpi']=10
+    sheet['line_pitch_lpi']=6
+    sheet['column1_u']=round(u(COL1),5)
+    sheet['column_step_u']=round(PITCH/FORM,6)
+    sheet['columns']=131
+    sheet['print_line_v']=round(strike/L,5)
+    sheet['line_step_v']=round(LINE/L,6)
+    sheet['sheet_length_m']=round(L,5)
+    sheet['uv_note']='u to the right, v up the sheet (feed direction), as stored in TEXCOORD_0 (v=0 at the lower edge of the sheet, under the platen; v=1 at its top edge); a Three.js CanvasTexture with its default flipY=true draws upright. Column c (1-based) is centred at column1_u+(c-1)*column_step_u; the current print line is at print_line_v, earlier lines at +k*line_step_v. Pin-feed strips: u < print_area_uv[0] and u > print_area_uv[2].'
     # Spot-the-differences feedback 2026-12-22 ("remove paper"): the photo shows
     # the bare platen. The sheet stays a named node for viewers that print on
     # it (sw-apl) but is hidden by default: glTF extras {"hidden": true}, which
