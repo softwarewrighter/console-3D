@@ -52,7 +52,7 @@ def trs_key(name,x,y,z,width,legend,atlas,ivory=False):
 
 def build_trs80():
     # Warm champagne brushed silver, as in binarysequence, jueden and davejones.
-    silver=mat('TRS-80 silver painted ABS',(.43,.395,.33),.52,.34)
+    silver=mat('TRS-80 silver painted ABS',(.62,.56,.43),.85,.26)
     edge_silver=mat('TRS-80 bright trim',(.57,.59,.60),.7,.25)
     charcoal=mat('TRS-80 textured charcoal',(.018,.021,.022),.07,.52)
     mat('TRS-80 black keycaps',(.012,.014,.016),.03,.36)
@@ -70,11 +70,13 @@ def build_trs80():
     # side it is two parts: a lower body that is a rectangle with rounded
     # corners (the bullnose front and a rounded rear), with the shell seam in
     # it; and above it a slanted top rising toward the rear, ending in a raised
-    # lip at the back, its rear face (the vent grille) set in front of the
-    # body's rounded rear corner. The recessed well has rounded corners.
+    # lip at the back whose rear face (the vent grille) is flush with the
+    # body's rear; its front rim is tangent to the body's rounded nose, so the
+    # two read as one curve. The recessed well has rounded corners.
     f=cy-.1025;angle=math.radians(10);R=f+.205
     def deck(y):return .036+(y-f)*math.tan(angle)
-    def top(y):return .058+(y-f-.016)*(.016/.156)
+    slope=.114;theta=math.atan(slope);ty=f+.014-.014*math.sin(theta);tz=.042+.014*math.cos(theta)
+    def top(y):return tz+(y-ty)*slope
     def arc(cy_,cz,r,a0,a1,n=4):return [(cy_+r*math.cos(math.radians(a0+(a1-a0)*i/n)),cz+r*math.sin(math.radians(a0+(a1-a0)*i/n))) for i in range(n+1)]
     def loft(name,sections,material,bevel):
         m=len(sections[0][1]);verts=[(x,y,z) for x,prof in sections for y,z in prof];k=len(sections)
@@ -93,9 +95,12 @@ def build_trs80():
     # recalculate outward; no bevel, so the joins are invisible coplanar faces.
     for x0,x1,prof in [(-.212,-wx,body_out),(-wx,wx,body_mid),(wx,.212,body_out)]:profile('CPU silver lower body',x0,x1,prof,silver,0)
     # Slanted top with the rear lip; the well cut through its middle.
-    lip=[(f+.016,.030),(f+.193,.030),(f+.193,.080),(f+.191,.085),(f+.184,.085),(f+.172,top(f+.172))]
-    top_out=lip+[(wy1,top(wy1)),(wy1-.0005,top(wy1-.0005)),(wy0+.0005,top(wy0+.0005)),(wy0,top(wy0)),(f+.016,top(f+.016))]
-    top_mid=lip+[(wy1,top(wy1)),(wy1,deck(wy1)-.003),(wy0,deck(wy0)-.003),(wy0,top(wy0)),(f+.016,top(f+.016))]
+    # Its front edge is tangent to the body's nose (no ledge); its rear face is
+    # flush with the body's rear (IMG_7201), meeting it edge to edge at z .045.
+    fy0,fy1=f+.176,f+.190
+    lip=[(ty,.030),(R,.045),(R,.0815),(R-.0015,.0845),(R-.004,.085),(fy1,.085),(fy0,top(fy0))]
+    top_out=lip+[(wy1,top(wy1)),(wy1-.0005,top(wy1-.0005)),(wy0+.0005,top(wy0+.0005)),(wy0,top(wy0)),(ty,tz)]
+    top_mid=lip+[(wy1,top(wy1)),(wy1,deck(wy1)-.003),(wy0,deck(wy0)-.003),(wy0,top(wy0)),(ty,tz)]
     # Ends 0.5 mm inside the body's ends: no coincident faces for the AO bake.
     for x0,x1,prof in [(-.2115,-wx,top_out),(-wx,wx,top_mid),(wx,.2115,top_out)]:profile('CPU silver slanted top',x0,x1,prof,silver,0)
     # Dark seam round the lower body.
@@ -162,10 +167,10 @@ def build_trs80():
         trs_key(name,x,y,deck(y)+.008,k['width']*pitch-.002,k.get('cell'),atlas,k['ivory'])
     # Small Radio Shack | TRS-80 | MICROCOMPUTER SYSTEM strip on the sloped
     # facet up to the rear lip, behind the number row.
-    facet=math.atan2(.085-top(f+.172),.012);by=f+.178
-    trs_plate('CPU model badge',(.009,by,(top(f+.172)+.085)/2+.0006),.110,.012,badges['cpu'],(facet,0,0))
+    facet=math.atan2(.085-top(fy0),fy1-fy0);by=(fy0+fy1)/2
+    trs_plate('CPU model badge',(.009,by,(top(fy0)+.085)/2+.0006),.110,.012,badges['cpu'],(facet,0,0))
     cyl('CPU power LED',(.104,f+.060,deck(f+.060)+.0105),.0034,.002,RED,(0,-math.sin(angle),math.cos(angle)),24)
-    for i in range(38):box('CPU rear vent '+str(i),(-.1165+i*.0055,f+.1935,.068),(.0025,.0012,.018),dark,0)
+    for i in range(38):box('CPU rear vent '+str(i),(-.1165+i*.0055,R+.0002,.068),(.0025,.0012,.018),dark,0)
     for x in (-.18,.18):
         for y in (cy-.07,cy+.07):cyl('CPU rubber foot',(x,y,.006),.010,.010,RUBBER,(0,0,1),20)
     # DIN sockets on the back, observed in the museum object description.
