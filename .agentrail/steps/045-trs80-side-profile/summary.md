@@ -1,0 +1,1 @@
+Rounded-rect side body, slanted top with lip, rounded wells; sha256 be1754147450.
