@@ -1,22 +1,22 @@
 {
   "model": "trs80",
-  "generated_utc": "2026-12-23T05:49:04.854771+00:00",
+  "generated_utc": "2026-12-23T07:34:21.031557+00:00",
   "blender": "5.3.0",
   "mesh_count": 34,
-  "triangle_count": 15160,
+  "triangle_count": 15136,
   "draw_calls": 34,
-  "glb_bytes": 1453112,
+  "glb_bytes": 1450436,
   "dimensions_m": [
     0.6264999806880951,
     0.6641397178173065,
-    0.39399998635053635
+    0.3944999873638153
   ],
   "glb_round_trip": "mesh names and bounds passed",
   "dimension_status": "Keyboard 424 x 205 x 85 mm and monitor 400 x 310 x 280 mm constrained by Museums Victoria HT1839; photo-led expansion fascia and upright disk orientation, rear fittings inferred.",
   "ambient_occlusion": {
     "image": "trs80-ao.jpg",
     "size_px": 1024,
-    "jpeg_bytes": 283222,
+    "jpeg_bytes": 281729,
     "samples": 512,
     "distance_m": 0.0697,
     "uv_map": "ambient occlusion",
@@ -35,6 +35,6 @@
     "hidden_while_baking": [],
     "clear_faces_removed_while_baking": [],
     "uv_packing": "smart_project margin (pack_islands left islands outside the image)",
-    "uv_coverage": 0.488
+    "uv_coverage": 0.484
   }
 }

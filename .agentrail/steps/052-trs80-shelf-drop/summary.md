@@ -1,0 +1,1 @@
+Full drop to the body top, 14 mm shelf; warm tint. sha256 e58eb0480f77.
