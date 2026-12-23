@@ -49,18 +49,20 @@ l:d_isplayParts := { z ->
   # Dark Charcoal Recessed Faceplate
   t := t c_at (("display faceplate", 0.0 -0.055 0.0, 0.700 0.006 0.190, flat, co:faceplateCharcoal, 0.0) bp:b_ox 0)
 
-  ### Nameplate Badge on Top of Enclosure
-  # Two silver standoffs
-  t := t c_at (("badge standoff left", -0.160 0.0 0.115, 0.004 0.004 0.020, flat, co:chromeSilver, 0.0) bp:c_ylinder 0)
-  t := t c_at (("badge standoff right", 0.100 0.0 0.115, 0.004 0.004 0.020, flat, co:chromeSilver, 0.0) bp:c_ylinder 0)
-  # Badge bar
-  t := t c_at (("badge bar", -0.030 0.0 0.130, 0.380 0.010 0.032, flat, co:faceplateCharcoal, 0.0) bp:b_ox 0)
-  # Left IBM block
-  t := t c_at (("badge ibm background", -0.165 -0.006 0.130, 0.090 0.004 0.028, flat, co:faceplateCharcoal, 0.0) bp:b_ox 0)
-  t := t c_at (("badge ibm letters", -0.165 -0.009 0.130, 0.075 0.002 0.022, flat, co:panelOffWhite, 0.0) bp:b_ox 0)
-  # Right "1130 Computing System" plate
-  t := t c_at (("badge 1130 plate", 0.040 -0.006 0.130, 0.260 0.004 0.028, flat, co:brushedAluminum, 0.0) bp:b_ox 0)
-  t := t c_at (("badge 1130 text", 0.040 -0.009 0.130, 0.240 0.002 0.020, flat, co:faceplateCharcoal, 0.0) bp:b_ox 0)
+  ### Nameplate Sign on Top of Enclosure
+  # As in the CHM photos: a white plate standing on the top LEFT of the
+  # display (x -0.234 to 0.066), a black IBM block with white letters at its
+  # left end, then black "1130 Computing System" lettering on white.
+  t := t c_at (("badge standoff left", -0.200 0.0 0.107, 0.004 0.004 0.004, flat, co:chromeSilver, 0.0) bp:c_ylinder 0)
+  t := t c_at (("badge standoff right", 0.030 0.0 0.107, 0.004 0.004 0.004, flat, co:chromeSilver, 0.0) bp:c_ylinder 0)
+  # White sign plate
+  t := t c_at (("badge bar", -0.084 0.0 0.129, 0.300 0.008 0.040, flat, co:tickWhite, 0.0) bp:b_ox 0)
+  # Left IBM block: white letters on black
+  t := t c_at (("badge ibm background", -0.197 -0.005 0.129, 0.070 0.003 0.036, flat, co:epoBezel, 0.0) bp:b_ox 0)
+  t := t c_at (("badge ibm letters", -0.197 -0.007 0.129, 0.052 0.001 0.020, flat, co:tickWhite, 0.0) bp:b_ox 0)
+  # "1130 Computing System": black lettering on the white plate
+  t := t c_at (("badge 1130 plate", -0.047 -0.005 0.129, 0.222 0.003 0.036, flat, co:tickWhite, 0.0) bp:b_ox 0)
+  t := t c_at (("badge 1130 text", -0.065 -0.007 0.129, 0.130 0.001 0.024, flat, co:nibbleDark, 0.0) bp:b_ox 0)
 
   ### Controls on Faceplate
   # 1. Emergency Power Off (EPO) on the left

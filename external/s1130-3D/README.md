@@ -38,15 +38,15 @@ Every component is grouped and named for easy programmatic access:
   - Tabletop in warm formica **cream laminate** with dark edge banding and a cutout in which the keyboard panel sits flat and flush.
   - Left operator **knee-hole cavity** with recessed modesty panel and 4 industrial swivel caster wheels.
 - **Flush Console Keyboard Panel** (a dark panel set flat into the desk top, with a light margin around it):
-  - **Status Indicator Panel** (left): 8 illuminated indicator jewels (`ALARM`, `SPARE`, `DISK UNLOCK`, `DISK READY`, `RUN`, `PARITY CHECK`, `K.B. SELECT`, `FORMS CHECK`).
-  - **Data Input Keyboard** (center): 44 sculpted typewriter keycaps + space bar arranged in authentic IBM 029 / Selectric key layout with IBM slate blue alphas, light gray digits, and dark charcoal function keys.
-  - **Control Switch Panel** (right): 8 backlit rectangular pushbuttons (`POWER`, `CONSOLE KEYBOARD`, `PROGRAM START`, `IMM STOP`, `PROGRAM STOP`, `RESET`, `LOAD IAR`, `PROGRAM LOAD`).
+  - **Status Indicator Panel** (left): a 2 x 4 block of colored keys, gray, teal, maroon and olive as in the CHM photos (`ALARM`, `SPARE`, `DISK UNLOCK`, `DISK READY`, `RUN`, `PARITY CHECK`, `K.B. SELECT`, `FORMS CHECK`).
+  - **Data Input Keyboard** (center): 44 sculpted typewriter keycaps + space bar arranged in authentic IBM 029 / Selectric key layout with light gray keytops, blue function keys at both ends, and a blue space bar.
+  - **Control Switch Panel** (right): 8 rectangular pushbuttons in 2 columns, two raised white switches at the back, then green, red-orange, red and blue (`POWER`, `CONSOLE KEYBOARD`, `PROGRAM START`, `IMM STOP`, `PROGRAM STOP`, `RESET`, `LOAD IAR`, `PROGRAM LOAD`).
 - **Console Printer** (IBM Selectric / 1053 base):
   - Rubber platen cylinder, left/right platen twirler knobs, carriage guide rails, typeball carrier mechanism, and smoked transparent acrylic paper deflector / dust hood.
   - **16 Console Data Bit Switches** (bits 0 to 15) with individual chrome bat toggle levers along the front apron.
 - **Elevated Console Display Panel**:
   - Mounted above the printer on twin steel riser posts.
-  - **IBM 1130 Computing System** nameplate badge mounted on chrome standoffs.
+  - **IBM 1130 Computing System** nameplate: a white sign standing on the top left of the display, a black IBM block and black 1130 lettering.
   - Emergency Power Off (**EPO**) circular bezel with bright red pull switch on the left.
   - Fluted **Rotary Mode Switch** on the right with 7 indexed positions (`Int Run`, `Run`, `SI`, `Disp`, `Load`, `SS`, `SMC`).
   - **6 Register Rows** with alternating light and dark gray 4-bit nibble background bands and warm glowing incandescent amber indicator lamps (`IAR`, `SAR`, `SBR`, `AFR`, `ACC`, `EXT`).

@@ -15,8 +15,8 @@ flat := 0.0 0.0 0.0
 
 # (name, at, rgb, emit) kb:l_amp 0: a rectangular indicator light with bezel
 h:l_amp := { (name, at, rgb, emit) z ->
-  t := ((name c_at " bezel", at + 0.0 0.0 0.002, 0.038 0.024 0.012, flat, co:faceplateCharcoal, 0.0) bp:b_ox 0)
-  t c_at ((name c_at " jewel", at + 0.0 0.0 0.009, 0.032 0.018 0.006, flat, rgb, emit) bp:b_ox 0)
+  t := ((name c_at " bezel", at + 0.0 0.0 0.002, 0.034 0.030 0.012, flat, co:faceplateCharcoal, 0.0) bp:b_ox 0)
+  t c_at ((name c_at " jewel", at + 0.0 0.0 0.009, 0.030 0.026 0.006, flat, rgb, emit) bp:b_ox 0)
 }
 
 ### Keyboard Keycaps
@@ -49,86 +49,90 @@ l:k_eyboardParts := { z ->
   t := t c_at (("console trim border", -0.023 -0.005 -0.006, 0.720 0.360 0.035, flat, co:desktopCream, 0.0) bp:b_ox 0)
 
   ### 1. Left: Status Indicator Panel (2 columns x 4 rows)
-  # Column 1 (x = -0.285), Column 2 (x = -0.240)
-  # Rows from top to bottom (y = 0.070, 0.025, -0.020, -0.065)
-  t := t c_at (("status alarm", -0.285 0.070 0.012, co:lampRed, 3.5) h:l_amp 0)
-  t := t c_at (("status spare", -0.240 0.070 0.012, co:lampOff, 0.0) h:l_amp 0)
-  t := t c_at (("status disk unlock", -0.285 0.025 0.012, co:lampAmber, 0.0) h:l_amp 0)
-  t := t c_at (("status disk ready", -0.240 0.025 0.012, co:lampGreen, 3.5) h:l_amp 0)
-  t := t c_at (("status run", -0.285 -0.020 0.012, co:lampGreen, 3.5) h:l_amp 0)
-  t := t c_at (("status parity check", -0.240 -0.020 0.012, co:lampRed, 0.0) h:l_amp 0)
-  t := t c_at (("status kb select", -0.285 -0.065 0.012, co:lampWhite, 3.0) h:l_amp 0)
-  t := t c_at (("status forms check", -0.240 -0.065 0.012, co:lampAmber, 0.0) h:l_amp 0)
+  # Laid out from the CHM photos (panel corners mapped to the photo):
+  # columns x = -0.269, -0.231; rows y = 0.088, 0.040, -0.009, -0.057.
+  # Keytops back to front: gray gray / gray teal / teal maroon / gray olive.
+  t := t c_at (("status alarm", -0.269 0.088 0.012, co:keyGray, 0.0) h:l_amp 0)
+  t := t c_at (("status spare", -0.231 0.088 0.012, co:keyGray, 0.0) h:l_amp 0)
+  t := t c_at (("status disk unlock", -0.269 0.040 0.012, co:keyGray, 0.0) h:l_amp 0)
+  t := t c_at (("status disk ready", -0.231 0.040 0.012, co:keyTeal, 0.0) h:l_amp 0)
+  t := t c_at (("status run", -0.269 -0.009 0.012, co:keyTeal, 0.0) h:l_amp 0)
+  t := t c_at (("status parity check", -0.231 -0.009 0.012, co:keyMaroon, 0.0) h:l_amp 0)
+  t := t c_at (("status kb select", -0.269 -0.057 0.012, co:keyGray, 0.0) h:l_amp 0)
+  t := t c_at (("status forms check", -0.231 -0.057 0.012, co:keyOlive, 0.0) h:l_amp 0)
 
   ### 2. Center: Alphanumeric Keyboard Keys
+  # As in the CHM photos: light gray keytops, blue function keys at the
+  # block's left and right ends and a blue space bar, set toward the front.
   # Keys have width 0.020, depth 0.020, height 0.014
   ks := 0.020 0.020 0.014
 
   # Row 1 (top): REST KB, 8 punctuation/digits, INT REQ
-  t := t c_at (("key REST KB", -0.165 0.070 0.012, 0.028 0.020 0.014, co:keycapDark) h:k_ey 0)
-  t := t c_at (("key @", -0.132 0.070 0.012, ks, co:keycapGray) h:k_ey 0)
-  t := t c_at (("key %", -0.099 0.070 0.012, ks, co:keycapGray) h:k_ey 0)
-  t := t c_at (("key *", -0.066 0.070 0.012, ks, co:keycapGray) h:k_ey 0)
-  t := t c_at (("key <", -0.033 0.070 0.012, ks, co:keycapGray) h:k_ey 0)
-  t := t c_at (("key cent", 0.000 0.070 0.012, ks, co:keycapGray) h:k_ey 0)
-  t := t c_at (("key _", 0.033 0.070 0.012, ks, co:keycapGray) h:k_ey 0)
-  t := t c_at (("key =", 0.066 0.070 0.012, ks, co:keycapGray) h:k_ey 0)
-  t := t c_at (("key 0", 0.099 0.070 0.012, ks, co:keycapGray) h:k_ey 0)
-  t := t c_at (("key INT REQ", 0.138 0.070 0.012, 0.028 0.020 0.014, co:keycapDark) h:k_ey 0)
+  t := t c_at (("key REST KB", -0.165 -0.005 0.012, 0.028 0.020 0.014, co:buttonBlue) h:k_ey 0)
+  t := t c_at (("key @", -0.132 -0.005 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key %", -0.099 -0.005 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key *", -0.066 -0.005 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key <", -0.033 -0.005 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key cent", 0.000 -0.005 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key _", 0.033 -0.005 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key =", 0.066 -0.005 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key 0", 0.099 -0.005 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key INT REQ", 0.138 -0.005 0.012, 0.028 0.020 0.014, co:buttonBlue) h:k_ey 0)
 
   # Row 2: Q W E R T Y U I O P EOF
-  t := t c_at (("key Q", -0.145 0.038 0.012, ks, co:keycapBlue) h:k_ey 0)
-  t := t c_at (("key W", -0.116 0.038 0.012, ks, co:keycapBlue) h:k_ey 0)
-  t := t c_at (("key E", -0.087 0.038 0.012, ks, co:keycapBlue) h:k_ey 0)
-  t := t c_at (("key R", -0.058 0.038 0.012, ks, co:keycapBlue) h:k_ey 0)
-  t := t c_at (("key T", -0.029 0.038 0.012, ks, co:keycapBlue) h:k_ey 0)
-  t := t c_at (("key Y", 0.000 0.038 0.012, ks, co:keycapBlue) h:k_ey 0)
-  t := t c_at (("key U", 0.029 0.038 0.012, ks, co:keycapBlue) h:k_ey 0)
-  t := t c_at (("key I", 0.058 0.038 0.012, ks, co:keycapBlue) h:k_ey 0)
-  t := t c_at (("key O", 0.087 0.038 0.012, ks, co:keycapBlue) h:k_ey 0)
-  t := t c_at (("key P", 0.116 0.038 0.012, ks, co:keycapBlue) h:k_ey 0)
-  t := t c_at (("key EOF", 0.148 0.038 0.012, 0.026 0.020 0.014, co:keycapDark) h:k_ey 0)
+  t := t c_at (("key Q", -0.145 -0.037 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key W", -0.116 -0.037 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key E", -0.087 -0.037 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key R", -0.058 -0.037 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key T", -0.029 -0.037 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key Y", 0.000 -0.037 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key U", 0.029 -0.037 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key I", 0.058 -0.037 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key O", 0.087 -0.037 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key P", 0.116 -0.037 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key EOF", 0.148 -0.037 0.012, 0.026 0.020 0.014, co:buttonBlue) h:k_ey 0)
 
   # Row 3: A S D F G H J K L <- ERASE
-  t := t c_at (("key A", -0.140 0.006 0.012, ks, co:keycapBlue) h:k_ey 0)
-  t := t c_at (("key S", -0.111 0.006 0.012, ks, co:keycapBlue) h:k_ey 0)
-  t := t c_at (("key D", -0.082 0.006 0.012, ks, co:keycapBlue) h:k_ey 0)
-  t := t c_at (("key F", -0.053 0.006 0.012, ks, co:keycapBlue) h:k_ey 0)
-  t := t c_at (("key G", -0.024 0.006 0.012, ks, co:keycapBlue) h:k_ey 0)
-  t := t c_at (("key H", 0.005 0.006 0.012, ks, co:keycapBlue) h:k_ey 0)
-  t := t c_at (("key J", 0.034 0.006 0.012, ks, co:keycapBlue) h:k_ey 0)
-  t := t c_at (("key K", 0.063 0.006 0.012, ks, co:keycapBlue) h:k_ey 0)
-  t := t c_at (("key L", 0.092 0.006 0.012, ks, co:keycapBlue) h:k_ey 0)
-  t := t c_at (("key BACKSPACE", 0.121 0.006 0.012, ks, co:keycapDark) h:k_ey 0)
-  t := t c_at (("key ERASE", 0.152 0.006 0.012, 0.028 0.020 0.014, co:keycapDark) h:k_ey 0)
+  t := t c_at (("key A", -0.140 -0.069 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key S", -0.111 -0.069 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key D", -0.082 -0.069 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key F", -0.053 -0.069 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key G", -0.024 -0.069 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key H", 0.005 -0.069 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key J", 0.034 -0.069 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key K", 0.063 -0.069 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key L", 0.092 -0.069 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key BACKSPACE", 0.121 -0.069 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key ERASE", 0.152 -0.069 0.012, 0.028 0.020 0.014, co:buttonBlue) h:k_ey 0)
 
   # Row 4: NUM Z X C V B N M , . )
-  t := t c_at (("key NUM", -0.158 -0.026 0.012, 0.030 0.020 0.014, co:keycapDark) h:k_ey 0)
-  t := t c_at (("key Z", -0.128 -0.026 0.012, ks, co:keycapBlue) h:k_ey 0)
-  t := t c_at (("key X", -0.099 -0.026 0.012, ks, co:keycapBlue) h:k_ey 0)
-  t := t c_at (("key C", -0.070 -0.026 0.012, ks, co:keycapBlue) h:k_ey 0)
-  t := t c_at (("key V", -0.041 -0.026 0.012, ks, co:keycapBlue) h:k_ey 0)
-  t := t c_at (("key B", -0.012 -0.026 0.012, ks, co:keycapBlue) h:k_ey 0)
-  t := t c_at (("key N", 0.017 -0.026 0.012, ks, co:keycapBlue) h:k_ey 0)
-  t := t c_at (("key M", 0.046 -0.026 0.012, ks, co:keycapBlue) h:k_ey 0)
-  t := t c_at (("key comma", 0.075 -0.026 0.012, ks, co:keycapGray) h:k_ey 0)
-  t := t c_at (("key period", 0.104 -0.026 0.012, ks, co:keycapGray) h:k_ey 0)
-  t := t c_at (("key paren", 0.133 -0.026 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key NUM", -0.158 -0.101 0.012, 0.030 0.020 0.014, co:buttonBlue) h:k_ey 0)
+  t := t c_at (("key Z", -0.128 -0.101 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key X", -0.099 -0.101 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key C", -0.070 -0.101 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key V", -0.041 -0.101 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key B", -0.012 -0.101 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key N", 0.017 -0.101 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key M", 0.046 -0.101 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key comma", 0.075 -0.101 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key period", 0.104 -0.101 0.012, ks, co:keycapGray) h:k_ey 0)
+  t := t c_at (("key paren", 0.133 -0.101 0.012, ks, co:buttonBlue) h:k_ey 0)
 
   # Space Bar: Bottom row center
-  t := t c_at (("key spacebar", -0.005 -0.068 0.012, 0.230 0.024 0.014, co:keycapDark) h:k_ey 0)
+  t := t c_at (("key spacebar", -0.005 -0.138 0.012, 0.230 0.024 0.014, co:buttonBlue) h:k_ey 0)
 
   ### 3. Right: Control Switch Panel (2 columns x 4 rows)
-  # Column 1 (x = 0.220), Column 2 (x = 0.265)
-  # Rows match status lamps
-  t := t c_at (("switch power", 0.220 0.070 0.012, co:buttonGreen, 2.0) h:b_tn 0)
-  t := t c_at (("switch console kb", 0.265 0.070 0.012, co:buttonWhite, 0.0) h:b_tn 0)
-  t := t c_at (("switch prog start", 0.220 0.025 0.012, co:buttonBlue, 0.0) h:b_tn 0)
-  t := t c_at (("switch imm stop", 0.265 0.025 0.012, co:buttonRed, 0.0) h:b_tn 0)
-  t := t c_at (("switch prog stop", 0.220 -0.020 0.012, co:buttonRed, 0.0) h:b_tn 0)
-  t := t c_at (("switch reset", 0.265 -0.020 0.012, co:buttonWhite, 0.0) h:b_tn 0)
-  t := t c_at (("switch load iar", 0.220 -0.065 0.012, co:buttonBlue, 0.0) h:b_tn 0)
-  t := t c_at (("switch prog load", 0.265 -0.065 0.012, co:buttonBlue, 0.0) h:b_tn 0)
+  # From the CHM photos: back row two raised white switches, then green and
+  # red-orange, red and blue, blue and blue; columns x = 0.222, 0.263,
+  # rows y = 0.095, 0.044, -0.006, -0.058.
+  t := t c_at (("switch power", 0.222 0.095 0.016, co:buttonWhite, 0.0) h:b_tn 0)
+  t := t c_at (("switch console kb", 0.263 0.095 0.016, co:buttonWhite, 0.0) h:b_tn 0)
+  t := t c_at (("switch prog start", 0.222 0.044 0.012, co:buttonGreen, 0.0) h:b_tn 0)
+  t := t c_at (("switch imm stop", 0.263 0.044 0.012, co:buttonOrange, 0.0) h:b_tn 0)
+  t := t c_at (("switch prog stop", 0.222 -0.006 0.012, co:buttonRed, 0.0) h:b_tn 0)
+  t := t c_at (("switch reset", 0.263 -0.006 0.012, co:buttonBlue, 0.0) h:b_tn 0)
+  t := t c_at (("switch load iar", 0.222 -0.058 0.012, co:buttonBlue, 0.0) h:b_tn 0)
+  t := t c_at (("switch prog load", 0.263 -0.058 0.012, co:buttonBlue, 0.0) h:b_tn 0)
 
   t c_at bp:ungroup
 }

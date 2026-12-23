@@ -13,7 +13,7 @@ Copied paths (from the commit, `git show f6301d7:<path>`):
 - justfile (the source repository's recipes, for reference; not used here)
 - make-ibm1130.xtl (changed: viewer card text)
 - Ibm1130.xtl
-- Ibm1130Colors.xtl
+- Ibm1130Colors.xtl (changed, see below)
 - Ibm1130Desk.xtl (changed, see below)
 - Ibm1130DiskDrive.xtl (changed, see below)
 - Ibm1130DisplayPanel.xtl (changed, see below)
@@ -69,5 +69,13 @@ full diff.
 - Ibm1130Desk.xtl (door): the louver grille and latch handle are removed;
   an IBM badge (four "door badge ..." parts) sits near the door's upper
   right, as in the CHM photo.
+- Ibm1130Keyboard.xtl (keys) and Ibm1130Colors.xtl: key layout and colors
+  from the CHM photos: a 2 x 4 left block of gray, teal, maroon and olive
+  keys; light gray typewriter keys with blue function keys and space bar,
+  7.5 cm further forward; a 2 x 4 right cluster of white, green,
+  red-orange, red and blue switches; five new colors.
+- Ibm1130DisplayPanel.xtl (sign): the IBM 1130 sign is a white plate with a
+  black IBM block and dark 1130 lettering, standing on the top left of the
+  display.
 - README.md, make-ibm1130.xtl: describe the flush panel and the plain door
   with its badge; 437 parts, 11,928 triangles.
