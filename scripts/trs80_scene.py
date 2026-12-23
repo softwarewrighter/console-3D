@@ -56,7 +56,16 @@ def build_trs80():
     # white-balanced on a neutral area, the render on its gray background.
     # Measured neutral (.534,.537,.492) moved a third of the way in hue toward
     # the unbalanced binarysequence photo, brightness kept (user, step 052).
-    silver=mat('TRS-80 silver painted ABS',(.570,.552,.441),.85,.26)
+    silver=mat('TRS-80 silver painted ABS',(.570,.552,.441),.85,.26)  # monitor only
+    # Keyboard and EI case, two-tone (step 054, user: "a mix of darker gray and
+    # silver accents"): sampled in rama IMG_7206, 7201 and 7205 against the
+    # white wall/table, the upper shells (top, wedge, upper end and front
+    # faces, EI top and risers) are a darker gray and the lower shells below
+    # the seam and the EI's left-end cover panels a brighter silver, both
+    # near neutral; a faint warm lean kept (user: "warm white lighting, almost
+    # hints of bronze but mostly gray").
+    case_dark=mat('TRS-80 dark gray ABS',(.25,.245,.232),.3,.40)
+    case_silver=mat('TRS-80 silver ABS accents',(.56,.55,.51),.85,.26)
     edge_silver=mat('TRS-80 bright trim',(.57,.59,.60),.7,.25)
     mat('TRS-80 cream keycaps',(.955,.81,.54),0,.45)
     charcoal=mat('TRS-80 textured charcoal',(.018,.021,.022),.07,.52)
@@ -107,13 +116,23 @@ def build_trs80():
     body_mid=rear+[(dip,H),(wy0,deck(wy0)-.003),(wy0,H)]+front
     # Closed prisms (ends and middle) keep the meshes manifold, so normals
     # recalculate outward; no bevel, so the joins are invisible coplanar faces.
-    for x0,x1,prof in [(-.212,wl,body_out),(wl,wr,body_mid),(wr,.212,body_out)]:profile('CPU silver lower body',x0,x1,prof,silver,0)
+    # Split at the seam: silver lower shell, dark gray upper shell.
+    def clip(poly,below):
+        out=[]
+        for i in range(len(poly)):
+            P,Q=poly[i],poly[(i+1)%len(poly)];a,b=(P[1]<=SZ)==below,(Q[1]<=SZ)==below
+            if a:out.append(P)
+            if a!=b:t=(SZ-P[1])/(Q[1]-P[1]);out.append((P[0]+t*(Q[0]-P[0]),SZ))
+        return out
+    for x0,x1,prof in [(-.212,wl,body_out),(wl,wr,body_mid),(wr,.212,body_out)]:
+        profile('CPU silver lower shell',x0,x1,clip(prof,True),case_silver,0)
+        profile('CPU gray upper shell',x0,x1,clip(prof,False),case_dark,0)
     # The wedge, its base 6 mm down inside the body; ends 0.5 mm inside the
     # body's ends, so no coincident faces for the AO bake.
     back=[(foot,H-.006),(foot,H),(pk,PZ)]
     wedge_out=[(w0,H),(w0+.001,H-.006)]+back
     wedge_mid=[(wy1,H-.006)]+back+[(wy1,top(wy1))]
-    for x0,x1,prof in [(-.2115,wl,wedge_out),(wl,wr,wedge_mid),(wr,.2115,wedge_out)]:profile('CPU silver slanted top',x0,x1,prof,silver,0)
+    for x0,x1,prof in [(-.2115,wl,wedge_out),(wl,wr,wedge_mid),(wr,.2115,wedge_out)]:profile('CPU gray slanted top',x0,x1,prof,case_dark,0)
     # Dark seam round the lower body.
     def outline(off,rc=.001):
         pts=[]
@@ -139,10 +158,10 @@ def build_trs80():
         k=len(pts);verts=[(px,py,ztop(py)) for px,py in pts]+[(px,py,zbot(py)) for px,py in pts]
         faces=[tuple(range(k)),tuple(reversed(range(k,2*k)))]+[(i,k+i,k+(i+1)%k,(i+1)%k) for i in range(k)]
         mesh(name,verts,faces,material)
-    # Rounded well corners: silver fillets in the rim's corners, black walls round them.
+    # Rounded well corners: gray fillets in the rim's corners, black walls round them.
     rw=.012
     for x,y,sx,sy in [(wl,wy0,1,1),(wr,wy0,-1,1),(wr,wy1,-1,-1),(wl,wy1,1,-1)]:
-        fillet('CPU well corner fillet',x,y,sx,sy,rw,lambda yy:top(yy)+.0002,lambda yy:deck(yy)+.003,silver)
+        fillet('CPU well corner fillet',x,y,sx,sy,rw,lambda yy:top(yy)+.0002,lambda yy:deck(yy)+.003,case_dark)
     ring=[]
     for inset in (0,.001):
         path=rrect(wl+inset,wr-inset,wy0+inset,wy1-inset,rw-inset)
@@ -203,33 +222,68 @@ def build_trs80():
             a=i*math.tau/5;cyl('CPU DIN pin',(x+.003*math.cos(a),bf(.030)+.002,.030+.003*math.sin(a)),.00055,.001,CHROME,(0,1,0),8)
     trs_own(group,start)
 
-    # Expansion interface: shallow front section with a raised rear monitor shelf.
+    # Expansion interface (step 054, feedback 20261223-083917): measured in
+    # rama IMG_7206 (full size, camera from the landmark fit), 7199 (front),
+    # 7205/7201 (ends), 7207 (front-left close-up), jueden and flominator.
+    # A box 424 x 207 mm, its top at z 89, a lower shell z 13..29 under the
+    # seam; the top front and rear edges are rounded (12 mm radius: 7201/7205 end
+    # profiles about 8-10, the bob edge fit 14; user's side sketch 20261223-trs80-ei-shot) and the
+    # vent slots run over the front rounding; two low risers on the top,
+    # along the left and right edges, 0.79 of the depth long and nearly
+    # centred (gaps 26 mm front, 16 mm rear), carry the monitor at z 107. Front, left to right: an open slot
+    # with a board's gold card edge inside, a round hole, a recessed panel
+    # down to the seam, the badge. The left end has two cover panels.
     group=trs_group('expansion interface assembly');start=len(PARTS)
-    # Front from the step-053 fit (rama, flominator, jueden): the front face
-    # stands z 18..93 above a dark recessed base; vents in a band near its
-    # top, a 64 mm badge at the right; x relative to the EI's own centre.
-    profile('EI enclosure',-.212,.212,[(.005,.018),(.212,.018),(.212,.110),(.105,.110),(.105,.093),(.005,.093)],silver,.004)
-    box('EI recessed base',(0,.108,.0105),(.410,.196,.017),charcoal,.001)
-    box('EI front fascia',(0,.003,.0555),(.408,.004,.075),silver,.002)
-    # Front after flominator: a cover at the left, a round hole, and a central
-    # opening with the black card-edge connector inside.
-    x,w=-.1535,.095;cz=.0498
-    box('EI removable connector cover',(x,-.0005,cz),(w,.003,.032),silver,.0008)
-    for side in (-1,1):box('EI cover seam',(x+side*w/2,-.002,cz),(.0007,.001,.030),charcoal,0)
-    cyl('EI front round hole',(-.0733,.0005,.0485),.004,.002,dark,(0,-1,0),20)
-    box('EI front connector opening',(0,.0005,.0512),(.089,.002,.033),dark,0)
-    box('EI front card edge connector',(0,-.0002,.048),(.074,.003,.015),charcoal,.0005)
-    for i in range(18):box('EI connector contact',(-.0306+i*.0036,-.0018,.048),(.0016,.0005,.005),CHROME,0)
-    # Flominator: the ventilation slots are a band across the top of the front face.
-    for i in range(32):box('EI front ventilation slot '+str(i),(-.125+i*.00565,.0007,.0776),(.0023,.001,.011),dark,0)
-    trs_plate('EI front badge',(.1466,-.0005,.0551),.0515,.0636,badges['expansion'])
+    F,ZB,ZS,ZT,RE=.005,.013,.029,.089,.012
+    def arc_(cy_,cz,r,a0,a1,n=6):return [(cy_+r*math.cos(math.radians(a0+(a1-a0)*i/n)),cz+r*math.sin(math.radians(a0+(a1-a0)*i/n))) for i in range(n+1)]
+    profile('EI gray upper shell',-.212,.212,[(F,ZS),(.212,ZS)]+arc_(.212-.008,ZT-.008,.008,0,90,4)+arc_(F+RE,ZT-RE,RE,90,180),case_dark,.003)
+    profile('EI silver lower shell',-.212,.212,[(F,ZB),(.212,ZB),(.212,ZS),(F,ZS)],case_silver,.003)
+    box('EI shell seam',(0,(F+.212)/2,ZS),(.4235,.2085,.0012),charcoal,.0004)
+    for x in (-.17,.17):
+        for y in (.04,.18):cyl('EI rubber foot',(x,y,(ZB+.002)/2),.010,ZB-.002,RUBBER,(0,0,1),16)
+    # Risers (flominator, rama, bob edge fit; user note 20261223-094858): two
+    # low blocks set inboard, x 110..177 mm either side with deck outboard
+    # of them (the screw holes), base y 26..191 mm from the front, 9 mm high;
+    # the monitor's feet stand on them (feet 9 mm, monitor body at z 107).
     for side in (-1,1):
-        box('EI side port surround',(side*.213,.137,.055),(.002,.045,.020),charcoal,.001)
-        box('EI card edge connector',(side*.214,.137,.055),(.001,.035,.005),dark,0)
-    trs_own(group,start);group.location.y=-.040
+        x0_,x1_=(-.177,-.110) if side<0 else (.110,.177)
+        b=[(x0_,F+.0265),(x1_,F+.0265),(x1_,.1957),(x0_,.1957)];t_=[(x0_+.004,F+.0325),(x1_-.004,F+.0325),(x1_-.004,.1927),(x0_+.004,.1927)]
+        mesh('EI monitor riser',[(x,y,ZT-.001) for x,y in b]+[(x,y,.098) for x,y in t_],[(3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],case_dark)
+    for x in (-.195,.195):
+        for y in (F+.030,.190):cyl('EI top screw hole',(x,y,ZT+.0003),.003,.001,dark,(0,0,1),12)
+    # Vent band on the chamfer (7199, 7207): 31 slots over x -145..+58 mm.
+    # Each slot runs from the top over the rounding down the face (7207: about
+    # 20 mm long, 2.7 mm wide). The band lines up slot for slot with the
+    # monitor's grille above it (flominator, user note 20261223-094858; bob
+    # edge fit x -124..+55.5): 37 slots, x -125..+58.6, 5.1 mm pitch.
+    path=[(F+RE+.005,ZT+.0004),(F+RE,ZT+.0004)]+[(F+RE+(RE+.0004)*math.cos(math.radians(a)),ZT-RE+(RE+.0004)*math.sin(math.radians(a))) for a in (112.5,135,157.5)]+[(F-.0004,ZT-RE),(F-.0004,ZT-RE-.005)]
+    verts=[];faces=[];n=len(path)
+    for i in range(37):
+        x=-.125+i*.0051;o=len(verts)
+        for y,z in path:verts+=[(x-.0014,y,z),(x+.0014,y,z)]
+        faces+=[(o+2*j,o+2*j+2,o+2*j+3,o+2*j+1) for j in range(n-1)]
+    mesh('EI rounded edge vent slots',verts,faces,dark)
+    # Open slot, x -203..-106, z 23..60, the gold card edge near its top.
+    box('EI front open slot',(-.1545,F-.0003,.0415),(.097,.001,.037),dark,0)
+    box('EI slot board edge',(-.142,F-.0012,.0585),(.062,.002,.0016),mat('TRS-80 board laminate',(.30,.22,.10),0,.6),0)
+    gold=mat('TRS-80 gold card fingers',(.95,.68,.32),1,.3)
+    for i in range(18):box('EI slot card finger',(-.142-.0263+i*.0031,F-.0013,.0545),(.0017,.0005,.0055),gold,0)
+    cyl('EI front round hole',(-.073,F-.0002,.041),.0053,.001,dark,(0,-1,0),20)
+    # Recessed panel x -42..+50, z 29 (the seam) .. 61: a seam frame round it.
+    px0,px1,pz0,pz1=-.042,.050,ZS,.061
+    for c,sz in [(((px0+px1)/2,pz1),(px1-px0,.0009)),(((px0+px1)/2,pz0+.0008),(px1-px0,.0009)),((px0,(pz0+pz1)/2),(.0009,pz1-pz0)),((px1,(pz0+pz1)/2),(.0009,pz1-pz0))]:
+        box('EI recessed panel seam',(c[0],F-.0002,c[1]),(sz[0],.0006,sz[1]),charcoal,0)
+    box('EI badge dark surround',(.145,F-.0003,.051),(.058,.0008,.066),charcoal,0)
+    trs_plate('EI front badge',(.145,F-.0009,.051),.054,.062,badges['expansion'])
+    # Left end (rama, 7205): two silver cover panels, y 8..94 and 113..196 mm from the front.
+    for y0_,y1_ in ((F+.008,F+.094),(F+.113,F+.196)):
+        box('EI left end cover panel',(-.2124,(y0_+y1_)/2,.0485),(.0010,y1_-y0_,.035),case_silver,.0003)
+    # The step-053 fit: the EI (with the monitor on it) sits 27 mm further
+    # forward and 8 mm right of the old placement.
+    trs_own(group,start);group.location=(.008,-.067,0)
 
     # Silver RCA-derived monitor: open front ring, tapered rear shell, convex CRT.
-    group=trs_group('video monitor assembly');start=len(PARTS);z0=.114
+    group=trs_group('video monitor assembly');start=len(PARTS);z0=.107  # on the step-054 risers
     # Reference GLB depth slices: front width ~0.505 source units, rear
     # ~0.475; roof falls 0.074 source units (~58 mm at the 0.79 alignment).
     # Preserve the 400 mm front, with a curved shoulder and a 66 mm rear drop.
@@ -297,8 +351,8 @@ def build_trs80():
     for side in (-1,1):
         for i in range(12):box('monitor side cooling slot',(side*(.1995-max(0,.15+i*.009-.180)*.033),.15+i*.009,z0+.205),(.0007,.003,.016),dark,0)
     for i in range(25):box('monitor rear ventilation',( -.15+i*.012,.3105,z0+.160),(.004,.0008,.032),dark,0)
-    for x in (-.14,.14):box('monitor foot',(x,.09,z0-.004),(.045,.05,.010),RUBBER,.003)
-    trs_own(group,start);group.location.y=-.040
+    for x in (-.1435,.1435):box('monitor foot',(x,.09,z0-.004),(.045,.05,.010),RUBBER,.003)  # centred on the EI risers (step 054)
+    trs_own(group,start);group.location=(.008,-.067,0)  # moved with the EI (step 054)
 
     # Radio Shack Mini Disk drives standing upright left of the interface and
     # monitor, as on the keypad Model I in the jueden photo (the user's machine
@@ -328,8 +382,8 @@ def build_trs80():
     # Visible ribbon and two loose cable runs, following the photo, not its glare.
     group=trs_group('interconnect cables');start=len(PARTS)
     verts=[]
-    for x,y,z in [(-.160,-.128,.068),(-.162,-.090,.035),(-.163,-.042,.024),(-.164,-.030,.042)]:verts.extend([(x-.022,y,z),(x+.022,y,z)])
+    for x,y,z in [(-.160,-.128,.068),(-.158,-.100,.035),(-.156,-.074,.026),(-.155,-.061,.045)]:verts.extend([(x-.022,y,z),(x+.022,y,z)])
     mesh('CPU to expansion flat ribbon',verts,[(i*2,i*2+1,i*2+3,i*2+2) for i in range(3)],mat('ribbon gray PVC',(.38,.40,.39),0,.7))
-    trs_cable('monitor signal cable',[(.168,-.044,z0+.020),(.167,-.065,.085),(.148,-.075,.02),(.13,-.13,.014),(.17,-.16,.045),(.18,-.132,.043)],.0026,charcoal)
-    trs_cable('expansion to disk cable',[(-.214,.097,.055),(-.232,.110,.030),(-.240,.230,.015),(-.262,.320,.030),(-.272,.296,.085)],.0035,charcoal)
+    trs_cable('monitor signal cable',[(.176,-.071,z0+.020),(.175,-.090,.085),(.156,-.10,.02),(.13,-.13,.014),(.17,-.16,.045),(.18,-.132,.043)],.0026,charcoal)
+    trs_cable('expansion to disk cable',[(-.180,.146,.040),(-.215,.165,.025),(-.240,.230,.015),(-.262,.320,.030),(-.272,.296,.085)],.0035,charcoal)
     trs_own(group,start)

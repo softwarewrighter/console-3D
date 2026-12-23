@@ -1,5 +1,5 @@
 """Named 3D landmarks on the TRS-80 keyboard (Blender coords, metres), from scripts/trs80_scene.py
-geometry of step 053 (bc0b6073b02c), and the expansion interface (EI, group y offset -.040).
+geometry of step 053 (bc0b6073b02c), and the expansion interface of step 054.
 Group = first word; 'case' and 'end' are the fixed reference."""
 import math
 f = -.3375; R = f + .205; W = .212; wl, wr = -.1888, .1922; wy0, wy1 = f + .0137, f + .1485
@@ -16,6 +16,7 @@ yf, yb = f + .1375, wy1; fz0, fz1 = deck(yf) + .010, top(yb) - .0003
 a = math.atan2(fz1 - fz0, yb - yf); bc = ((yf + yb) / 2, (fz0 + fz1) / 2); bh = .004
 bT = (bc[0] + bh * math.cos(a), bc[1] + bh * math.sin(a)); bB = (bc[0] - bh * math.cos(a), bc[1] - bh * math.sin(a))
 sp = key(0, 4.3)
+EX, EF = .008, -.062
 MODEL = {
  'case seamFL': (-W, f, .022), 'case seamFR': (W, f, .022), 'case seamBR': (W, R, .022), 'case seamBL': (-W, R, .022),
  'case topBR': (W, R - .002, H - .001), 'case topBL': (-W, R - .002, H - .001),
@@ -29,10 +30,10 @@ MODEL = {
  'keys 1': key(-8.25, 0), 'keys BREAK': key(3.75, 0), 'keys SHL': key(-8.2, 3), 'keys SHR': key(3.25, 3), 'keys ENT': key(3.05, 2),
  'keys spL': (-.1205, sp[1], sp[2] - .001), 'keys spR': (.0255, sp[1], sp[2] - .001),
  'keys pad7': key(6.95, .5), 'keys pad9': key(8.95, .5), 'keys pad0': key(6.95, 3.5), 'keys padENT': key(8.95, 3.5),
- # expansion interface front (world coords: the EI group sits at y -.040)
- 'ei FTL': (-.212, -.035, .093), 'ei FTR': (.212, -.035, .093), 'ei FBL': (-.212, -.035, .018), 'ei FBR': (.212, -.035, .018),
- 'ei ventL': (-.125, -.0343, .0776), 'ei ventR': (.0502, -.0343, .0776), 'ei hole': (-.0733, -.0345, .0485),
- 'ei badgeTL': (.1209, -.0405, .0869), 'ei badgeTR': (.1724, -.0405, .0869), 'ei badgeBL': (.1209, -.0405, .0233), 'ei badgeBR': (.1724, -.0405, .0233),
- 'ei openTL': (-.0445, -.0345, .0677), 'ei openTR': (.0445, -.0345, .0677), 'ei openBR': (.0445, -.0345, .0347), 'ei openBL': (-.0445, -.0345, .0347),
- 'ei coverTL': (-.201, -.0365, .0658), 'ei coverTR': (-.106, -.0365, .0658), 'ei coverBR': (-.106, -.0365, .0338), 'ei coverBL': (-.201, -.0365, .0338),
+ # expansion interface (step 054; world coords: the EI group sits at (.008, -.067), its front face at y -.062)
+ 'ei FTL': (EX - .212, EF + .004, .087), 'ei FTR': (EX + .212, EF + .003, .087), 'ei FBL': (EX - .212, EF, .013), 'ei FBR': (EX + .212, EF, .013),
+ 'ei ventL': (EX - .125, EF + .0035, .0855), 'ei ventR': (EX + .0586, EF + .0035, .0855), 'ei hole': (EX - .073, EF, .041),
+ 'ei badgeTL': (EX + .118, EF - .001, .082), 'ei badgeTR': (EX + .172, EF - .001, .082), 'ei badgeBL': (EX + .118, EF - .001, .020), 'ei badgeBR': (EX + .172, EF - .001, .020),
+ 'ei slotTL': (EX - .203, EF, .060), 'ei slotTR': (EX - .106, EF, .060), 'ei slotBR': (EX - .106, EF, .023), 'ei slotBL': (EX - .203, EF, .023),
+ 'ei panelTL': (EX - .042, EF, .061), 'ei panelTR': (EX + .050, EF, .061), 'ei panelBR': (EX + .050, EF, .029), 'ei panelBL': (EX - .042, EF, .029),
 }

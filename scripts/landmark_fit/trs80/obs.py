@@ -47,11 +47,16 @@ OBS = {
      'keys SHR': (1815, 1125), 'keys pad7': (1810, 1030), 'keys pad9': (1920, 1025), 'keys pad0': (1940, 1095), 'keys padENT': (2005, 1072),
      # EI: this unit's front differs from flominator's (left cover off, an opening there; the centre
      # connector covered by a plate), so only its outline, vents, hole and badge are marked
-     'ei FTL': (842, 1098), 'ei FBL': (846, 1305), 'ei ventL': (990, 1075), 'ei ventR': (1338, 928), 'ei hole': (1118, 1112),
-     'ei badgeTL': (1456, 906), 'ei badgeTR': (1556, 876), 'ei badgeBL': (1470, 1062), 'ei badgeBR': (1568, 1040)},
+     # EI re-marked at full size for step 054 (Radioshack_TRS80-IMG_7206 original, 2.34x)
+     'ei FTL': (842, 1098), 'ei FBL': (846, 1305), 'ei FTR': (1600, 855), 'ei FBR': (1615, 1028),
+     'ei ventL': (968, 1072), 'ei ventR': (1350, 950), 'ei hole': (1121, 1129), 'ei slotTR': (1055, 1097),
+     'ei panelTL': (1175, 1053), 'ei panelTR': (1334, 1000), 'ei panelBR': (1340, 1083),
+     'ei badgeTL': (1447, 919), 'ei badgeTR': (1546, 890), 'ei badgeBL': (1464, 1060), 'ei badgeBR': (1552, 1037)},
  'flominator': {'ei FTL': (100, 760), 'ei FTR': (945, 760), 'ei FBL': (100, 905), 'ei FBR': (945, 905),
      'ei ventL': (232, 800), 'ei ventR': (638, 800), 'ei hole': (370, 868),
-     'ei openTL': (433, 833), 'ei openTR': (612, 833), 'ei openBR': (612, 890), 'ei openBL': (433, 890),
-     'ei coverTL': (150, 840), 'ei coverTR': (290, 840), 'ei coverBR': (290, 880), 'ei coverBL': (150, 880),
+     # flominator's unit has the left slot covered and the centre panel off (card edge showing);
+     # the same two openings as rama's open slot and closed panel
+     'ei panelTL': (433, 833), 'ei panelTR': (612, 833), 'ei panelBR': (612, 890), 'ei panelBL': (433, 890),
+     'ei slotTL': (150, 840), 'ei slotTR': (290, 840), 'ei slotBR': (290, 880), 'ei slotBL': (150, 880),
      'ei badgeTL': (750, 805), 'ei badgeTR': (860, 805), 'ei badgeBL': (750, 905), 'ei badgeBR': (860, 905)},
 }
