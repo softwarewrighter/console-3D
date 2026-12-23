@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-23T05:28:27+00:00",
+  "generated_utc": "2026-12-23T06:06:14+00:00",
   "models": [
     {
       "id": "2741",
@@ -798,8 +798,8 @@
       "name": "TRS-80 Model I",
       "glb": "data/trs80/trs80.glb",
       "before_glb": "data/trs80/prior-trs80.glb",
-      "glb_sha256": "e52d7ca5ff53",
-      "glb_generated_utc": "2026-12-23T05:25:12.460395+00:00",
+      "glb_sha256": "d27740a6d1f0",
+      "glb_generated_utc": "2026-12-23T05:49:04.854771+00:00",
       "before_sha256": "ea03ae2040b3",
       "before_generated_utc": "2026-12-14T17:55:35.936922+00:00",
       "baseline": "20261222",

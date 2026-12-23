@@ -1,0 +1,1 @@
+Stadium body + triangular wedge; peak placed to clear the keys, per the photo (user: sketch not to scale). sha256 d27740a6d1f0.
