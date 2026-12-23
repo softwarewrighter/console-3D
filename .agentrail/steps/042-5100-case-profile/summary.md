@@ -1,0 +1,1 @@
+Sloped top, slanted bezel, hood edge, camera; sha256 c74a5c289b68.
