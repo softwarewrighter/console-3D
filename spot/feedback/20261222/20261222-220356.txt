@@ -1,0 +1,7 @@
+spot the differences
+saved: 20261222-220356
+model: 1130 (IBM 1130 computing system), glb sha256 0c64154dc6dc
+prior model: baseline 20261222, glb sha256 fd712aa35a47
+photo id: 1130/chm (1400 x 1050 px, sha256 fbadff232d2e)
+circle: x 363, y 125, radius 77
+note: the left and right sides of the display have light (white/gray) backgrounds (behind the red emergency pull knob and behind the black mode selector knob). model incorrectly uses dark/black backgrounds for the two sides of the display lights
