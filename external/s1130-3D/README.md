@@ -45,7 +45,7 @@ Every component is grouped and named for easy programmatic access:
   - Rubber platen cylinder, left/right platen twirler knobs, carriage guide rails, typeball carrier mechanism, and smoked transparent acrylic paper deflector / dust hood.
   - **16 Console Data Bit Switches** (bits 0 to 15) with individual chrome bat toggle levers along the front apron.
 - **Elevated Console Display Panel**:
-  - Mounted above the printer on twin steel riser posts.
+  - A long, low, deep box (0.72 m wide, 0.145 m high, 0.15 m deep) mounted above and behind the printer on twin steel riser posts.
   - **IBM 1130 Computing System** nameplate: a white sign standing on the top left of the display, a black IBM block and black 1130 lettering.
   - Three-part face: a black lamp field between light end panels; the left end carries the Emergency Power Off (**EPO**) circular bezel with bright red pull switch, the right end the mode switch.
   - Fluted **Rotary Mode Switch** on the right with 7 indexed positions (`Int Run`, `Run`, `SI`, `Disp`, `Load`, `SS`, `SMC`).

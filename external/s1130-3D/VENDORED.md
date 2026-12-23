@@ -93,5 +93,9 @@ full diff.
   the EPO knob and the mode switch, the lamp field's x positions 0.9 of the
   source's; the sign's letters and digits as separate blocks so it reads as
   lettering.
+- Ibm1130DisplayPanel.xtl (display box, spot note 20261222-222553): a
+  long, low, deep box, 0.720 x 0.145 m face and 0.150 m deep (was 0.210
+  high, 0.110 deep), lamp rows re-fitted to the lower face, sign lowered,
+  the whole display 8 cm further back with its posts.
 - README.md, make-ibm1130.xtl: describe the flush panel and the plain door
   with its badge; 446 parts, 12,036 triangles.
