@@ -1,0 +1,7 @@
+spot the differences
+saved: 20261222-224454
+model: trs80 (TRS-80 Model I), glb sha256 d27740a6d1f0
+prior model: baseline 20261222, glb sha256 ea03ae2040b3
+photo id: trs80/binarysequence (1400 x 828 px, sha256 f7d87370f5dc)
+circle: x 715, y 160, radius 184
+note: The badging/text is on the black above the top row of keys in the photo.  In the model it appears on the gray background above where it should be.  Also the photo color is a warmer gray and the model is too white/cool-white
