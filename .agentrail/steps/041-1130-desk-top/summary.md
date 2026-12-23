@@ -1,0 +1,1 @@
+Gray rear shelf + 11 deg white front panel with keyboard cutout; sha256 0c64154dc6dc.
