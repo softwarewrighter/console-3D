@@ -1,8 +1,8 @@
 // The interactive models beside the photo: our GLBs in three.js (the latest
 // and the prior revision, each on its own canvas), opening at the camera
 // matched to the photo. Drag to orbit, right-drag or two fingers to pan, wheel
-// or pinch to zoom; the views move together, so both revisions are always seen
-// from the same place. reset() returns them to the matched view. Mouse and
+// or pinch to zoom. Each view moves on its own (the user asked for independent
+// views, 2026-12-22); reset() returns both to the matched view. Mouse and
 // touch only: no keyboard listener. Called from the Yew app (src/main.rs).
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -11,24 +11,7 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
 const viewers = new Map(); // canvas -> viewer
 const models = new Map(); // viewer id + url -> Promise<THREE.Object3D>, so a model's photos share one load
-let nextId = 0, syncing = false;
-
-// Move every other live viewer's camera to where `from`'s is.
-function follow(from) {
-  if (syncing) return;
-  syncing = true;
-  for (const [canvas, v] of viewers) {
-    if (!canvas.isConnected) { viewers.delete(canvas); continue; }
-    if (v === from || !v.root) continue;
-    v.camera.position.copy(from.camera.position);
-    v.camera.up.copy(from.camera.up);
-    v.camera.quaternion.copy(from.camera.quaternion);
-    v.controls.target.copy(from.controls.target);
-    v.controls.update();
-    v.draw();
-  }
-  syncing = false;
-}
+let nextId = 0;
 
 function make(canvas) {
   const renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true});
@@ -50,13 +33,15 @@ function make(canvas) {
   scene.add(floor);
   const camera = new THREE.PerspectiveCamera(35, 1, .01, 100);
   const controls = new OrbitControls(camera, canvas);
+  controls.rotateSpeed = .5; // the panes are small: finer turns per pixel
   const v = {id: nextId++, canvas, renderer, scene, key, floor, camera, controls, root: null, view: null, size: [1, 1], token: 0, queued: false};
   v.draw = () => {
     if (v.queued) return;
     v.queued = true;
     requestAnimationFrame(() => { v.queued = false; renderer.render(scene, camera); });
   };
-  controls.addEventListener('change', () => { v.draw(); follow(v); });
+  controls.addEventListener('change', () => v.draw());
+  controls.addEventListener('start', () => pivot(v));
   new ResizeObserver(() => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (w && h) { renderer.setSize(w, h, false); v.draw(); }
@@ -111,8 +96,64 @@ function match(v) {
   c.lookAt(...target);
   c.setViewOffset(w, h, shift[0] * longest, -shift[1] * longest, w, h);
   c.updateProjectionMatrix();
+  v.pivoted = false;
   v.controls.update();
   v.draw();
+}
+
+// A camera fitted to a photo can aim far from the model and lean on a large
+// shift (a crop of a telephoto shot); orbiting about that aim point throws the
+// model out of view. So when the user starts to drag, the pivot moves to the
+// model's centre: the camera turns to face it, the view offset keeps it on
+// the same pixel, and the field of view is set so the model keeps its size on
+// screen (measured from its bounding box, before and after the turn).
+// The bounds of what is shown: the parts this photo hides do not count.
+function shownBox(root) {
+  const box = new THREE.Box3();
+  root.updateMatrixWorld();
+  root.traverse(o => {
+    if (!o.isMesh) return;
+    for (let p = o; p; p = p.parent) if (!p.visible) return;
+    o.geometry.computeBoundingBox();
+    box.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld));
+  });
+  return box;
+}
+
+function pivot(v) {
+  if (v.pivoted || !v.root) return;
+  v.pivoted = true;
+  const c = v.camera, [w, h] = v.size;
+  c.updateMatrixWorld();
+  const box = shownBox(v.root);
+  const centre = box.getCenter(new THREE.Vector3());
+  const seen = centre.clone().project(c);
+  // On-screen size near the pivot: how far apart short steps along the three
+  // axes land, so the turn keeps the model's size where the eye is looking.
+  const step = box.getSize(new THREE.Vector3()).length() * .05;
+  const local = () => {
+    c.updateMatrixWorld();
+    const o = centre.clone().project(c);
+    let sum = 0;
+    for (const axis of [[1, 0, 0], [0, 1, 0], [0, 0, 1]]) {
+      const q = centre.clone().add(new THREE.Vector3(...axis).multiplyScalar(step)).project(c);
+      sum += Math.hypot((q.x - o.x) * w, (q.y - o.y) * h);
+    }
+    return sum;
+  };
+  const before = local();
+  c.lookAt(centre);
+  c.clearViewOffset();
+  c.updateProjectionMatrix();
+  for (let i = 0; i < 4; i++) {  // the size goes as 1/tan(fov/2)
+    c.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(c.fov) / 2) * local() / before));
+    c.updateProjectionMatrix();
+  }
+  c.setViewOffset(w, h, -seen.x * w / 2, seen.y * h / 2, w, h);
+  c.updateProjectionMatrix();
+  v.controls.target.copy(centre);
+  v.controls.maxDistance = Math.max(v.controls.maxDistance, c.position.distanceTo(centre) * 2);
+  v.controls.update();
 }
 
 // Show `url` from `view` (JSON) on `canvas`, for a photo `width` x `height`.

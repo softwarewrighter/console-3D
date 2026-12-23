@@ -2,8 +2,8 @@
 //!
 //! One photo of real equipment beside our model rendered from a matching
 //! camera: the latest revision (interactive, with fixes) and, right of it, the
-//! prior revision the last feedback was given on, also interactive; the two
-//! views orbit together. Press on the photo to start a circle; drag to size it; describe
+//! prior revision the last feedback was given on, also interactive; each view
+//! orbits on its own. Press on the photo to start a circle; drag to size it; describe
 //! the difference. Download saves one small text file, `<timestamp>.txt`: the
 //! photo's ID and hash, the circle's center and radius, and the description,
 //! enough to redraw the circle on the same photo without sending the image.
@@ -374,7 +374,7 @@ fn App() -> Html {
                     <figcaption>
                         { if comparison.before.is_some() { "Latest model, with fixes: drag to orbit, right-drag to pan, wheel to zoom " }
                           else { "Our model, from a matching camera: drag to orbit, right-drag to pan, wheel to zoom " } }
-                        <button class="small" onclick={Callback::from(|_: MouseEvent| reset())}>{ "Reset view" }</button>
+                        <button class="small" onclick={Callback::from(|_: MouseEvent| reset())}>{ "Reset views" }</button>
                     </figcaption>
                     { version_label("Latest", &model.glb_sha256, &model.glb_generated_utc, latest_class) }
                     <div class="latest">
