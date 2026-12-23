@@ -1,0 +1,1 @@
+Flat ends, raised rear strip and corner facet; sha256 b54602e69c51.
