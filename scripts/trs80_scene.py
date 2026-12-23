@@ -41,7 +41,7 @@ def trs_key(name,x,y,z,width,legend,atlas,ivory=False):
         faces.extend([(ring*4+i,ring*4+(i+1)%4,(ring+1)*4+(i+1)%4,(ring+1)*4+i) for i in range(4)])
     faces.extend([(8+i,8+(i+1)%4,12) for i in range(4)])
     angle=math.radians(10);rot=Matrix.Rotation(angle,4,'X');center=Vector((x,y,z))
-    o=mesh(name,[center+rot@Vector(v) for v in verts],faces,WHITE if ivory else bpy.data.materials['TRS-80 black keycaps'],.0005);o['keycap']=True
+    o=mesh(name,[center+rot@Vector(v) for v in verts],faces,bpy.data.materials['TRS-80 cream keycaps'] if ivory else bpy.data.materials['TRS-80 black keycaps'],.0005);o['keycap']=True
     if legend is None:return
     w=width-.004;d=depth-.004
     o=decal(name+' legend',[center+rot@Vector(v) for v in [(-w/2,-d/2,h+.00015),(w/2,-d/2,h+.00015),(w/2,d/2,h+.00015),(-w/2,d/2,h+.00015)]],atlas)
@@ -52,8 +52,11 @@ def trs_key(name,x,y,z,width,legend,atlas,ivory=False):
 
 def build_trs80():
     # Warm champagne brushed silver, as in binarysequence, jueden and davejones.
-    silver=mat('TRS-80 silver painted ABS',(.62,.56,.43),.85,.26)
+    # Base colours from step 049: photo patches in linear RGB, each photo
+    # white-balanced on a neutral area, the render on its gray background.
+    silver=mat('TRS-80 silver painted ABS',(.534,.537,.492),.85,.26)
     edge_silver=mat('TRS-80 bright trim',(.57,.59,.60),.7,.25)
+    mat('TRS-80 cream keycaps',(.955,.81,.54),0,.45)
     charcoal=mat('TRS-80 textured charcoal',(.018,.021,.022),.07,.52)
     mat('TRS-80 black keycaps',(.012,.014,.016),.03,.36)
     dark=mat('TRS-80 recess interiors',(.004,.006,.007),0,.8)
@@ -75,13 +78,24 @@ def build_trs80():
     # The recessed well, with rounded corners, is cut into wedge and body.
     f=cy-.1025;angle=math.radians(10);R=f+.205
     def deck(y):return .036+(y-f)*math.tan(angle)
-    wy0,wy1,wx=f+.020,f+.170,.1925;H=.056;Z0=.010
-    w0,pk,w1,PZ=f+.025,f+.182,f+.189,.083
+    wy0,wy1,wx=f+.020,f+.183,.1925;H=.056;Z0=.002;SZ=.022
+    # Rear (step 051; IMG_7201 end, IMG_7164 rear, binarysequence silhouette):
+    # the slope peaks at PZ, drops DZ onto a flat strip FL deep, whose rounded
+    # rear edge turns into a near-vertical back face (the vents) that leans
+    # back LEAN toward the bottom and runs down to the body's foot.
+    w0,pk,PZ,DZ,FL,LEAN=f+.025,f+.190,.085,.005,.0105,.003
+    FZ=PZ-DZ;fr=pk+.0015+FL
+    def bf(z):return R-(z-.008)/(FZ-.003-.008)*LEAN
     slope=(PZ-H)/(pk-w0)
     def top(y):return max(H,H+(y-w0)*slope)
     def ell(cy_,cz,a,b,a0,a1,n=12):return [(cy_+a*math.cos(math.radians(a0+(a1-a0)*i/n)),cz+b*math.sin(math.radians(a0+(a1-a0)*i/n))) for i in range(n+1)]
     zc,hb=(Z0+H)/2,(H-Z0)/2
-    front=ell(f+.015,zc,.015,hb,90,270);rear=ell(R-.016,zc,.016,hb,-90,90)
+    # Front end: a large rounding over the top half, a short upright face and
+    # a smaller rounding at the foot (binarysequence: the front face drops
+    # nearly straight to the table, seam 39% up); at the rear a small foot
+    # rounding, then the back face.
+    front=ell(f+.015,zc,.015,hb,90,180,8)+ell(f+.008,.016,.008,.014,180,270,4)
+    rear=ell(R-.006,.008,.006,.006,-90,0,3)+[(bf(.030),.030),(bf(H),H)]
     dip=f+.130
     body_out=rear+front
     # Under the well the body's top dips below the well floor.
@@ -91,9 +105,9 @@ def build_trs80():
     for x0,x1,prof in [(-.212,-wx,body_out),(-wx,wx,body_mid),(wx,.212,body_out)]:profile('CPU silver lower body',x0,x1,prof,silver,0)
     # The wedge, its base 6 mm down inside the body; ends 0.5 mm inside the
     # body's ends, so no coincident faces for the AO bake.
-    base=[(w0,H),(w0+.001,.050),(w1,.050),(w1,H),(pk,PZ)]
-    wedge_out=base
-    wedge_mid=[(wy1,.050),(w1,.050),(w1,H),(pk,PZ),(wy1,top(wy1))]
+    back=[(bf(.050)-.0003,.050),(bf(FZ-.003),FZ-.003),(bf(FZ-.003)-.0009,FZ-.0009),(fr-.003+.0003,FZ),(pk+.0015,FZ),(pk,PZ)]
+    wedge_out=[(w0,H),(w0+.001,.050)]+back
+    wedge_mid=[(wy1,.050)]+back+[(wy1,top(wy1))]
     for x0,x1,prof in [(-.2115,-wx,wedge_out),(-wx,wx,wedge_mid),(wx,.2115,wedge_out)]:profile('CPU silver slanted top',x0,x1,prof,silver,0)
     # Dark seam round the lower body.
     def outline(off,rc=.001):
@@ -103,7 +117,7 @@ def build_trs80():
                 a=math.radians(a0+j*45);pts.append((cx+(rc+off)*math.cos(a),cyy+(rc+off)*math.sin(a)))
         return pts
     o_out=outline(.0006);o_in=outline(-.003);m=len(o_out)
-    verts=[(x,y,z) for ring_,z in [(o_out,.0304),(o_out,.0316),(o_in,.0316),(o_in,.0304)] for x,y in ring_]
+    verts=[(x,y,z) for ring_,z in [(o_out,SZ-.0006),(o_out,SZ+.0006),(o_in,SZ+.0006),(o_in,SZ-.0006)] for x,y in ring_]
     faces=[(r*m+i,r*m+(i+1)%m,((r+1)%4)*m+(i+1)%m,((r+1)%4)*m+i) for r in range(4) for i in range(m)]
     mesh('CPU lower dark seam',verts,faces,charcoal)
     def rrect(x0,x1,y0,y1,r,n=4):
@@ -157,23 +171,26 @@ def build_trs80():
         x=k['col']*pitch;y=cy+.053-k['row']*row_pitch
         name=('keypad ' if k['group']=='keypad' else 'CPU ')+k['label']+' key '+str(i)
         trs_key(name,x,y,deck(y)+.008,k['width']*pitch-.002,k.get('cell'),atlas,k['ivory'])
-    # Small Radio Shack | TRS-80 | MICROCOMPUTER SYSTEM strip on the wedge's
-    # slope just below the peak, behind the number row.
-    facet=math.atan(slope);by=(wy1+pk)/2+.0003
-    trs_plate('CPU model badge',(.009,by,top(by)+.0006),.110,.010,badges['cpu'],(facet,0,0))
+    # Small Radio Shack | TRS-80 | MICROCOMPUTER SYSTEM strip behind the number row.
+    # It sits on a black facet at the back of the recess (binarysequence):
+    # the recess runs back past the number row and rises to the gray rim.
+    yf,yb=f+.171,wy1;fz0,fz1=deck(yf)+.010,top(yb)-.0003
+    profile('CPU black badge facet',-wx+.001,wx-.001,[(yf,fz0),(yb,fz1),(yb,deck(yb)+.005),(yf,deck(yf)+.005)],charcoal,0)
+    facet=math.atan2(fz1-fz0,yb-yf);n_=(-math.sin(facet),math.cos(facet))
+    trs_plate('CPU model badge',(-.001,(yf+yb)/2+.0006*n_[0],(fz0+fz1)/2+.0006*n_[1]),.110,.012,badges['cpu'],(facet,0,0))
     cyl('CPU power LED',(.104,f+.060,deck(f+.060)+.0105),.0034,.002,RED,(0,-math.sin(angle),math.cos(angle)),24)
     # Vents on the wedge's steep rear face.
-    tilt=math.atan2(w1-pk,PZ-H);nrm=(math.cos(tilt),math.sin(tilt))
-    vy,vz=(pk+w1)/2+.0004*nrm[0],(PZ+H)/2+.0004*nrm[1]
+    tilt=math.atan2(LEAN,FZ-.011);nrm=(math.cos(tilt),math.sin(tilt))
+    vz=FZ-.016;vy=bf(vz)+.0004*nrm[0];vz+=.0004*nrm[1]
     for i in range(38):
         v=box('CPU rear vent '+str(i),(-.1165+i*.0055,vy,vz),(.0025,.0012,.018),dark,0);v.rotation_euler.x=tilt
     for x in (-.18,.18):
-        for y in (cy-.07,cy+.07):cyl('CPU rubber foot',(x,y,.006),.010,.010,RUBBER,(0,0,1),20)
+        for y in (cy-.07,cy+.07):cyl('CPU rubber foot',(x,y,.0012),.010,.0024,RUBBER,(0,0,1),20)
     # DIN sockets on the back, observed in the museum object description.
     for x in (.11,.145,.18):
-        cyl('CPU rear DIN socket',(x,cy+.103,.030),.006,.002,dark,(0,1,0),24)
+        cyl('CPU rear DIN socket',(x,bf(.030)+.0008,.030),.006,.002,dark,(0,1,0),24)
         for i in range(5):
-            a=i*math.tau/5;cyl('CPU DIN pin',(x+.003*math.cos(a),cy+.1045,.030+.003*math.sin(a)),.00055,.001,CHROME,(0,1,0),8)
+            a=i*math.tau/5;cyl('CPU DIN pin',(x+.003*math.cos(a),bf(.030)+.002,.030+.003*math.sin(a)),.00055,.001,CHROME,(0,1,0),8)
     trs_own(group,start)
 
     # Expansion interface: shallow front section with a raised rear monitor shelf.
