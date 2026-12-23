@@ -1,0 +1,11 @@
+number = 45
+slug = "trs80-side-profile"
+status = "pending"
+description = """
+# TRS-80: rounded-rectangle side, slanted top with rear lip, rounded well
+
+Us..."""
+role = "production"
+context_files = []
+created_at = "2026-12-22T20:56:25"
+commits = []
