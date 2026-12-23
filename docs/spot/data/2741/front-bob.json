@@ -1,14 +1,14 @@
 {
- "key": "8586da76d091f3d4",
+ "key": "4b9fe7a70919c4ee",
  "version": 1,
- "glb_sha256": "fa282009e3b6",
+ "glb_sha256": "7da327aa446f",
  "camera_sha256": "cc6c5ef54aeb",
  "size": [
   1400,
   1050
  ],
- "ms": 3008,
- "export_s": 0.0,
+ "ms": 3011,
+ "export_s": 0.56,
  "spp": 64,
  "device": "metal",
  "canvas": [
@@ -17,7 +17,7 @@
  ],
  "mode": "canvas",
  "parts": 23,
- "render": "render backend=metal 1404x1054 spp=64 bounces=6 tris=42942 lights=1 device=\"Apple M1 Max\" as=11.978ms trace=2606.309ms finish=103.288ms",
+ "render": "render backend=metal 1404x1054 spp=64 bounces=6 tris=42942 lights=1 device=\"Apple M1 Max\" as=14.683ms trace=2559.750ms finish=103.226ms",
  "alignment": {
   "dx": -0.06,
   "dy": -0.14,

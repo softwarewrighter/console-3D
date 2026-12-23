@@ -1,22 +1,22 @@
 {
   "model": "2741",
-  "generated_utc": "2026-12-23T19:39:00.097317+00:00",
+  "generated_utc": "2026-12-23T20:54:48.249936+00:00",
   "blender": "5.3.0",
   "mesh_count": 14,
-  "triangle_count": 13324,
+  "triangle_count": 13420,
   "draw_calls": 17,
-  "glb_bytes": 1148240,
+  "glb_bytes": 1153620,
   "dimensions_m": [
     0.5700000524520874,
     0.38100001215934753,
-    0.29407406475711984
+    0.26954666402507943
   ],
   "glb_round_trip": "mesh names and bounds passed",
   "dimension_status": "True scale: cover top 190.5 mm above the desk (IBM A27-3002-0 p15: 36.5 in overall on a 29 in desk top); width, depth and vertical proportions from the photo fit (scripts/landmark_fit/2741/fit.py: 0.75 in key pitch, 13 in position scale, known focal length).",
   "ambient_occlusion": {
     "image": "ibm2741-ao.jpg",
     "size_px": 1024,
-    "jpeg_bytes": 194940,
+    "jpeg_bytes": 193219,
     "samples": 512,
     "distance_m": 0.0599,
     "uv_map": "ambient occlusion",
@@ -38,6 +38,6 @@
     ],
     "clear_faces_removed_while_baking": [],
     "uv_packing": "smart_project margin (pack_islands left islands outside the image)",
-    "uv_coverage": 0.695
+    "uv_coverage": 0.696
   }
 }
