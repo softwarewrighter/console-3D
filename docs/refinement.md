@@ -18,6 +18,30 @@ For each change:
    artifacts, and successful GLB round-trip are required but do not prove fidelity.
 5. Keep improvements without regressions; retain the previous passing output.
 
+## Measuring against photos: the landmark fit
+
+Side-by-side panes and fitted-to-the-model cameras hide errors of several
+centimetres: a camera matched to a wrong model absorbs the model's errors. So
+shape is measured, not judged by eye (`scripts/landmark_fit/`):
+
+1. List the model's named 3D landmarks (corners of major parts) in
+   `<model>/points.py`, from part bounds (`nodes.py <glb>`).
+2. For each photo, read those landmarks' pixels from zoomed, gridded crops
+   (`grid.py`) into `<model>/obs.py`. Use every photo of the subject, private
+   ones included; points seen in two or more photos are the reliable ones.
+3. `solve.py` fits every photo's camera (pose, focal, lens distortion) and
+   per-part shifts and scales together, the base fixed as reference, with
+   small-change priors. It reports the error per photo before and after.
+4. `deltas.py` gives each landmark's move in mm and draws overlays (green
+   measured, red current, cyan corrected). Fix every part over about 1 cm in
+   one build; put the solved cameras (`EXPORT=...`, `KW=10000`) in
+   `spot/comparisons.json` as `exact` cameras.
+5. After the rebuild, update `points.py` and re-solve: the mean error per
+   photo is the acceptance number. Check `overlay.py` (photo vs render edges
+   and a 50/50 blend) for what the landmarks do not cover.
+
+User notes remain the backstop for colour, material and missing parts.
+
 ## Current limitations and next measurements
 
 - Both enclosures: verify width, depth, height, bevels, and slopes from dimensioned
