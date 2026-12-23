@@ -242,25 +242,25 @@ def build_trs80():
     for x in (-.17,.17):
         for y in (.04,.18):cyl('EI rubber foot',(x,y,(ZB+.002)/2),.010,ZB-.002,RUBBER,(0,0,1),16)
     # Risers (flominator, rama, bob edge fit; user note 20261223-094858): two
-    # low blocks set inboard, x 110..177 mm either side with deck outboard
+    # low blocks set inboard, x 108..173 mm either side (jueden, flominator) with deck outboard
     # of them (the screw holes), base y 26..191 mm from the front, 9 mm high;
     # the monitor's feet stand on them (feet 9 mm, monitor body at z 107).
     for side in (-1,1):
-        x0_,x1_=(-.177,-.110) if side<0 else (.110,.177)
+        x0_,x1_=(-.173,-.108) if side<0 else (.108,.173)
         b=[(x0_,F+.0265),(x1_,F+.0265),(x1_,.1957),(x0_,.1957)];t_=[(x0_+.004,F+.0325),(x1_-.004,F+.0325),(x1_-.004,.1927),(x0_+.004,.1927)]
         mesh('EI monitor riser',[(x,y,ZT-.001) for x,y in b]+[(x,y,.098) for x,y in t_],[(3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],case_dark)
     for x in (-.195,.195):
         for y in (F+.030,.190):cyl('EI top screw hole',(x,y,ZT+.0003),.003,.001,dark,(0,0,1),12)
     # Vent band on the chamfer (7199, 7207): 31 slots over x -145..+58 mm.
     # Each slot runs from the top over the rounding down the face (7207: about
-    # 20 mm long, 2.7 mm wide). The band lines up slot for slot with the
-    # monitor's grille above it (flominator, user note 20261223-094858; bob
-    # edge fit x -124..+55.5): 37 slots, x -125..+58.6, 5.1 mm pitch.
+    # 20 mm long). Counted in flominator, jueden and 7199: 32 slots, x
+    # -144.5..+55.5, 6.45 mm pitch, 2.5 mm wide, lining up slot for slot with
+    # the monitor's grille above it (user note 20261223-094858).
     path=[(F+RE+.005,ZT+.0004),(F+RE,ZT+.0004)]+[(F+RE+(RE+.0004)*math.cos(math.radians(a)),ZT-RE+(RE+.0004)*math.sin(math.radians(a))) for a in (112.5,135,157.5)]+[(F-.0004,ZT-RE),(F-.0004,ZT-RE-.005)]
     verts=[];faces=[];n=len(path)
-    for i in range(37):
-        x=-.125+i*.0051;o=len(verts)
-        for y,z in path:verts+=[(x-.0014,y,z),(x+.0014,y,z)]
+    for i in range(32):
+        x=-.1445+i*.00645;o=len(verts)
+        for y,z in path:verts+=[(x-.00125,y,z),(x+.00125,y,z)]
         faces+=[(o+2*j,o+2*j+2,o+2*j+3,o+2*j+1) for j in range(n-1)]
     mesh('EI rounded edge vent slots',verts,faces,dark)
     # Open slot, x -203..-106, z 23..60, the gold card edge near its top.
@@ -313,7 +313,9 @@ def build_trs80():
     ring_pts=cabinet_ring(.012,.400,0,.280,.008)+cabinet_ring(.012,.374,.040,.272,.004)
     mesh('monitor silver front frame',ring_pts,[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)],silver)
     box('monitor lower fascia',(0,.008,z0+.020),(.386,.012,.040),silver,.002)
-    for i in range(37):box('monitor lower grille slot',(-.125+i*.0051,.0012,z0+.020),(.0022,.001,.018),dark,.0005)
+    # Grille (flominator, jueden; step 054): 32 slots over the EI's vent band,
+    # x -144.5..+55.5 at 6.45 mm, about 3 mm wide and 28 mm tall.
+    for i in range(32):box('monitor lower grille slot',(-.1445+i*.00645,.0012,z0+.020),(.0031,.001,.028),dark,.0005)
     box('monitor right control fascia',(.142,.011,z0+.156),(.084,.010,.232),charcoal,.002)
     for name,x,z,w,h in [('CRT left border',-.1805,.156,.015,.234),('CRT right border',.098,.156,.006,.234),('CRT top border',-.039,.2645,.274,.017),('CRT bottom border',-.039,.0425,.274,.007)]:
         box(name,(x,.009,z0+z),(w,.016,h),charcoal,.001)
@@ -351,7 +353,7 @@ def build_trs80():
     for side in (-1,1):
         for i in range(12):box('monitor side cooling slot',(side*(.1995-max(0,.15+i*.009-.180)*.033),.15+i*.009,z0+.205),(.0007,.003,.016),dark,0)
     for i in range(25):box('monitor rear ventilation',( -.15+i*.012,.3105,z0+.160),(.004,.0008,.032),dark,0)
-    for x in (-.1435,.1435):box('monitor foot',(x,.09,z0-.004),(.045,.05,.010),RUBBER,.003)  # centred on the EI risers (step 054)
+    for x in (-.1405,.1405):box('monitor foot',(x,.09,z0-.004),(.045,.05,.010),RUBBER,.003)  # centred on the EI risers (step 054)
     trs_own(group,start);group.location=(.008,-.067,0)  # moved with the EI (step 054)
 
     # Radio Shack Mini Disk drives standing upright left of the interface and

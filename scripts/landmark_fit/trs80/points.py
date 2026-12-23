@@ -32,7 +32,7 @@ MODEL = {
  'keys pad7': key(6.95, .5), 'keys pad9': key(8.95, .5), 'keys pad0': key(6.95, 3.5), 'keys padENT': key(8.95, 3.5),
  # expansion interface (step 054; world coords: the EI group sits at (.008, -.067), its front face at y -.062)
  'ei FTL': (EX - .212, EF + .004, .087), 'ei FTR': (EX + .212, EF + .003, .087), 'ei FBL': (EX - .212, EF, .013), 'ei FBR': (EX + .212, EF, .013),
- 'ei ventL': (EX - .125, EF + .0035, .0855), 'ei ventR': (EX + .0586, EF + .0035, .0855), 'ei hole': (EX - .073, EF, .041),
+ 'ei ventL': (EX - .1445, EF + .0035, .0855), 'ei ventR': (EX + .0555, EF + .0035, .0855), 'ei hole': (EX - .073, EF, .041),
  'ei badgeTL': (EX + .118, EF - .001, .082), 'ei badgeTR': (EX + .172, EF - .001, .082), 'ei badgeBL': (EX + .118, EF - .001, .020), 'ei badgeBR': (EX + .172, EF - .001, .020),
  'ei slotTL': (EX - .203, EF, .060), 'ei slotTR': (EX - .106, EF, .060), 'ei slotBR': (EX - .106, EF, .023), 'ei slotBL': (EX - .203, EF, .023),
  'ei panelTL': (EX - .042, EF, .061), 'ei panelTR': (EX + .050, EF, .061), 'ei panelBR': (EX + .050, EF, .029), 'ei panelBL': (EX - .042, EF, .029),
