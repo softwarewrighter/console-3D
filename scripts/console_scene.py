@@ -372,17 +372,20 @@ def build_2741(width, depth):
     half=width/2
     yz=[(-.205,.012),(.195,.012),(.195,.073),(.187,.096),(.172,.112),(.038,.112),(-.040,.073),(-.058,.047),(-.205,.029)]
     # Feedback 2026-12-22 ("the cover that opens has diagonal lines not
-    # square"): the opening top cover is a trapezoid. Its seam with each cheek
-    # runs diagonally, from the full 0.25 m half-width at the carriage opening
-    # down to 0.225 m at its front edge above the scale; the cheeks widen to
-    # meet it and carry that width forward beside the keyboard deck.
+    # square"; then "diagonal should go to left edge of case, not to the
+    # printing area"): the opening cover spans nearly the whole body, its side
+    # seams running straight down 2 cm inside the case edges; only its lower
+    # corners are cut diagonally, from the case edge down to the ends of the
+    # scale. The narrow cheeks follow that seam and widen beside the deck.
     def cover_half(y):
-        return .225+.025*min(max((y+.058)/.096,0),1)
+        return .235+(half-.02-.235)*min(max((y+.058)/.016,0),1)
     for side in (-1, 1):
         profile_xs=(lambda y,s=side:(-half,-cover_half(y))) if side<0 else (lambda y:(cover_half(y),half))
         tapered_profile(f'2741 outer cheek {side}',profile_xs,yz,CREAM,.006)
-    profile('2741 rear cover',-.25,.25,[(.155,.012),(.195,.012),(.195,.073),(.187,.096),(.172,.112),(.155,.112)],CREAM,.006)
-    profile('2741 low keyboard deck',-.225,.225,[(-.205,.017),(-.055,.017),(-.055,.047),(-.205,.029)],CREAM,.008)
+    for side in (-1, 1):  # the cover's top beside the carriage opening
+        box(f'2741 top cover beside opening {side}',(side*(.25+half-.02)/2,.1075,.108),(half-.02-.25,.095,.008),CREAM,.002)
+    profile('2741 rear cover',-(half-.02),half-.02,[(.155,.012),(.195,.012),(.195,.073),(.187,.096),(.172,.112),(.155,.112)],CREAM,.006)
+    profile('2741 low keyboard deck',-.235,.235,[(-.205,.017),(-.055,.017),(-.055,.047),(-.205,.029)],CREAM,.008)
     box('2741 front face',(0,-.2,.0205),(width,.012,.021),CREAM,.003)
     tapered_profile('2741 nameplate shoulder',lambda y:(-cover_half(y),cover_half(y)),[(-.058,.047),(-.042,.077),(.038,.112),(.060,.112),(-.025,.075)],CREAM,.006)
     # Spot-the-differences feedback 2026-12-20 ("keyboard keys differ"): the
