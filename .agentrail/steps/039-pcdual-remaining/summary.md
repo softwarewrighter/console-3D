@@ -1,0 +1,1 @@
+Raised logos, latch labels, cream key bed, both cameras fitted, monitor placed, rounder corners; sha256 495ee7a14a19.
