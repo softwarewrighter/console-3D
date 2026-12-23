@@ -33,7 +33,9 @@ feedback (20261222) are offered back in console-3D's work/handoff/s5100-3D.md.
   console-3D's work/ibm5100-local/candidate-<time>/, without the s5100-3D preview
   pages (they need ../lucy-3D). `just build-5100` in console-3D runs it.
 - console3d_patch_prints.py: applies the print changes to the copied PNGs
-  (make_5100_legends.py needs the Linux FreeSans font, so it is not rerun here).
+  (make_5100_legends.py needs the Linux FreeSans fonts, so it is not rerun here).
+  It redraws both key-legend atlases whole (larger bold legends, Arial Bold here
+  for FreeSansBold), edits the switch print, and makes the cartridge label.
 - textures/5100-cartridge-label.png: new, made by console3d_patch_prints.py
   (macOS Helvetica; make_5100_legends.py draws the same with FreeSans).
 

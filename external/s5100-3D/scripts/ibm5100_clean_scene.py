@@ -219,6 +219,7 @@ CARTRIDGE_Z=(.095,.1352) # seated on the lower ledge; 40.25 mm tall as before
 CARTRIDGE_X=(.0395,.1935)
 cf,cb=CARTRIDGE_FRONT_Y,CARTRIDGE_FRONT_Y+CARTRIDGE_DEPTH;cy=(cf+cb)/2;z0,z1=CARTRIDGE_Z;cz=(z0+z1)/2
 cx0,cx1=CARTRIDGE_X;ccx=(cx0+cx1)/2;cw=cx1-cx0
+cartridge_parts_start=len(parts)
 box('cartridge metal base plate',(ccx,cy,z0+.0015),(cw-.002,CARTRIDGE_DEPTH-.004,.003),chrome,.0005)
 box('cartridge transparent top',(ccx,cy,z1-.001),(cw,CARTRIDGE_DEPTH,.002),clear,.0008)
 for x in (cx0+.0012,cx1-.0012):box('cartridge side wall',(x,cy,cz+.0015),(.0024,CARTRIDGE_DEPTH,z1-z0-.003),clear,.0006)
@@ -240,6 +241,7 @@ cartridge_label=printmat('cartridge label print','5100-cartridge-label.png')
 box('cartridge dark label band',(ccx,cf+.009,z1-.0028),(cw-.010,.010,.0012),black,.0003)
 decal('cartridge label print',[(cx0+.006,cf+.004,z1+.0002),(cx1-.006,cf+.004,z1+.0002),(cx1-.006,cf+.014,z1+.0002),(cx0+.006,cf+.014,z1+.0002)],cartridge_label) # printed on the clear top
 CARTRIDGE_THICKNESS_SCALE=1.0 # the cartridge is now built at its full height
+cartridge_parts=set(parts[cartridge_parts_start:])
 
 # Transform the complete front assembly in its construction frame once.
 # This keeps bezel, glass, control panels and openings aligned under rotation.
@@ -289,6 +291,8 @@ gray_atlas=printmat('light legends on gray keycaps','5100-gray-key-legends.png',
 keycount=0
 
 shift_pad=mat('medium gray shift key pad',(.17,.18,.185),.35)
+# The CMD key is near black in the mfk-bern photo, darker than the other gray keys.
+cmd_key=mat('near black CMD keycap',(.018,.019,.020),.35)
 def key_solid(name,outline,cx,cy,w,d,h,m,drop=0):
  """One sculpted cap of height h on the sloped deck; drop lowers it (a pressed key)."""
  n=len(outline);verts=[]
@@ -308,6 +312,7 @@ def traced_key(record):
  global keycount
  label=record['label'];cx,cy=record['x'],record['y'];w,d=record['width'],record['depth']
  m=gray_key if record['gray'] else white
+ if label=='CMD':m=cmd_key
  outline=record['outline'];h=.015
  name=('gray' if record['gray'] else 'white')+' key '+label+' '+str(keycount)
  drop=record.get('pressed',0);legend_w=w
@@ -328,7 +333,7 @@ def traced_key(record):
  if label!='SPACE':
   idx=labels.index(label);col,row=idx%8,idx//8
   uv=[(col/8,1-(row+1)/10),((col+1)/8,1-(row+1)/10),((col+1)/8,1-row/10),(col/8,1-row/10)]
-  lx,ly=record['legend_center'];pw=min(legend_w,.024)*.65;pd=min(d,.023)*.60
+  lx,ly=record['legend_center'];pw=min(legend_w,.024)*.80;pd=min(d,.023)*.78 # larger legends, as in the photo (were .65/.60)
   points=[]
   for dx,dy in [(-1,-1),(1,-1),(1,1),(-1,1)]:
    y=ly+dy*pd/2;z=deck(y)-.001-drop+h-.00025
@@ -362,12 +367,18 @@ for o in parts:
  o.select_set(False)
 logical=len(parts)
 groups={}
-for o in parts:groups.setdefault(o.data.materials[0].name,[]).append(o)
+# The cartridge keeps its own assemblies under one node, so a viewer can hide it
+# (an empty tape bay, as in the norsk-teknisk photo).
+CARTRIDGE_NODE='5100 tape cartridge'
+for o in parts:groups.setdefault((CARTRIDGE_NODE+': ' if o in cartridge_parts else '')+o.data.materials[0].name,[]).append(o)
 for name,members in sorted(groups.items()):
  bpy.ops.object.select_all(action='DESELECT')
  for o in members:o.select_set(True)
  bpy.context.view_layer.objects.active=members[0];bpy.ops.object.join();members[0].name=name+' assembly'
 hardware=[o for o in bpy.context.scene.objects if o.type=='MESH']
+cartridge_node=bpy.data.objects.new(CARTRIDGE_NODE,None);bpy.context.collection.objects.link(cartridge_node)
+for o in hardware:
+ if o.name.startswith(CARTRIDGE_NODE+': '):o.parent=cartridge_node
 for o in hardware:o['semantic_name']=o.name
 bpy.context.view_layer.update()
 def bounds(objects):
@@ -471,6 +482,7 @@ def bake_ao(objects,box_bounds):
 ambient_occlusion=bake_ao(hardware,original_bounds) if os.environ.get('BAKE_AO','1')=='1' else None
 bpy.ops.object.select_all(action='DESELECT')
 for o in hardware:o.select_set(True)
+cartridge_node.select_set(True)
 bpy.ops.export_scene.gltf(filepath=str(out/'ibm5100-clean.glb'),use_selection=True,export_extras=True)
 bpy.ops.wm.obj_export(filepath=str(out/'ibm5100-clean.obj'),export_selected_objects=True)
 # Independent export round trip: bounds and semantic identities must survive.
@@ -510,6 +522,6 @@ for name,loc,aim,lens in views:
  data=bpy.data.cameras.new(name);cam=bpy.data.objects.new(name,data);scene.collection.objects.link(cam);cam.location=loc;cam.rotation_euler=(Vector(aim)-cam.location).to_track_quat('-Z','Y').to_euler();data.lens=lens
  scene.camera=cam;scene.render.filepath=str(out/(name+'.png'));bpy.ops.render.render(write_still=True)
 bpy.ops.wm.save_as_mainfile(filepath=str(out/'ibm5100-clean.blend'))
-report={'variant':'IBM 5100, APL/BASIC Model C exterior study','dimensions_m':[b[1]-b[0] for b in original_bounds],'bounds_m':original_bounds,'logical_parts':logical,'mesh_count':len(hardware),'keycaps':keycount,'triangles':sum(sum(len(f.vertices)-2 for f in o.data.polygons) for o in hardware),'glb_round_trip':'semantic names and bounds passed','screen':{'material':SCREEN_MATERIAL,'mesh':SCREEN_MATERIAL+' assembly','uv':'TEXCOORD_0 spans 0..1; u left to right, v bottom to top in Blender convention (same as the 3279 screen)','visible_mm':[round(1000*(max(v.co.x for v in crt.data.vertices)-min(v.co.x for v in crt.data.vertices)),1),round(1000*(max(v.co.z for v in crt.data.vertices)-min(v.co.z for v in crt.data.vertices)),1)]},'ambient_occlusion':ambient_occlusion,'device':a.device,'samples':a.samples,'reference':'references/ibm5100-front.jpg; UvA IBM 5100 catalogue and keyboard photograph; Museums Victoria ST 38310 envelope','power_switch':power_switch_spec,'keypad_layout':keypad_layout,'presentation_palette':palette,'front_rake_degrees':FRONT_RAKE_DEG,'crt_glass_recess_mm':[10.5,15.0],'bezel_projection_mm':-1000*FRONT_ASSEMBLY_SETBACK,'front_assembly_setback_mm':1000*FRONT_ASSEMBLY_SETBACK,'keyboard_plane_lift_mm':1000*KEYBOARD_PLANE_LIFT,'cartridge_thickness_scale':CARTRIDGE_THICKNESS_SCALE,'cartridge_height_mm':40.25,'cartridge_front_proud_mm':round(1000*(-.1311-CARTRIDGE_FRONT_Y),1),'remaining_mismatches':['Front rake is photo-estimated at 8 degrees, not measured','Six main gray keys identified in photos; requested seventh main gray key needs identification; full APL legends incomplete','Three upper switches with a blank second section, as the mfk-bern photo shows; the IBM Model C drawing has a fourth (BASIC/APL) switch there','Rear fittings and exact vent count/depth provisional','No measured surface radii; photo-led cabinet and key spacing']}
+report={'variant':'IBM 5100, APL/BASIC Model C exterior study','dimensions_m':[b[1]-b[0] for b in original_bounds],'bounds_m':original_bounds,'logical_parts':logical,'mesh_count':len(hardware),'keycaps':keycount,'triangles':sum(sum(len(f.vertices)-2 for f in o.data.polygons) for o in hardware),'glb_round_trip':'semantic names and bounds passed','screen':{'material':SCREEN_MATERIAL,'mesh':SCREEN_MATERIAL+' assembly','uv':'TEXCOORD_0 spans 0..1; u left to right, v bottom to top in Blender convention (same as the 3279 screen)','visible_mm':[round(1000*(max(v.co.x for v in crt.data.vertices)-min(v.co.x for v in crt.data.vertices)),1),round(1000*(max(v.co.z for v in crt.data.vertices)-min(v.co.z for v in crt.data.vertices)),1)]},'ambient_occlusion':ambient_occlusion,'device':a.device,'samples':a.samples,'reference':'references/ibm5100-front.jpg; UvA IBM 5100 catalogue and keyboard photograph; Museums Victoria ST 38310 envelope','power_switch':power_switch_spec,'keypad_layout':keypad_layout,'presentation_palette':palette,'front_rake_degrees':FRONT_RAKE_DEG,'crt_glass_recess_mm':[10.5,15.0],'bezel_projection_mm':-1000*FRONT_ASSEMBLY_SETBACK,'front_assembly_setback_mm':1000*FRONT_ASSEMBLY_SETBACK,'keyboard_plane_lift_mm':1000*KEYBOARD_PLANE_LIFT,'cartridge_thickness_scale':CARTRIDGE_THICKNESS_SCALE,'cartridge_height_mm':40.25,'cartridge_node':CARTRIDGE_NODE,'cartridge_front_proud_mm':round(1000*(-.1311-CARTRIDGE_FRONT_Y),1),'remaining_mismatches':['Front rake is photo-estimated at 8 degrees, not measured','Six main gray keys identified in photos; requested seventh main gray key needs identification; full APL legends incomplete','Three upper switches with a blank second section, as the mfk-bern photo shows; the IBM Model C drawing has a fourth (BASIC/APL) switch there','Rear fittings and exact vent count/depth provisional','No measured surface radii; photo-led cabinet and key spacing']}
 (out/'report.json').write_text(json.dumps(report,indent=2)+'\n')
 print('PASS clean IBM 5100:',json.dumps(report))

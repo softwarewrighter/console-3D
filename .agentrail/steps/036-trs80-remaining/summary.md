@@ -1,0 +1,1 @@
+Roof, corners, ENTER, interface vents, cameras, warm case, bolder legends; sha256 8b38574b47c1.

@@ -16,7 +16,7 @@ def shift_arrow(d,idx):
  x0,y0=(idx%8)*128,(idx//8)*128;d.rectangle((x0,y0,x0+127,y0+127),fill=(0,0,0,0))
  cx,cy=x0+64,y0+60
  pts=[(cx,cy-34),(cx+32,cy),(cx+14,cy),(cx+14,cy+30),(cx-14,cy+30),(cx-14,cy),(cx-32,cy)]
- d.line(pts+[pts[0]],fill=(39,42,43,255),width=5,joint='curve')
+ d.line(pts+[pts[0]],fill=(39,42,43,255),width=7,joint='curve')
 def cartridge_label(font):
  """Dark label band of the IBM data cartridge: embossed light lettering."""
  im=Image.new('RGB',(1024,96),(22,24,24));d=ImageDraw.Draw(im)
@@ -24,13 +24,19 @@ def cartridge_label(font):
  for y in (28,46,64):d.rectangle((850,y,990,y+6),fill=(120,124,122)) # fine print, unreadable in the photo
  im.save(OUT/'5100-cartridge-label.png',optimize=True)
 labels=['1','2','3','4','5','6','7','8','9','0','+','×','←','→','Q','W','E','R','T','Y','U','I','O','P','[',']','A','S','D','F','G','H','J','K','L',';','\'', 'CMD','SHIFT','Z','X','C','V','B','N','M',',','.','/','EXECUTE','ATTN','HOLD','↑','↓','7','8','9','÷','4','5','6','×','1','2','3','−','0','.','+','@','$','SPACE']
+# Larger, bolder key legends as in the mfk-bern photo (spot step 035-5100-remaining):
+# main legend 64 px bold (was 44 regular), words 30 px (was 24), secondary 18 px bold (was 13).
+BOLD='/usr/share/fonts/gnu-free/FreeSansBold.otf'
+def bold(n): return ImageFont.truetype(BOLD,n)
 im=Image.new('RGBA',(1024,1280),(0,0,0,0));d=ImageDraw.Draw(im)
 for i,label in enumerate(labels):
- x=(i%8)*128+64;y=(i//8)*128+52
- d.text((x,y),label,font=font(24 if len(label)>2 else 44),fill=(39,42,43,255),anchor='mm')
+ x=(i%8)*128+64;y=(i//8)*128+48
+ size=30 if len(label)>2 else 64
+ while d.textlength(label,font=bold(size))>116:size-=1 # stay inside the 128 px cell
+ d.text((x,y),label,font=bold(size),fill=(24,26,27,255),anchor='mm')
  # Common secondary legends only; no invented complete APL mapping.
  secondary={'Q':'CLEAR','W':'L CONT','E':'R CONT','R':'TAB','T':'LIM','Y':'LOAD','U':'REWIND','I':'SIZE','O':'SAVE','P':'L OFF','A':'?','S':'LIST','D':'DEL','F':'OUT','G':'IN','H':'BRANCH','J':'STOP','K':'RUN','L':'PRINT','Z':'MARK','X':'ERASE','C':'INPUT','V':'VERIFY'}
- if label in secondary:d.text((x,y+35),secondary[label],font=font(13),fill=(45,47,46,255),anchor='mm')
+ if label in secondary:d.text((x,y+52),secondary[label],font=bold(18),fill=(30,32,32,255),anchor='mm')
 # Shift keys carry an outline up arrow, not the word (spot notes 20261222-113514/113554).
 shift_arrow(d,labels.index('SHIFT'))
 im.save(OUT/'5100-key-legends.png',optimize=True)
