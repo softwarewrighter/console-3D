@@ -104,7 +104,8 @@ a photo shadow or a mechanism detail the model simplifies reads as
 each within 8 px in a shared view (model edge, or the photo edge an offset is
 measured against), 3D points within 5 cm, a compatible class (offset, angle
 and corner; offset with extra or missing) and orientation; names only break
-ties, so renamed, split or welded parts keep their items. A removed part's
+ties, so renamed, split or welded parts keep their items. A model edge a fix moved by up to 2.5 cm
+(3D, within the 24 px search radius in the image) keeps its item too. A removed part's
 items are fixed only if no new item is at their place. Suppress rules with
 `near` match by place and class, whatever the part is now called. Two views of 029 give coarse
 cross-checks only: about 10% of the top 20 items were doubtful on review.

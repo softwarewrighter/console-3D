@@ -117,8 +117,8 @@ def _segments(item, view):
 def suppressed(item, rules):
     """The reason of the first rule that covers the item, or None. A rule with
     `near` ([view, x, y, radius px]) is matched by geometry: the item's class
-    (the rule's `class`, else the class in its `key`) and any of its segments'
-    image centres within the radius in that view; its `key` and `part` are then
+    (the rule's `class`, else the class in its `key`) and its main image centre,
+    or half of its edge length, within the radius in that view; its `key` and `part` are then
     not required, so a part renamed, split or welded by a later build stays
     suppressed. Without `near`, `key` and `part` must match by name."""
     for r in rules:
@@ -127,10 +127,13 @@ def suppressed(item, rules):
             continue
         if 'view' in r and r['view'] not in item['views']:
             continue
-        if 'near' in r:
+        if 'near' in r:  # most of the item is there: its main centre, or half its edge length
             v, x, y, rad = r['near']
-            cs = [k.get('centroid_px') for k in _segments(item, v)] or [item.get('per_view', {}).get(v, {}).get('centroid_px')]
-            if not any(c and math.hypot(c[0]-x, c[1]-y) <= rad for c in cs):
+            main = item.get('per_view', {}).get(v, {}).get('centroid_px')
+            segs = _segments(item, v)
+            inside = sum(max(k.get('length_mm') or 0, 1) for k in segs if k.get('centroid_px') and math.hypot(k['centroid_px'][0]-x, k['centroid_px'][1]-y) <= rad)
+            total = sum(max(k.get('length_mm') or 0, 1) for k in segs)
+            if not ((main and math.hypot(main[0]-x, main[1]-y) <= rad) or (total and inside >= .5*total)):
                 continue
         else:
             if 'key' in r and r['key'] != item['key']:
@@ -1537,7 +1540,8 @@ class Geo:
                 if other_run and view in self.reproject and k.get('world_m') and k.get('dir') == 'model':
                     d = self.reproject[view].project(np.asarray(k['world_m']))[0]-np.asarray(k['centroid_px'])
                     bbox = bbox+np.r_[d, d]
-            out.append({'pts': pts, 'wpts': wp, 'bbox': bbox, 'n': n, 'corner': corner})
+            model_side = bool(g and g.get('wpts_side') == 'model')
+            out.append({'pts': pts, 'wpts': wp, 'bbox': bbox, 'n': n, 'corner': corner, 'model_side': model_side})
         self.cache[key] = out
         return out
 
@@ -1564,6 +1568,30 @@ class Geo:
             d3 = float(np.min(np.linalg.norm(a['wpts'][:, None, :]-b['wpts'][None, :, :], axis=2)))
         return di, d3
 
+    def moved_dist(self, a, b, px=24, mm=.025):
+        """Second tier, for a model edge that a fix moved: both segments are model
+        edges whose 3D points lie within mm (a part moved by up to mm), and
+        within px (the walk's search radius) in the image. Returns the 3D distance or None."""
+        if not (a['model_side'] and b['model_side']) or a['wpts'] is None or b['wpts'] is None:
+            return None
+        if self.box_gap(a['bbox'], b['bbox']) > px:
+            return None
+        if not (a['corner'] or b['corner']) and np.any(a['n']) and np.any(b['n']):
+            if angdiff(math.atan2(a['n'][1], a['n'][0]), math.atan2(b['n'][1], b['n'][0])) > math.radians(35):
+                return None
+        d3 = float(np.min(np.linalg.norm(a['wpts'][:, None, :]-b['wpts'][None, :, :], axis=2)))
+        return d3 if d3 <= mm else None
+
+    def item_moved(self, p, c):
+        best = None
+        for v in set(p['per_view']) & set(c['per_view']):
+            for a in self.segs(p, v, True):
+                for b in self.segs(c, v):
+                    r = self.moved_dist(a, b)
+                    if r is not None and (best is None or r < best):
+                        best = r
+        return best
+
     def item_dist(self, p, c, px, mm, oriented=True):
         """Best (image px, 3D m) over the views both items are seen in, or None."""
         best = None
@@ -1582,7 +1610,9 @@ def match_items(prev, cur, geo, px=8, mm=.05):
     side, or the photo edge an offset is measured against), at 3D points within
     `mm` (render depth), with a compatible class and orientation. Part names
     only break ties, so a fix that renames, splits or welds parts does not turn
-    existing edges into new items. Several previous items may pair with one
+    existing edges into new items. Second tier, for an edge the fix moved:
+    model edges of the same class whose 3D points are within 2.5 cm and image
+    within the 24 px search radius. Several previous items may pair with one
     current item (welded parts merge items)."""
     pairs = {}
     for p in prev:
@@ -1591,9 +1621,13 @@ def match_items(prev, cur, geo, px=8, mm=.05):
             if not class_compatible(p['class'], c['class']):
                 continue
             r = geo.item_dist(p, c, px, mm)
-            if r is None:
+            if r is not None:
+                score = r[0]/px+r[1]/mm
+            elif p['class'] == c['class'] and (m := geo.item_moved(p, c)) is not None:
+                score = 2+m/.025  # a model edge the fix moved (second tier)
+            else:
                 continue
-            score = r[0]/px+r[1]/mm+(0 if part_names(p['part']) & part_names(c['part']) else .5)+(0 if p['class'] == c['class'] else .25)
+            score += (0 if part_names(p['part']) & part_names(c['part']) else .5)+(0 if p['class'] == c['class'] else .25)
             if best is None or score < best[0]:
                 best = (score, c)
         if best:
