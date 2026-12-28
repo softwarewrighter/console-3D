@@ -100,7 +100,7 @@ their upstream owners have their own hand-offs beside this file.
 
 ## IBM 029: the punched card node (2026-12-23; moved 2026-12-28)
 
-The IBM 029 GLB (`spot/web/data/029/ibm029.glb`, sha256 `bd673f759a23...`) has
+The IBM 029 GLB (`spot/web/data/029/ibm029.glb`, sha256 `94c99856c498...`; the card node is as in `bd673f759a23`) has
 changed. The model is now at IBM/CHM size (0.91 m wide desk; it was 1.30 m).
 
 **2026-12-28 (029 batch 01):** the whole card path between the end cheeks moved
