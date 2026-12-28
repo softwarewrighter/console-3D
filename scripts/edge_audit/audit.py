@@ -118,9 +118,10 @@ def suppressed(item, rules):
     """The reason of the first rule that covers the item, or None. A rule with
     `near` ([view, x, y, radius px]) is matched by geometry: the item's class
     (the rule's `class`, else the class in its `key`) and its main image centre,
-    or half of its edge length, within the radius in that view; its `key` and `part` are then
+    or half of its edge length, within the radius in that view; its `key` is then
     not required, so a part renamed, split or welded by a later build stays
-    suppressed. Without `near`, `key` and `part` must match by name."""
+    suppressed (a `part` glob, when given, must still match one of the item's
+    part names). Without `near`, `key` must match."""
     for r in rules:
         rcls = r.get('class') or (r['key'].split('|')[0] if r.get('key') else None)
         if rcls and rcls != item['class']:
@@ -135,11 +136,10 @@ def suppressed(item, rules):
             total = sum(max(k.get('length_mm') or 0, 1) for k in segs)
             if not ((main and math.hypot(main[0]-x, main[1]-y) <= rad) or (total and inside >= .5*total)):
                 continue
-        else:
-            if 'key' in r and r['key'] != item['key']:
-                continue
-            if 'part' in r and not fnmatch.fnmatchcase(item['part'], r['part']):
-                continue
+        elif 'key' in r and r['key'] != item['key']:
+            continue
+        if 'part' in r and not any(fnmatch.fnmatchcase(n, r['part']) for n in [item['part']]+sorted(part_names(item['part']))):
+            continue
         return r.get('reason', 'suppressed')
     return None
 
