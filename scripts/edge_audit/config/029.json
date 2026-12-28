@@ -16,7 +16,7 @@
   ],
   "views": {
     "lcm": {
-      "note": "museum table, not the 029 desk; the A4 sign stands on the machine's top; the card standing above the keyboard pod (x 748-967, y 633-672 px) is lcm only and not standard (holder removed at the user's request, 2026-12-23), so it is masked: its edges matched the pod's top and the sill behind it (keyboard batch 029-012 asked for the pod 12 mm higher, against the landmarks and waelder)",
+      "note": "museum table, not the 029 desk; the A4 sign stands on the machine's top; the card standing above the keyboard pod (x 748-967, y 633-672 px) is lcm only and not standard (holder removed at the user's request, 2026-12-23), so it is masked: its edges matched the pod's top and the sill behind it (keyboard batch 029-012 asked for the pod 12 mm higher, against the landmarks and waelder); the A4 sign's occluder reaches its base on the machine's top (y 403 px; hopper batch 029-010 matched the sign's bottom edge)",
       "ignore_groups": [
         "029 desk and legs"
       ],
@@ -25,7 +25,7 @@
           0.412,
           0.125,
           0.565,
-          0.425
+          0.433
         ],
         [
           0.534,
