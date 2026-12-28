@@ -276,15 +276,19 @@ def build_029():
     # desk): a shallow deck slanting toward the operator, then the steep
     # three-field switch panel, then a flat top.
     x0,x1=.075,.51;cx=(x0+x1)/2
-    deck0,deck1,panel1=Vector((0,-.375,.806)),Vector((0,-.215,.834)),Vector((0,-.185,.937))
-    profile('029 keyboard pod body',x0,x1,[(-.38,.7825),(-.38,.80),(deck0.y,deck0.z),(deck1.y,deck1.z),(panel1.y,panel1.z),(-.13,panel1.z),(-.13,.7825)],podwhite,.003)
+    # Keyboard batch retry (029-010/011: the deck's front crease 8 mm high in lcm
+    # and waelder, 25 mm forward or 10 mm down; landmarks frontBL/BR 7-13 px high):
+    # the pod's front foot and the deck's front edge 20 mm further forward.
+    PF=-.40
+    deck0,deck1,panel1=Vector((0,PF+.005,.806)),Vector((0,-.215,.834)),Vector((0,-.185,.937))
+    profile('029 keyboard pod body',x0,x1,[(PF,.7825),(PF,.80),(deck0.y,deck0.z),(deck1.y,deck1.z),(panel1.y,panel1.z),(-.13,panel1.z),(-.13,.7825)],podwhite,.003)
     dd=(deck1-deck0).normalized();dn=Vector((0,-dd.z,dd.y));deckangle=math.atan2(dd.z,dd.y)
     c=(deck0+deck1)/2+dn*.002
     o=kp_box('black keyboard surround',(cx,c.y,c.z),(x1-x0-.02,(deck1-deck0).length-.004,.004),black,.001);o.rotation_euler.x=deckangle
     # Batch 02 (audit 20261223-1254, 029-001): the black deck runs down over the
     # pod's front between the off-white side frames (waelder, cma-11, cma-13); no
     # white front strip or crease there.
-    kp_box('black keyboard front lip',(cx,-.3805,(.7825+deck0.z)/2),(x1-x0-.02,.002,deck0.z-.7825),black,.0005)
+    kp_box('black keyboard front lip',(cx,PF-.0005,(.7825+deck0.z)/2),(x1-x0-.02,.002,deck0.z-.7825),black,.0005)
     atlas=print_material('029 keycap legend atlas','029-keyboard-legends.png',True)
     c=deck0+dd*((deck1-deck0).length/2+.008)+dn*.004
     for i,k in enumerate(json.loads((ROOT/'models/029-keyboard.json').read_text())['keys']):
@@ -333,4 +337,11 @@ def build_029():
                   'are drawn at u < column1_u+(n-1)*column_step_u and appear left of the punch. Node origin: column 1 centre on the '
                   '9-edge, at punch_x_m when n = 1. Cards travel right to left (hopper, punch, read station, stacker); at n = 80 the '
                   'card has moved 0.1746 m left and is still inside the card bed.')
-    reframe(PARTS[pod_start:pod_end],Matrix.Translation(c+Vector((-.024,.016,0)))@Matrix.Diagonal((1.016,1.05,.818,1))@Matrix.Translation(-c))
+    # Keyboard batch (audit base2-558d, locked cameras): batch 02's raise to x0.818
+    # followed the lcm-only card standing above the pod (029-012, a false match):
+    # the top and panel landmarks are 14-31 px high in both views, the top rear
+    # edge has no photo edge within 17 mm in waelder (029-002) and the deck creases
+    # are 9-12 mm high (029-007/010). Height x0.727 (14 mm lower: lcm ~16 mm,
+    # waelder ~12 mm); and 12 mm further left (029-017: 16/11 mm; landmarks
+    # +13/+15 px, ~11/7 mm).
+    reframe(PARTS[pod_start:pod_end],Matrix.Translation(c+Vector((-.036,.016,0)))@Matrix.Diagonal((1.016,1.05,.727,1))@Matrix.Translation(-c))

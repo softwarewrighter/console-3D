@@ -10,7 +10,7 @@ MODEL = {
     'cab topFLo': (-XO, YT, TOP), 'cab topFLi': (XI_L, YT, TOP), 'cab topFRo': (XO, YT, TOP),
     'cab topRLo': (-XO, YR, TOP), 'cab topRRo': (XO, YR, TOP),
     # keyboard pod, x .075-.51: front foot, deck front, deck rear (switch panel foot), panel top, top rear
-    'pod frontBL': (.075, -.38, .7825), 'pod frontBR': (.51, -.38, .7825),
+    'pod frontBL': (.075, -.40, .7825), 'pod frontBR': (.51, -.40, .7825),
     'pod deckRL': (.075, -.215, .834), 'pod deckRR': (.51, -.215, .834),
     'pod panelTL': (.075, -.185, .937), 'pod panelTR': (.51, -.185, .937),
     'pod topRL': (.075, -.13, .937), 'pod topRR': (.51, -.13, .937),
@@ -28,5 +28,5 @@ MODEL = {n: _reframe(n, p) for n, p in MODEL.items()}
 # (1.016, 1.05, .818), then 24 mm left and 16 mm back.
 def _pod(p):
     c = (.2047, -.2275, DESK_TOP)
-    return tuple(c[i] + (p[i] - c[i]) * k + d for i, (k, d) in enumerate(zip((1.016, 1.05, .818), (-.024, .016, 0))))
+    return tuple(c[i] + (p[i] - c[i]) * k + d for i, (k, d) in enumerate(zip((1.016, 1.05, .727), (-.036, .016, 0))))
 MODEL = {n: (_pod(p) if n.startswith('pod') else p) for n, p in MODEL.items()}
