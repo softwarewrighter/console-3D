@@ -1,7 +1,7 @@
 """Named 3D landmarks on the IBM 029 (Blender coords, metres), from scripts/keypunch_scene.py
 (design frame of bd673f759a23, reframed as the build does: SX, SZ, DESK_TOP). Group = first word; 'cab' (end cheeks and plinth) is the fixed
 reference, 'pod' (keyboard pod) and 'desk' get fitted shifts and scales."""
-XO, XI_L, XI_R = .5725, -.435-.027/.70, .478-.022/.70  # cheek outer x, inner x (left, right); batch 01 2026-12-28
+XO, XI_L, XI_R = .5725, -.435-.027/.70, .478-.010/.70  # cheek outer x, inner x (left, right); batch 01 2026-12-28
 KZ = .869+.014/.715; KY = -.045+(KZ-.869)*.4757/.8796  # band knee (batch 01)
 TOP, YT, YR = 1.165, .12, .33             # top, top front edge y, rear y
 MODEL = {

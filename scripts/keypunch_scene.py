@@ -63,7 +63,10 @@ CARD_W,CARD_H=.187/SX,.0826/SZ
 # cheek's inner edge was still 10/8 mm right (lcm/waelder), 27 mm in all, as the
 # landmark topFLi says. The fillers that span the cheeks reach the new inner edges.
 CP_DX=-.022/SX;CHEEK_L_DX=-.027/SX
-XL_IN,XR_IN=-.435+CHEEK_L_DX,.478+CP_DX  # inner faces of the left and right cheeks
+# Hopper batch (base4-8bca): the right cheek's inner edge reads 12 mm right of the
+# model's (029-004: lcm 14, waelder 10 mm) and the feed roller beside it 14-16 mm
+# right (029-021), so the right cheek's inner face moves 10 mm left, not 22.
+XL_IN,XR_IN=-.435+CHEEK_L_DX,.478-.010/SX  # inner faces of the left and right cheeks
 # Band knee (top of the lower front band, where the inclined face starts), moved up
 # the face plane 14 mm in height (029-006: band top crease 16 mm low in lcm, 14 mm
 # in waelder): design z .869 -> .869+.014/SZ. The sill's top (old z .904) drops to
@@ -226,7 +229,8 @@ def build_029():
     g=eq_group('029 right card hopper and throat');start=len(PARTS)
     # Hopper cover block and the IBM 29 cover stand proud of the face; their
     # faces keep its slope.
-    kp_unit('hopper left cover block',.106,.237,.156,.04,TOP,.09,body)
+    # Its front face ends 19 mm higher (029-005: lcm 22, waelder 16 mm): s .156 -> .186.
+    kp_unit('hopper left cover block',.106,.237,.186,.04,TOP,.09,body)
     kp_unit('IBM 29 cover',.237,.536,.168,.06,TOP-.006,.062,body)
     c=FP(.246,.0605);pc_plate('029 IBM 29 head nameplate',(.4265,c.y,c.z),.10,.019,labelmat,FACE_A)
     # Hopper (step 055): a well open from above, nothing over it, so the operator
@@ -265,9 +269,10 @@ def build_029():
     # Right bed: aluminium with the V-shaped wire card lever, a chrome roller
     # and the dark feed throat.
     kp_fbox('right aluminium bed plate',.20,.41,.07,.15,-.066,-.06,alu,0)
-    kp_fbox('right feed throat',.41,.478,.07,.15,-.066,-.06,black,0)
+    kp_fbox('right feed throat',.41,XR_IN-CP_DX,.07,.15,-.066,-.06,black,0)
     pc_cable('029 V wire card lever',[tuple(Vector((x,0,0))+FP(s,-.045)) for x,s in ((.275,.122),(.293,.088),(.30,.086),(.307,.088),(.325,.122))],.0015,metal)
-    c=FP(.105,-.035);cyl('029 right chrome feed roller',(.443,c.y,c.z),.03,.06,alu,tuple(FACE_D),24)
+    c=FP(.105,-.035);cyl('029 right chrome feed roller',(.443+.016/SX,c.y,c.z),  # 029-021: 14/16 mm right
+.03,.06,alu,tuple(FACE_D),24)
     kp_fbox('right feed dark window',.37,.40,.075,.10,-.06,-.054,black,0)
     eq_own(g,start)
 
