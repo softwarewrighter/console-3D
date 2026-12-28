@@ -52,6 +52,24 @@ SX,SZ,DESK_TOP=.70,.715,.7165
 # Real cards (187 x 82.6 mm) once reframed, so the hopper and stacker hold a real
 # deck; the old 1.3x card enlargement made up for the 1.43x width.
 CARD_W,CARD_H=.187/SX,.0826/SZ
+# Batch 01 (audit work/audit/029/base-20261228, locked cameras): everything between
+# the end cheeks sits 18 mm (reframed) too far right. Per-assembly edge alignment
+# under the cabinet-only camera: stacker -22/-27 px, program unit -26/-28, hopper
+# -24/-25 (lcm/waelder; about 19-21 mm), cabinet 0 px; the left cheek's inner edge
+# 19/11 mm left (029-001/002), the right cheek's 11 mm left (029-025), landmark
+# topFLi 27 mm. So the interior moves CP_DX (design frame, /SX), the left cheek
+# narrows and the right one widens by as much. Retry: the re-audit (b01-locked-try1)
+# left a global -5.1/-4.4 px x residual (about 4 mm), so 22 mm; and the left
+# cheek's inner edge was still 10/8 mm right (lcm/waelder), 27 mm in all, as the
+# landmark topFLi says. The fillers that span the cheeks reach the new inner edges.
+CP_DX=-.022/SX;CHEEK_L_DX=-.027/SX
+XL_IN,XR_IN=-.435+CHEEK_L_DX,.478+CP_DX  # inner faces of the left and right cheeks
+# Band knee (top of the lower front band, where the inclined face starts), moved up
+# the face plane 14 mm in height (029-006: band top crease 16 mm low in lcm, 14 mm
+# in waelder): design z .869 -> .869+.014/SZ. The sill's top (old z .904) drops to
+# the knee (029-003: the sill crease 12 mm high in lcm, 10 mm in waelder), so the
+# band runs straight into the flat sill; under the bed's foot it is dark.
+KNEE_Z=.869+.014/SZ;KNEE=(-.045+(KNEE_Z-.869)*.4757/.8796,KNEE_Z);SILL_Z=KNEE_Z
 
 def reframe(parts,T):
     """Bake the world-space affine T into each part's mesh (bevels stay round)."""
@@ -108,14 +126,19 @@ def build_029():
 
     g=eq_group('029 structural head enclosure');start=len(PARTS)
     # End cheeks are trapezoids: short lower band, long inclined front edge, flat top.
-    cheek=[(-.057,.794),(-.045,.869),(.12,TOP),(.33,TOP),(.33,.794)]
-    profile('029 left end cheek',-.5725,-.435,cheek,body,.003)
-    profile('029 right end cheek',.478,.5725,cheek,body,.003)
+    # Batch 01: the cheeks stand on a full-width lower band (029-008: the photos show
+    # no seam between band and cheek, nor a crease across the cheek's front at the
+    # band top); each cheek is the trapezoid above the band plus its rear part.
+    cheek=[KNEE,(.12,TOP),(.33,TOP),(.33,.794),(.30,.794),(.30,SILL_Z)]
+    profile('029 left end cheek',-.5725,XL_IN,cheek,body,.003)
+    profile('029 right end cheek',XR_IN,.5725,cheek,body,.003)
     # Lower front band, sloping back slightly, and the sill the card bed stands on.
-    profile('029 lower front band and bed sill',-.435,.478,[(-.057,.794),(-.045,.869),(-.026,.904),(.30,.904),(.30,.794)],body,.002)
+    profile('029 lower front band and bed sill',-.5725,.5725,[(-.057,.794),KNEE,(.30,SILL_Z),(.30,.794)],body,.002)
     kp_box('dark plinth',(0,.136,.788),(1.138,.381,.011),black,0)
-    kp_box('rear head panel',(.0215,.315,(TOP-.001+.794)/2),(.913,.030,TOP-.001-.794),body,.002)
-    kp_box('dark interior behind card path',(.02,.215,.9675),(.91,.17,.125),black,0)
+    interior_start=len(PARTS)
+    kp_box('rear head panel',((XL_IN+XR_IN)/2,.315,(TOP-.001+.794)/2),(XR_IN-XL_IN,.030,TOP-.001-.794),body,.002)
+    kp_box('dark interior behind card path',((XL_IN+XR_IN)/2,.215,.9675),(XR_IN-XL_IN-.003,.17,.125),black,0)
+    kp_box('dark recess under card bed',((XL_IN+XR_IN)/2,.135,(SILL_Z+.906)/2),(XR_IN-XL_IN-.003,.33,.906-SILL_Z),black,0)
     # Stacker rear rim, behind the stacker opening in the top.
     kp_box('stacker rear top rim',(-.291,.28,TOP-.0205),(.288,.04,.04),body,.002)
     eq_own(g,start)
@@ -137,9 +160,9 @@ def build_029():
     for x0,x1 in ((-.364,-.30),(-.22,-.158)):cyl('029 stacker feed roller',((x0+x1)/2,c.y,c.z),.02,x1-x0,alu,(1,0,0),24)
     kp_fbox('stacker feed pressure block',-.30,-.22,.155,.195,-.05,-.006,black,.002)
     # Left bed: aluminium, two slots, the wire card lever.
-    kp_fbox('left aluminium bed plate',-.435,-.161,.07,.15,-.066,-.06,alu,0)
+    kp_fbox('left aluminium bed plate',XL_IN-CP_DX,-.161,.07,.15,-.066,-.06,alu,0)
     # Dark mechanism above the bed, under the units, across the whole path.
-    kp_fbox('dark mechanism band above bed',-.435,.478,.15,.20,-.066,-.06,black,0)
+    kp_fbox('dark mechanism band above bed',XL_IN-CP_DX,.478,.15,.20,-.066,-.06,black,0)
     for x in (-.375,-.215):kp_fbox('left bed slot',x,x+.016,.076,.092,-.0605,-.058,black,0)
     pc_cable('029 left wire card lever',[tuple(Vector((x,0,0))+FP(s,-.045)) for x,s in ((-.165,.097),(-.29,.097),(-.298,.087),(-.29,.078),(-.165,.081))],.0014,metal)
     # Read station casting at the stacker end of the bed.
@@ -153,7 +176,7 @@ def build_029():
     kp_fbox('post shadow bed',.16,.20,.07,.15,-.066,-.06,black,0)
     c=FP(.125,-.035);cyl('029 chrome pressure bar',(-.045,c.y,c.z),.003,.11,alu,(1,0,0),12)
     c=FP(.09,-.059);cyl('029 bed screw',(0,c.y,c.z),.004,.003,black,tuple(FACE_N),12)
-    for x0,x1 in ((-.10,-.02),(0,.10),(.205,.40)):kp_box('bed lip strip',((x0+x1)/2,-.012,.905),(x1-x0,.024,.002),alu,0)
+    for x0,x1 in ((-.10,-.02),(0,.10),(.205,.40)):kp_box('bed lip strip',((x0+x1)/2,-.012,SILL_Z+.001),(x1-x0,.024,.002),alu,0)
     c=FP(.115,-.03);cyl('029 thin centre post',(.178,c.y,c.z),.005,.09,alu,tuple(FACE_D),12)
     kp_fbox('centre post foot',.13,.20,.04,.075,-.035,0,body,.002)
     # The card being punched. Cards travel right to left; the punch station is just
@@ -272,6 +295,7 @@ def build_029():
     # No card holder: the card standing above the pod is in lcm only, not standard
     # (user, 2026-12-23); the pod's top stays flat with no add-ons.
     eq_own(g,start);pod_end=len(PARTS)
+    reframe(PARTS[interior_start:pod_start],Matrix.Translation((CP_DX,0,0)))  # batch 01, see CP_DX
 
     # REFRAME (see SX, SZ above): desk and legs scale from the floor, the machine
     # and keyboard from the desk top, which drops from .7825 to DESK_TOP.
@@ -290,7 +314,7 @@ def build_029():
     # columns .087 in apart, 7.375 x 3.25 in (GA24-3332-6). Card motion data
     # for sw-apl as glTF extras (glTF axes: x right, y up, z toward the front).
     bpy.context.view_layer.update();W=card.matrix_world.copy()
-    c1=.251*.0254;pivot=Vector((px*SX+c1,0,0))+Vector((0,*[(Matrix.Translation((0,0,DESK_TOP-.7825*SZ))@Matrix.Diagonal((SX,1,SZ,1))@FP(.07,w0+t).to_4d()).to_3d()[i] for i in (1,2)]))
+    c1=.251*.0254;pivot=Vector(((px+CP_DX)*SX+c1,0,0))+Vector((0,*[(Matrix.Translation((0,0,DESK_TOP-.7825*SZ))@Matrix.Diagonal((SX,1,SZ,1))@FP(.07,w0+t).to_4d()).to_3d()[i] for i in (1,2)]))
     local=W.inverted()@pivot;card.data.transform(Matrix.Translation(-local));card.matrix_world=W@Matrix.Translation(local)
     card['punch_x_m']=round(pivot.x,5)
     card['column_pitch_m']=.0022098;card['columns']=80

@@ -1,11 +1,12 @@
 """Named 3D landmarks on the IBM 029 (Blender coords, metres), from scripts/keypunch_scene.py
-(design frame of d28eecfb01cd, reframed as the build does: SX, SZ, DESK_TOP). Group = first word; 'cab' (end cheeks and plinth) is the fixed
+(design frame of bd673f759a23, reframed as the build does: SX, SZ, DESK_TOP). Group = first word; 'cab' (end cheeks and plinth) is the fixed
 reference, 'pod' (keyboard pod) and 'desk' get fitted shifts and scales."""
-XO, XI_L, XI_R = .5725, -.435, .478      # cheek outer x, inner x (left, right)
+XO, XI_L, XI_R = .5725, -.435-.027/.70, .478-.022/.70  # cheek outer x, inner x (left, right); batch 01 2026-12-28
+KZ = .869+.014/.715; KY = -.045+(KZ-.869)*.4757/.8796  # band knee (batch 01)
 TOP, YT, YR = 1.165, .12, .33             # top, top front edge y, rear y
 MODEL = {
     'cab plinthFL': (-XO, -.057, .794), 'cab plinthFR': (XO, -.057, .794),
-    'cab bandFL': (-XO, -.045, .869), 'cab bandFR': (XO, -.045, .869),
+    'cab bandFL': (-XO, KY, KZ), 'cab bandFR': (XO, KY, KZ),
     'cab topFLo': (-XO, YT, TOP), 'cab topFLi': (XI_L, YT, TOP), 'cab topFRo': (XO, YT, TOP),
     'cab topRLo': (-XO, YR, TOP), 'cab topRRo': (XO, YR, TOP),
     # keyboard pod, x .075-.51: front foot, deck front, deck rear (switch panel foot), panel top, top rear

@@ -98,10 +98,15 @@ under `docs/live/<model>/` and `docs/spot/data/<model>/`. The 1130 and 5100
 are built from the vendored copies in `external/` (see their `VENDORED.md`);
 their upstream owners have their own hand-offs beside this file.
 
-## IBM 029: the punched card node (2026-12-23)
+## IBM 029: the punched card node (2026-12-23; moved 2026-12-28)
 
-The IBM 029 GLB (`spot/web/data/029/ibm029.glb`, sha256 `9d826046bcc8...`) has
+The IBM 029 GLB (`spot/web/data/029/ibm029.glb`, sha256 `bd673f759a23...`) has
 changed. The model is now at IBM/CHM size (0.91 m wide desk; it was 1.30 m).
+
+**2026-12-28 (029 batch 01):** the whole card path between the end cheeks moved
+22 mm left (measured against the photos), the card and punch station with it.
+Only x values changed: `punch_x_m` 0.11838 -> 0.09638 and the node's origin x
+by the same amount. Node name, extras' meaning and UVs are unchanged.
 
 - The node **`static 029 punched card print`** is the card in the transport, at
   the punch station. It is one card and nothing else: a 0.18 mm thick box, 24
@@ -115,11 +120,11 @@ changed. The model is now at IBM/CHM size (0.91 m wide desk; it was 1.30 m).
 
 - **Pivot.** The node's origin is the centre line of column 1 on the card's
   9-edge (bottom), on the printed face.
-  - glTF translation: (0.11838, 0.80203, -0.04091).
-  - Blender (Z up, front -Y): (0.11838, 0.04091, 0.80203).
+  - glTF translation: (0.09638, 0.80203, -0.04091).
+  - Blender (Z up, front -Y): (0.09638, 0.04091, 0.80203).
   - The node has no rotation or scale, and its parent is the identity.
 - **Bounds at rest** (column 1 under the punch), Blender coordinates:
-  x 0.112 .. 0.299, y 0.0409 .. 0.0907, z 0.802 .. 0.868. That is 187 mm wide
+  x 0.090 .. 0.277, y 0.0409 .. 0.0907, z 0.802 .. 0.868. That is 187 mm wide
   and 82.6 mm up the inclined card bed, 37 degrees from vertical. In glTF,
   (x, y, z) is (x, z, -y).
 
@@ -138,7 +143,7 @@ changed. The model is now at IBM/CHM size (0.91 m wide desk; it was 1.30 m).
 
 | key | value |
 |---|---|
-| `punch_x_m` | 0.11838: glTF x of the punch line, where the current column is punched and printed |
+| `punch_x_m` | 0.09638: glTF x of the punch line, where the current column is punched and printed |
 | `column_pitch_m` | 0.0022098 (0.087 in) |
 | `columns` | 80 |
 | `motion_axis` | [-1, 0, 0] in glTF: to the left, along the bed |
@@ -161,12 +166,12 @@ p11). So at column n:
 
 | column n | offset along motion_axis | node x | card spans (glTF x) | column n's u |
 |---|---|---|---|---|
-| 1 | 0 | 0.11838 | 0.1120 .. 0.2990 | 0.034034 |
-| 2 | 0.0022098 | 0.11617 | 0.1098 .. 0.2968 | 0.045831 |
-| 80 | 0.1745742 | -0.05619 | -0.0626 .. 0.1244 | 0.966 (= 0.034034 + 79 x 0.011797) |
+| 1 | 0 | 0.09638 | 0.0900 .. 0.2770 | 0.034034 |
+| 2 | 0.0022098 | 0.09417 | 0.0878 .. 0.2748 | 0.045831 |
+| 80 | 0.1745742 | -0.07819 | -0.0846 .. 0.1024 | 0.966 (= 0.034034 + 79 x 0.011797) |
 
 The whole travel stays inside the card bed opening, which runs from
-x -0.304 to 0.335. The punch station block (x 0.091 .. 0.140) stands in front
+x -0.331 to 0.313. The punch station block (x 0.069 .. 0.118) stands in front
 of the card near the punch line, as on the machine. The read station casting
-(x -0.113 .. -0.070) is just beyond the card's left edge at column 80, about
+(x -0.135 .. -0.092) is just beyond the card's left edge at column 80, about
 one card length from the punch.
