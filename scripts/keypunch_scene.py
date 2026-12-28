@@ -216,10 +216,13 @@ def build_029():
     g=eq_group('029 program drum cover');start=len(PARTS)
     # A separate box standing proud of the deck, front on the face plane, with a
     # narrow vertical window onto the drum.
-    for x0,x1 in ((-.147,.002),(.056,.106)):kp_unit('program unit cover',x0,x1,.193,0,TOP+.003,.30,body)
-    kp_unit('program window dark recess',.002,.056,.205,-.035,TOP-.007,.30,black,.001)
+    # Program unit batch (audit base7-fdc2, 029-010): the cover's foot is 9 mm lower
+    # (lcm 7, waelder 11 mm): s .193 -> .179, the window sill and recess with it.
+    PU_S0=.193-.009/(.8796*SZ)
+    for x0,x1 in ((-.147,.002),(.056,.106)):kp_unit('program unit cover',x0,x1,PU_S0,0,TOP+.003,.30,body)
+    kp_unit('program window dark recess',.002,.056,PU_S0+.012,-.035,TOP-.007,.30,black,.001)
     kp_box('program cover over window',(.029,.20,TOP-.002),(.054,.20,.010),body,.001)
-    kp_fbox('program window sill',.002,.056,.193,.205,-.035,0,body,.001)
+    kp_fbox('program window sill',.002,.056,PU_S0,PU_S0+.012,-.035,0,body,.001)
     c=FP(.27,-.024);cyl('029 program drum with card',(.029,c.y,c.z),.021,.13,paper,tuple(FACE_D),24)
     for s in (.22,.24,.26,.28,.30,.32):
         c=FP(s,-.024);cyl('029 program card row mark',(.029,c.y,c.z),.0212,.0009,black,tuple(FACE_D),24)
