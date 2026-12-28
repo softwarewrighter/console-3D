@@ -1117,7 +1117,7 @@ def build_hotspots(items, results, model_id, link_m=.07):
             classes[it['class']] = classes.get(it['class'], 0)+1
         views = sorted({v for it in members for v in it['views']})
         P = np.array([it['world_m'] for it in members])
-        w = np.array([it['severity'] for it in members])
+        w = np.array([it['severity'] for it in members], float)+1e-6  # items of severity 0 (zero-length)
         c = (P*w[:, None]).sum(0)/w.sum()
         share = float(np.average([it['part_bad_share'] for it in members], weights=w))
         dark = [it for it in members if it.get('luma_photo') is not None and it['luma_model'] is not None
