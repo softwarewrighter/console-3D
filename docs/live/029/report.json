@@ -1,11 +1,11 @@
 {
   "model": "029",
-  "generated_utc": "2026-12-28T20:39:43.772657+00:00",
+  "generated_utc": "2026-12-28T20:46:01.610036+00:00",
   "blender": "5.3.0",
   "mesh_count": 35,
   "triangle_count": 10880,
   "draw_calls": 35,
-  "glb_bytes": 960020,
+  "glb_bytes": 963120,
   "dimensions_m": [
     0.9099999666213989,
     0.7850000262260437,
@@ -16,7 +16,7 @@
   "ambient_occlusion": {
     "image": "ibm029-ao.jpg",
     "size_px": 1024,
-    "jpeg_bytes": 182137,
+    "jpeg_bytes": 184950,
     "samples": 512,
     "distance_m": 0.1061,
     "uv_map": "ambient occlusion",
@@ -35,6 +35,6 @@
     "hidden_while_baking": [],
     "clear_faces_removed_while_baking": [],
     "uv_packing": "smart_project margin (pack_islands left islands outside the image)",
-    "uv_coverage": 0.743
+    "uv_coverage": 0.747
   }
 }
