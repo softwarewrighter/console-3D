@@ -108,20 +108,34 @@ def load_suppress(model_id):
     return out
 
 
+def _segments(item, view):
+    """An item's segments in one view: live clusters, or a saved backlog's segments_detail."""
+    pv = item.get('per_view', {}).get(view, {})
+    return pv.get('clusters') or pv.get('segments_detail') or []
+
+
 def suppressed(item, rules):
+    """The reason of the first rule that covers the item, or None. A rule with
+    `near` ([view, x, y, radius px]) is matched by geometry: the item's class
+    (the rule's `class`, else the class in its `key`) and any of its segments'
+    image centres within the radius in that view; its `key` and `part` are then
+    not required, so a part renamed, split or welded by a later build stays
+    suppressed. Without `near`, `key` and `part` must match by name."""
     for r in rules:
-        if 'key' in r and r['key'] != item['key']:
-            continue
-        if 'part' in r and not fnmatch.fnmatchcase(item['part'], r['part']):
-            continue
-        if 'class' in r and r['class'] != item['class']:
+        rcls = r.get('class') or (r['key'].split('|')[0] if r.get('key') else None)
+        if rcls and rcls != item['class']:
             continue
         if 'view' in r and r['view'] not in item['views']:
             continue
-        if 'near' in r:  # [view, x, y, radius px]
+        if 'near' in r:
             v, x, y, rad = r['near']
-            c = item['per_view'].get(v, {}).get('centroid_px')
-            if not c or math.hypot(c[0]-x, c[1]-y) > rad:
+            cs = [k.get('centroid_px') for k in _segments(item, v)] or [item.get('per_view', {}).get(v, {}).get('centroid_px')]
+            if not any(c and math.hypot(c[0]-x, c[1]-y) <= rad for c in cs):
+                continue
+        else:
+            if 'key' in r and r['key'] != item['key']:
+                continue
+            if 'part' in r and not fnmatch.fnmatchcase(item['part'], r['part']):
                 continue
         return r.get('reason', 'suppressed')
     return None
@@ -496,6 +510,11 @@ def analyse_view(model, c, cfg, args, glb, cache, stamp_dir):
     photo = cv2.imread(str(ROOT/c['photo_path']) if 'photo_path' in c else str(DATA/model['id']/f'{view}-photo.jpg'))
     H, W = photo.shape[:2]
     camera = c['camera'] if 'exact' in c.get('camera', {}) else {'exact': json.loads((DATA/model['id']/f'{view}-camera.json').read_text())}
+    if args.cameras:  # {view: exact camera}, e.g. the comparison cameras an older GLB was built against
+        cams = json.loads(Path(args.cameras).read_text())
+        if view in cams:
+            camera = {'exact': cams[view].get('exact', cams[view])}
+            c = {**c, 'camera': camera}
     vcfg = cfg.get('views', {}).get(view, {})
     ignore_pat = cfg.get('ignore_parts', [])+vcfg.get('ignore_parts', [])
     ignore_groups = vcfg.get('ignore_groups', [])+cfg.get('ignore_groups', [])
@@ -564,7 +583,15 @@ def analyse_view(model, c, cfg, args, glb, cache, stamp_dir):
           f"rot {al['initial']['rot_deg']:+.2f} deg, scale {al['initial']['scale']:.4f}); chamfer {al['initial']['chamfer_before']:.2f} -> {al['initial']['chamfer_after']:.2f}")
     al['compensated'] = None
     al['camera_resolve'] = False
-    if al['initial']['rms_px'] > args.align_max and not args.no_compensate:
+    locked = args.locked_camera if args.locked_camera is not None else 'exact' in c.get('camera', {})
+    al['locked'] = bool(locked)
+    if locked and al['initial']['rms_px'] > args.align_max:
+        # the comparison's camera is used as is (items keep their place from run to
+        # run); the residual similarity is only reported
+        al['warning'] = (f"residual misalignment {al['initial']['rms_px']:.1f} px rms > {args.align_max:g} px with the locked "
+                         f"camera: part of the model may be misplaced, or the camera needs a landmark re-solve")
+        print(f"  {view}: WARNING {al['warning']}")
+    if al['initial']['rms_px'] > args.align_max and not args.no_compensate and not locked:
         # the camera itself: pose and focal against the photo edges, then a fresh render
         new, before, after, moved, p = refine_camera(cam, m['me_kept'], m['mori'], m['depth'], pe_strong & m['valid'], pori)
         al['camera_refine'] = {'chamfer_before': before, 'chamfer_after': after, 'rms_move_px': moved,
@@ -673,6 +700,39 @@ def overlap(a, b, pad):
 
 
 # ----------------------------------------------------------------- clustering
+GEOM_PTS = 24  # points kept per segment for matching items between runs
+
+
+def _decimate(a, n=GEOM_PTS):
+    a = np.asarray(a, float).reshape(-1, 2)
+    return a if len(a) <= n else a[np.linspace(0, len(a)-1, n).round().astype(int)]
+
+
+def seg_geom(ctx, model_xy, photo_xy, normal):
+    """Where a segment is, for matching items between runs: its model-side
+    image points (a model edge; None for a photo edge the model lacks), its
+    photo-side image points (the photo edge; None for a model edge with no
+    photo edge), the 3D points of its model side from the render depth, and its
+    image normal. Photo-side points do not move with the camera; model-side
+    points are re-projected from the 3D points when the cameras differ."""
+    W, H = ctx['W'], ctx['H']
+    g = {'normal': np.round(normal, 3).tolist()}
+    anchor = None
+    if model_xy is not None and len(model_xy):
+        m = _decimate(model_xy)
+        g['mpts'] = m.round(1).tolist()
+        anchor = m
+    if photo_xy is not None and len(photo_xy):
+        p = _decimate(photo_xy)
+        g['ppts'] = p.round(1).tolist()
+        anchor = p if anchor is None else anchor
+    xi = np.clip(np.rint(anchor).astype(int), 0, [W-1, H-1])
+    z = ctx['depth'][xi[:, 1], xi[:, 0]]
+    g['wpts'] = ctx['cam'].backproject(anchor, z).round(4).tolist()
+    g['wpts_side'] = 'model' if 'mpts' in g else 'photo'
+    return g
+
+
 def axis_move(ctx, xy, normal, t_px):
     """World axis whose image motion best explains moving the model edge at xy
     by t_px along `normal`, and the mm along it. Returns (axis, mm, alignment, alts)."""
@@ -741,6 +801,13 @@ def make_cluster(cls, direction, idx, s, off, ctx, conf):
     pl = cv2.cvtColor(ctx['photo'][y0:y1, x0:x1], cv2.COLOR_BGR2GRAY).mean()
     ml = cv2.cvtColor(ctx['shaded'][y0:y1, x0:x1], cv2.COLOR_BGR2GRAY).mean()
     k['luma_photo'], k['luma_model'] = round(float(pl), 1), round(float(ml), 1)
+    n_s = s['n'][idx]
+    fin = np.isfinite(o)
+    shifted = xy[fin]+o[fin][:, None]*n_s[fin]
+    if direction == 'model':  # model edge at xy; matched photo edge at xy + t n
+        k['geom'] = seg_geom(ctx, xy, shifted if cls in ('offset', 'angle') else None, nvec)
+    else:  # photo edge at xy; matched model edge at xy + t n
+        k['geom'] = seg_geom(ctx, shifted if cls == 'offset' else None, xy, nvec)
     return k
 
 
@@ -852,7 +919,8 @@ def corner_items(mc, pc, s, off, ctx, args, me, pe, owner):
                     'displacement_px': dv.round(1).tolist(), 'normal': nvec.round(3).tolist(), 'conf': .6,
                     'world_m': ctx['cam'].backproject(mc[i], z)[0].round(4).tolist(),
                     'move': {'axis': ax, 'mm': mm, 'alignment': alignq, 'alternatives': alts},
-                    'luma_photo': None, 'luma_model': None})
+                    'luma_photo': None, 'luma_model': None,
+                    'geom': seg_geom(ctx, mc[i][None], pc[jj][None], nvec) | {'corner': True}})
     return out
 
 
@@ -1207,8 +1275,8 @@ def write_reports(out, model, glb, glb_sha, results, items, dropped, args, t_tot
     def slim(it):
         d = {k: v for k, v in it.items() if k != 'per_view'}
         d['per_view'] = {v: {kk: vv for kk, vv in pv.items() if kk != 'clusters'} | {
-            'segments_detail': [{kk: k[kk] for kk in ('class', 'dir', 'centroid_px', 'bbox', 'length_mm', 'offset_px', 'offset_mm', 'edge_type', 'world_m', 'move') if kk in k}
-                                for k in pv['clusters'][:12]]} for v, pv in it['per_view'].items()}
+            'segments_detail': [{kk: k[kk] for kk in ('class', 'dir', 'centroid_px', 'bbox', 'length_mm', 'offset_px', 'offset_mm', 'edge_type', 'world_m', 'move', 'normal', 'geom') if kk in k}
+                                for k in pv['clusters'][:40]]} for v, pv in it['per_view'].items()}
         return d
     backlog = {'model': model['id'], 'name': model.get('name'), 'generated': datetime.now().isoformat(timespec='seconds'),
                'glb': str(Path(glb).relative_to(ROOT)) if str(glb).startswith(str(ROOT)) else str(glb), 'glb_sha256_12': glb_sha,
@@ -1235,7 +1303,8 @@ def write_reports(out, model, glb, glb_sha, results, items, dropped, args, t_tot
         crs = '%.2f -> %.2f' % (cr['chamfer_before'], cr['chamfer_after']) if cr else '-'
         afs = '%.1f, %.2f' % (af['rms_px'], af['chamfer_now']) if af else '-'
         lines.append(f"| {v} | {i['rms_px']:.1f} | {i['tx']:+.1f}, {i['ty']:+.1f} | {i['rot_deg']:+.2f} | {i['scale']:.4f} | "
-                     f"{a['compensated'] or 'no'} | {crs} | {afs} | {'FLAG' if a['camera_resolve'] else '-'} |")
+                     f"{'locked camera' if a.get('locked') else (a['compensated'] or 'no')} | {crs} | {afs} | "
+                     f"{'FLAG' if a['camera_resolve'] else ('WARN > %g px' % args.align_max if a.get('warning') else '-')} |")
     for v, r in results.items():
         cr = r['alignment'].get('camera_refine')
         if cr:
@@ -1404,8 +1473,10 @@ def make_batches(items, results, cfg, args, out, run_dir_rel):
              '(docs/refinement.md, "Measuring against photos") rather than editing parts.', '', '## Alignment', '']
     for v, r in results.items():
         a = r['alignment']
-        lines.append(f"- {v}: residual global misalignment {a['initial']['rms_px']:.1f} px rms; compensated: "
-                     f"{a['compensated'] or 'no'}; camera re-solve flagged: {'yes' if a['camera_resolve'] else 'no'}")
+        lines.append(f"- {v}: residual global misalignment {a['initial']['rms_px']:.1f} px rms (shift {a['initial']['tx']:+.1f}, "
+                     f"{a['initial']['ty']:+.1f} px, rot {a['initial']['rot_deg']:+.2f} deg, scale {a['initial']['scale']:.4f}); "
+                     + ('camera locked (not refined)' + (f"; WARNING: {a['warning']}" if a.get('warning') else '') if a.get('locked') else
+                        f"compensated: {a['compensated'] or 'no'}; camera re-solve flagged: {'yes' if a['camera_resolve'] else 'no'}"))
         if a.get('camera_refine'):
             e = a['camera_refine']['exact']
             lines.append(f"  refined camera: `{json.dumps({k: (np.round(x, 5).tolist() if isinstance(x, list) else round(x, 4)) for k, x in e.items()})}`")
@@ -1417,33 +1488,145 @@ def make_batches(items, results, cfg, args, out, run_dir_rel):
     return index, cams
 
 
-def match_items(prev, cur, px=50, mm=60):
-    """Pair previous items with current ones of the same part at the same place
-    (a shared view's image centre within px, or 3D within mm). Same class first."""
+CLASS_COMPAT = {frozenset(p) for p in (('offset', 'angle'), ('offset', 'corner'), ('angle', 'corner'),
+                                       ('offset', 'extra'), ('offset', 'missing'), ('angle', 'extra'), ('angle', 'missing'))}
+
+
+def class_compatible(a, b):
+    """Same class, or classes one edge can move between as it gets better or
+    worse: an offset beyond the search radius reads as extra + missing; an
+    offset along a rotated edge as an angle; a corner sits on offsets. An extra
+    (model edge, no photo edge) and a missing (photo edge, no model edge) are
+    different edges."""
+    return a == b or frozenset((a, b)) in CLASS_COMPAT
+
+
+def part_names(part):
+    return {re.sub(r'\.\d+$', '', n.strip()) for n in (part or '').split(' or ') if n.strip()}
+
+
+class Geo:
+    """Image and 3D geometry of items, per view, for matching between runs.
+    `reproject`: {view: Camera} for views whose camera differs between the
+    runs: the previous run's model-side points are re-projected from their 3D
+    points (photo-side points stay: they are photo pixels)."""
+
+    def __init__(self, reproject=None):
+        self.reproject = reproject or {}
+        self.cache = {}
+
+    def segs(self, item, view, other_run=False):
+        key = (id(item), view, other_run)
+        if key in self.cache:
+            return self.cache[key]
+        out = []
+        for k in _segments(item, view):
+            g = k.get('geom')
+            n = np.asarray(k.get('normal') or (g or {}).get('normal') or [0, 0], float)
+            corner = k.get('class') == 'corner' or bool((g or {}).get('corner'))
+            if g:
+                mp = np.asarray(g.get('mpts', []), float).reshape(-1, 2)
+                wp = np.asarray(g.get('wpts', []), float).reshape(-1, 3)
+                if other_run and view in self.reproject and g.get('wpts_side') == 'model' and len(wp):
+                    mp = self.reproject[view].project(wp)
+                pts = np.vstack([mp, np.asarray(g.get('ppts', []), float).reshape(-1, 2)])
+                bbox = np.r_[pts.min(0), pts.max(0)] if len(pts) else np.asarray(k['bbox'], float)
+            else:  # a backlog written before segments carried their geometry: box and centre only
+                pts, wp = None, (np.asarray([k['world_m']], float) if k.get('world_m') else None)
+                bbox = np.asarray(k['bbox'], float)
+                if other_run and view in self.reproject and k.get('world_m') and k.get('dir') == 'model':
+                    d = self.reproject[view].project(np.asarray(k['world_m']))[0]-np.asarray(k['centroid_px'])
+                    bbox = bbox+np.r_[d, d]
+            out.append({'pts': pts, 'wpts': wp, 'bbox': bbox, 'n': n, 'corner': corner})
+        self.cache[key] = out
+        return out
+
+    @staticmethod
+    def box_gap(a, b):
+        return math.hypot(max(0, a[0]-b[2], b[0]-a[2]), max(0, a[1]-b[3], b[1]-a[3]))
+
+    def seg_dist(self, a, b, px, oriented=True):
+        """(image px, 3D m) of two segments, or None if they are not at the same
+        place with a compatible orientation."""
+        if self.box_gap(a['bbox'], b['bbox']) > px:
+            return None
+        if oriented and not (a['corner'] or b['corner']) and np.any(a['n']) and np.any(b['n']):
+            if angdiff(math.atan2(a['n'][1], a['n'][0]), math.atan2(b['n'][1], b['n'][0])) > math.radians(35):
+                return None
+        if a['pts'] is not None and b['pts'] is not None and len(a['pts']) and len(b['pts']):
+            di = float(np.min(np.hypot(*(a['pts'][:, None, :]-b['pts'][None, :, :]).transpose(2, 0, 1))))
+            if di > px:
+                return None
+        else:
+            di = self.box_gap(a['bbox'], b['bbox'])
+        d3 = 0.0
+        if a['wpts'] is not None and b['wpts'] is not None and len(a['wpts']) and len(b['wpts']):
+            d3 = float(np.min(np.linalg.norm(a['wpts'][:, None, :]-b['wpts'][None, :, :], axis=2)))
+        return di, d3
+
+    def item_dist(self, p, c, px, mm, oriented=True):
+        """Best (image px, 3D m) over the views both items are seen in, or None."""
+        best = None
+        for v in set(p['per_view']) & set(c['per_view']):
+            for a in self.segs(p, v, True):
+                for b in self.segs(c, v):
+                    r = self.seg_dist(a, b, px, oriented)
+                    if r and r[1] <= mm and (best is None or r[0]/px+r[1]/mm < best[0]/px+best[1]/mm):
+                        best = r
+        return best
+
+
+def match_items(prev, cur, geo, px=8, mm=.05):
+    """Pair each previous item with the current item at the same place: in a
+    view both are seen in, a segment of each within `px` in the image (model
+    side, or the photo edge an offset is measured against), at 3D points within
+    `mm` (render depth), with a compatible class and orientation. Part names
+    only break ties, so a fix that renames, splits or welds parts does not turn
+    existing edges into new items. Several previous items may pair with one
+    current item (welded parts merge items)."""
     pairs = {}
-    used = set()
-    for strict in (True, False):
-        for p in prev:
-            if p['id'] in pairs:
+    for p in prev:
+        best = None
+        for c in cur:
+            if not class_compatible(p['class'], c['class']):
                 continue
-            best = None
-            for c in cur:
-                if c['id'] in used or c['part'] != p['part'] or (strict and c['class'] != p['class']):
-                    continue
-                d = min([math.hypot(*np.subtract(c['per_view'][v]['centroid_px'], p['per_view'][v]['centroid_px']))
-                         for v in p['per_view'] if v in c['per_view']] or [1e9])
-                d3 = 1000*np.linalg.norm(np.subtract(c['world_m'], p['world_m']))
-                if d <= px or d3 <= mm:
-                    score = min(d/px, d3/mm)
-                    if best is None or score < best[0]:
-                        best = (score, c)
-            if best:
-                pairs[p['id']] = best[1]
-                used.add(best[1]['id'])
+            r = geo.item_dist(p, c, px, mm)
+            if r is None:
+                continue
+            score = r[0]/px+r[1]/mm+(0 if part_names(p['part']) & part_names(c['part']) else .5)+(0 if p['class'] == c['class'] else .25)
+            if best is None or score < best[0]:
+                best = (score, c)
+        if best:
+            pairs[p['id']] = best[1]
     return pairs
 
 
-def reaudit(since, batch, items, out, model_id, args):
+def occupant(p, cur, geo, px=8):
+    """A current item of any class and orientation at p's image place (within px
+    in a shared view), or None. Called with the new items only."""
+    best = None
+    for c in cur:
+        r = geo.item_dist(p, c, px, 1e9, oriented=False)
+        if r and (best is None or r[0] < best[0]):
+            best = (r[0], c)
+    return best[1] if best else None
+
+
+def _cam_differs(a, b):
+    if not a or not b:
+        return True
+    return any(abs(x-y) > 1e-4 for k in ('position', 'target', 'up') for x, y in zip(a[k], b[k])) or \
+        abs(a['fov_vertical_deg']-b['fov_vertical_deg']) > 1e-3 or any(abs(x-y) > 1e-5 for x, y in zip(a['shift'], b['shift']))
+
+
+def reaudit(since, batch, items, dropped, results, out, model_id, args):
+    """Compare this run with a previous one by geometry (match_items). Status
+    of each previous item: fixed (nothing compatible at its place; for a part
+    the build no longer has, nothing of any class there either), improved
+    (severity at least halved), open, or suppressed (a suppress rule covers it
+    or its counterpart now). New: current items at no previous item's place,
+    of at least the acceptance severity (with --batch: in the batch's category
+    or within 8 cm of its items)."""
     since = Path(since) if Path(since).is_absolute() else ROOT/since
     prev = json.loads((since/'backlog.json').read_text())
     prev_items = prev['items']
@@ -1458,52 +1641,81 @@ def reaudit(since, batch, items, out, model_id, args):
         keep = set(b['items'])
         prev_items = [p for p in prev_items if p['id'] in keep]
         region, accept, cat = np.array(b['region_mm'])/1000, b['accept_new_below'], b['category']
-    pairs = match_items(prev_items, items)
+    rules = load_suppress(model_id)
+    reproject, cam_note = {}, {}
+    for v, r in results.items():
+        before = prev.get('views', {}).get(v, {}).get('alignment', {}).get('camera_used')
+        now = r['alignment']['camera_used']
+        if _cam_differs(before, now):
+            reproject[v] = r['ctx']['cam']
+            cam_note[v] = 'differs (previous model-side points re-projected from 3D)'
+        else:
+            cam_note[v] = 'same'
+    geo = Geo(reproject)
+    present = set()
+    for r in results.values():
+        for pp in r['ctx']['parts'].values():
+            present |= part_names(pp.get('part'))
+    pairs = match_items(prev_items, items+dropped, geo)
+    # current items at the place of any previous item (the whole previous backlog) are not new
+    known_now = {c['id'] for c in (match_items(prev['items'], items, geo) if batch else pairs).values()}
+    fresh = [c for c in items if c['id'] not in known_now]
     rows = []
     for p in prev_items:
         c = pairs.get(p['id'])
-        if c is None:
+        note = ''
+        why = suppressed(p, rules)
+        if why or (c is not None and c.get('suppressed')):
+            status, note = 'suppressed', (why or c['suppressed'])
+        elif c is None:
             status = 'fixed'
+            if not part_names(p['part']) & present:  # the part is gone: fixed only if no new item took its place
+                o = occupant(p, fresh, geo)
+                if o is not None:
+                    status, c, note = 'open', o, 'part removed, but a new item is at its place'
         elif c['severity'] < .5*p['severity']:
             status = 'improved'
         else:
             status = 'open'
+        if c is not None and c['part'] != p['part'] and not note:
+            note = f"matched by place (now {c['part']})"
         rows.append({'prev': p['id'], 'class': p['class'], 'part': p['part'], 'prev_severity': p['severity'], 'status': status,
                      'now': c['id'] if c else None, 'now_class': c['class'] if c else None,
-                     'now_severity': c['severity'] if c else None})
-    matched_now = {c['id'] for c in pairs.values()}
-    allprev = match_items(prev['items'], items) if batch else pairs
-    known_now = {c['id'] for c in allprev.values()}
+                     'now_severity': c['severity'] if c else None, 'note': note[:160]})
+    known_now |= {r['now'] for r in rows if r['now']}
     new = []
     for c in items:
-        if c['id'] in matched_now or c['id'] in known_now or c['severity'] < accept:
+        if c['id'] in known_now or c['severity'] < accept:
             continue
         if region is not None:
             near = np.min(np.linalg.norm(region-np.array(c['world_m']), axis=1)) < .08
             if not (near or c.get('category') == cat):
                 continue
         new.append({'now': c['id'], 'class': c['class'], 'part': c['part'], 'severity': c['severity'], 'views': c['views']})
-    counts = {s: sum(r['status'] == s for r in rows) for s in ('fixed', 'improved', 'open')}
-    # a batch passes when each of its items is gone, or at least halved and
-    # below the acceptance severity, and nothing new of that size appeared
-    passed = not new and all(r['status'] == 'fixed' or (r['status'] == 'improved' and r['now_severity'] < accept) for r in rows)
+    counts = {k: sum(r['status'] == k for r in rows) for k in ('fixed', 'improved', 'open', 'suppressed')}
+    # a batch passes when each of its items is gone (or suppressed), or at least
+    # halved and below the acceptance severity, and nothing new of that size appeared
+    passed = not new and all(r['status'] in ('fixed', 'suppressed') or (r['status'] == 'improved' and r['now_severity'] < accept) for r in rows)
     res = {'since': str(since.relative_to(ROOT)) if str(since).startswith(str(ROOT)) else str(since),
            'since_glb': prev.get('glb_sha256_12'), 'now_glb': args.glb_sha, 'batch': batch, 'accept_new_below': accept,
-           'counts': counts, 'new': new, 'passed': passed if batch else None, 'items': rows}
+           'matching': 'geometric: image 8 px, 3D 5 cm, compatible class and orientation; part names break ties',
+           'cameras': cam_note, 'counts': counts, 'new': new, 'passed': passed if batch else None, 'items': rows}
     (out/'reaudit.json').write_text(json.dumps(clean(res), indent=1))
     lines = [f"# Re-audit {model_id}: {res['since_glb']} -> {res['now_glb']}" + (f", batch {int(batch):02d}" if batch else ''), '',
-             f"Against `{res['since']}`. Fixed {counts['fixed']}, improved {counts['improved']}, still open {counts['open']}; "
-             f"{len(new)} new item(s) of severity >= {accept:.0f}" + (' in the batch region' if batch else '') + '.'
+             f"Against `{res['since']}`. Fixed {counts['fixed']}, improved {counts['improved']}, still open {counts['open']}, "
+             f"suppressed {counts['suppressed']}; {len(new)} new item(s) of severity >= {accept:.0f}" + (' in the batch region' if batch else '') + '.'
              + (f" **{'PASS' if passed else 'FAIL'}**" if batch else ''), '',
-             '| previous | class | part | severity | status | now |', '|---|---|---|---|---|---|']
+             'Items are matched by place (image and 3D), not by part name. Cameras vs the previous run: '
+             + ', '.join(f'{v} {n}' for v, n in cam_note.items()) + '.', '',
+             '| previous | class | part | severity | status | now | note |', '|---|---|---|---|---|---|---|']
     for r in rows:
         lines.append(f"| {r['prev']} | {r['class']} | {r['part']} | {r['prev_severity']:.0f} | {r['status']} | "
-                     f"{(r['now'] + ' ' + r['now_class'] + ' ' + format(r['now_severity'], '.0f')) if r['now'] else '-'} |")
+                     f"{(r['now'] + ' ' + r['now_class'] + ' ' + format(r['now_severity'], '.0f')) if r['now'] else '-'} | {r['note']} |")
     if new:
         lines += ['', '## New', ''] + [f"- {n['now']} {n['class']} {n['part']} ({', '.join(n['views'])}; severity {n['severity']:.0f})" for n in new]
     (out/'reaudit.md').write_text('\n'.join(lines)+'\n')
-    print(f"re-audit vs {res['since']}: fixed {counts['fixed']}, improved {counts['improved']}, open {counts['open']}, new {len(new)}"
-          + (f" -> {'PASS' if passed else 'FAIL'}" if batch else ''))
+    print(f"re-audit vs {res['since']}: fixed {counts['fixed']}, improved {counts['improved']}, open {counts['open']}, "
+          f"suppressed {counts['suppressed']}, new {len(new)}" + (f" -> {'PASS' if passed else 'FAIL'}" if batch else ''))
     return res
 
 
@@ -1519,6 +1731,13 @@ def main():
     ap.add_argument('--max-angle', type=float, default=20, help='orientation tolerance, degrees')
     ap.add_argument('--align-max', type=float, default=3.0, help='compensate a global misalignment above this rms, px')
     ap.add_argument('--no-compensate', action='store_true', help='measure the misalignment but walk the camera as given')
+    ap.add_argument('--cameras', help='JSON {view: exact camera} used instead of the comparison cameras (locked unless --refine-camera)')
+    lk = ap.add_mutually_exclusive_group()
+    lk.add_argument('--locked-camera', dest='locked_camera', action='store_true', default=None,
+                    help="use the comparison's camera as is, never refine it (default when it has an exact camera); "
+                         'the residual similarity is reported and warned about above --align-max')
+    lk.add_argument('--refine-camera', dest='locked_camera', action='store_false',
+                    help='refine the camera against the photo edges when misaligned (the old behaviour)')
     ap.add_argument('--canny-lo', type=float, default=30)
     ap.add_argument('--canny-hi', type=float, default=80)
     ap.add_argument('--sigma', type=float, default=1.4)
@@ -1582,7 +1801,7 @@ def main():
     for b in batches:
         print(f"  {b['batch']} {b['category']:14s} {len(b['items'])} items, sev {b['severity']:.0f}; top {b['top_item']}")
     if a.since:
-        res = reaudit(a.since, a.batch, kept, out, model['id'], a)
+        res = reaudit(a.since, a.batch, kept, dropped, results, out, model['id'], a)
         if a.batch and not res['passed']:
             sys.exit(1)
     print('hotspots:')

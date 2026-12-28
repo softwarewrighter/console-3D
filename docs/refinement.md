@@ -53,10 +53,15 @@ rendered from the same camera and writes the disagreements as a backlog:
 - `render_ids.py` (Blender, via `gpu_slot.py`) renders flat part ids
   (one id per welded island, named from the mesh's `semantic_parts`), view
   depth, true normals and a shaded image, cached under `work/audit/<model>/cache`.
-- Alignment first: a similarity fit of model edges to photo edges gives the
-  residual global misalignment. Over 3 px the camera's pose and focal are
-  refined against the photo edges and re-rendered, and the camera is flagged
-  for a landmark re-solve; the refined camera is in `report.md`.
+- Cameras are locked: a comparison with an `exact` camera is used as is, never
+  refined per run, so items keep their place from run to run. The residual
+  similarity fit of model edges to photo edges is reported per view (shift,
+  rotation, scale) with a warning over 3 px: part of the model is misplaced,
+  or the camera needs a landmark re-solve. `--refine-camera` restores the old
+  per-run refine (pose and focal against the photo edges); `--cameras FILE`
+  (`{view: exact}`) audits an older GLB with the cameras of its time. The 029
+  cameras are solved on the cabinet's outer corners only (EXIF focal, k1 0);
+  see `spot/comparisons.json`.
 - The walk: model edges (id, depth, crease, material boundaries) and photo
   Canny edges are linked into contours, split at corners, and sampled every
   4 px; each sample searches +-24 px along its normal for a compatible edge,
@@ -95,8 +100,13 @@ thin trim (such as a 2 mm strip) or a gap in it within a few px of a larger
 edge is invisible; small parts the build welded together are named "A or B";
 a photo shadow or a mechanism detail the model simplifies reads as
 `missing`; a match beyond +-24 px reads as `extra` + `missing` instead of
-`offset`; a removed or renamed part counts as fixed on re-audit, so check the
-new parts' items in that region too. Two views of 029 give coarse
+`offset`. `--since` matches items by place, not by part name: a segment of
+each within 8 px in a shared view (model edge, or the photo edge an offset is
+measured against), 3D points within 5 cm, a compatible class (offset, angle
+and corner; offset with extra or missing) and orientation; names only break
+ties, so renamed, split or welded parts keep their items. A removed part's
+items are fixed only if no new item is at their place. Suppress rules with
+`near` match by place and class, whatever the part is now called. Two views of 029 give coarse
 cross-checks only: about 10% of the top 20 items were doubtful on review.
 More photos with solved cameras (the private `references/private/029/`
 set, as `extra_views: [{"id", "photo_path", "camera": {"exact": ...}}]` in the config, rendered at the photo's size) would confirm or reject single-view

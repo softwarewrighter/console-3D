@@ -291,28 +291,28 @@
    "comparisons": [
     {
      "id": "lcm",
-     "note": "camera solved by the landmark fit (scripts/landmark_fit/029) on the cabinet's corners, focal length fixed from the photo's EXIF (Nikon D5000, 32 mm, vfov 27.5); the museum table is not the 029 desk, and the keyboard pod's corners are in the fit",
+     "note": "locked camera (2026-12-28): landmark fit (scripts/landmark_fit/029) on the cabinet's outer corners only (plinth, band and top corners of both end cheeks), focal length fixed from the photo's EXIF (Nikon D5000, 32 mm, vfov 27.5), lens distortion 0; 3.1 px mean. The pod, desk and the left cheek's inner corner are not in the fit: they are suspected geometry. The museum table is not the 029 desk",
      "camera": {
       "exact": {
        "position": [
-        0.0879,
-        -1.7487,
-        1.3065
+        0.02763,
+        -1.76055,
+        1.28994
        ],
        "target": [
-        0.0532,
-        -0.7691,
-        1.1084
+        0.02293,
+        -0.77853,
+        1.10126
        ],
        "up": [
-        -0.0119,
-        0.1977,
-        0.9802
+        -0.01449,
+        0.1886,
+        0.98195
        ],
-       "fov_vertical_deg": 27.532,
+       "fov_vertical_deg": 27.5319,
        "shift": [
-        0,
-        0
+        0.0,
+        0.0
        ]
       }
      },
@@ -321,28 +321,28 @@
     {
      "id": "waelder",
      "source": "029-waelder",
-     "note": "camera solved by the landmark fit (scripts/landmark_fit/029) on the cabinet's corners and the desk's front right corner, focal length fixed from the photo's EXIF (Canon PowerShot A430, 5.4 mm, vfov 36.7), and the keyboard pod's corners",
+     "note": "locked camera (2026-12-28): landmark fit (scripts/landmark_fit/029) on the cabinet's outer corners only, focal length fixed from the photo's EXIF (Canon PowerShot A430, 5.4 mm, vfov 36.7), lens distortion 0; 4.6 px mean. The pod, desk and the left cheek's inner corner are not in the fit: they are suspected geometry",
      "camera": {
       "exact": {
        "position": [
-        0.1739,
-        -1.1395,
-        1.2912
+        0.15091,
+        -1.151,
+        1.25459
        ],
        "target": [
-        0.0449,
-        -0.2567,
-        0.8393
+        0.0347,
+        -0.25376,
+        0.82863
        ],
        "up": [
-        -0.023,
-        0.4529,
-        0.8913
+        -0.02069,
+        0.42658,
+        0.90421
        ],
        "fov_vertical_deg": 36.696,
        "shift": [
-        0,
-        0
+        0.0,
+        0.0
        ]
       }
      }
