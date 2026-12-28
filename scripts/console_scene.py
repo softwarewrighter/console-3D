@@ -439,6 +439,24 @@ def build_2741(width, depth):
     # The shared dark well reaches 70 mm ahead of the platen; here its front-top edge
     # would break through the nameplate face, so it starts 10 mm further back.
     well=bpy.data.objects['mechanism dark well'];well.scale.y*=.12/.14;well.location.y+=.01
+    # Paper bail (step 058, "I can no longer see what the print head is printing"). The
+    # shared bail floats 11 mm ahead of the platen, so from the front its rod and centre
+    # roller sit over the print line. On the Selectric (commons-selectric-kozlenko) the
+    # bail rides on the paper near the top of the platen, well above the typing line, and
+    # its rollers slide along the rod; an operator sets them out at the margins. Here the
+    # rod and rollers rest on the paper at 65 deg up the platen (about 4 1/2 lines above
+    # the strike line); the left roller is over the left pin strip, the right one between
+    # column 131 and the right strip, clear of every typed column. The arms reach the rod
+    # from the platen axle, outboard of the platen ends.
+    BA,BR=math.radians(65),.0185+.0002+.006
+    by,bz=PY-BR*math.cos(BA),PLZ+BR*math.sin(BA)
+    for o in [o for o in PARTS if o.name.startswith('paper bail')]:
+        PARTS.remove(o);bpy.data.objects.remove(o)
+    cyl('paper bail rod',(0,by,bz),.002,.410,CHROME)
+    for x in (-.1756,.1760):
+        cyl(f'paper bail roller {x}',(x,by,bz),.006,.014,RUBBER)
+    for side in (-1,1):
+        rod(f'paper bail arm {side}',(side*.205,PY,PLZ),(side*.205,by,bz),.0025,CHROME,12)
     for side in (-1, 1):  # the knobs stand just outside the body, beside the cheek tops
         knob(f'platen knob {side}', side*(W+.022), PY, PLZ, CHROME, True)
     atlas=print_material('2741 printed APL keyboard legends','2741-apl-keyboard.png',True)
