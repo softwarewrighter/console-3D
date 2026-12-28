@@ -111,17 +111,26 @@ def build_029():
     scalemat=print_material('029 stacker card count scale','029-stacker-scale.png')
     # Fixed tabletop/legs coordinates are shared with the earlier baselines.
     g=eq_group('029 desk and legs');start=len(PARTS)
-    kp_box('desktop',(0,0,.765),(1.30,.76,.035),tabletop,.004)
-    kp_box('shallow rear machinery cabinet',(-.045,.285,.487),(1.17,.190,.520),lower,.002)
-    kp_box('rear cabinet service door',(.05,.187,.48),(.400,.004,.340),lower,.002)
-    for x in (-.151,.251):kp_box('door vertical seam',(x,.184,.48),(.0015,.001,.34),black,0)
-    for z in (.31,.65):kp_box('door horizontal seam',(.05,.184,z),(.40,.001,.0015),black,0)
-    kp_box('service latch',(.235,.181,.61),(.014,.003,.026),metal,.001)
-    for x in (-.59,.59):
+    # Desk batch (audit base-20261228, 029-037; landmark desk topFR +39,-23 px in
+    # waelder): the desktop's front edge is 40-50 px lower in waelder than the
+    # model's, and the photo shows 25-35 mm of desktop in front of the keyboard
+    # pod (8 mm in the model). The top reaches 25 mm further forward.
+    kp_box('desktop',(0,-.0125,.765),(1.30,.785,.035),tabletop,.004)
+    # Front face 23 mm further back (desk batch, 029-011/017: its top front edge
+    # shows 14 px below the desk's front edge in waelder, where the photo is dark
+    # right up to the desk); the rear stays at y .38.
+    kp_box('shallow rear machinery cabinet',(-.045,.2965,.487),(1.17,.167,.520),lower,.002)
+    kp_box('rear cabinet service door',(.05,.210,.48),(.400,.004,.340),lower,.002)
+    for x in (-.151,.251):kp_box('door vertical seam',(x,.207,.48),(.0015,.001,.34),black,0)
+    for z in (.31,.65):kp_box('door horizontal seam',(.05,.207,z),(.40,.001,.0015),black,0)
+    kp_box('service latch',(.235,.204,.61),(.014,.003,.026),metal,.001)
+    # Legs at x +-0.36 m once reframed (were +-0.413; batch 04 of audit
+    # 20261223-1254: the front leg's edges 029-023 fell inside the desk), and no
+    # lower side rails: none in waelder, cma-11, cma-13 or FETOM S225-3358-4 Fig 1-2.
+    for x in (-.36/SX,.36/SX):
         for y in (-.30,.30):
             kp_box('slender steel leg',(x,y,.38),(.029,.029,.75),legs,.001)
             kp_box('leg foot pad',(x,y,.005),(.027,.027,.005),RUBBER,.001)
-        kp_box('lower side rail',(x,0,.18),(.025,.60,.025),legs,.001)
     eq_own(g,start);desk_parts=PARTS[start:len(PARTS)];machine_start=len(PARTS)
 
     g=eq_group('029 structural head enclosure');start=len(PARTS)
