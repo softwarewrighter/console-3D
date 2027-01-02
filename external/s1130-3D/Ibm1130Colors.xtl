@@ -15,7 +15,7 @@ l:ibmBlue := 0.04 0.20 0.54
 l:ibmBlueGrille := 0.02 0.08 0.22
 
 ## Textured dark charcoal/near-black enamelled steel (pedestal sides,
-## kickplate, modesty panel, printer casing, display posts)
+## kickplate, modesty panel, display posts; the printer casing is printerGray)
 l:charcoalCabinet := 0.08 0.09 0.10
 
 ## Off-white / almond cream laminate desktop surface
@@ -115,3 +115,18 @@ l:smokedAcrylic := 0.10 0.12 0.15
 
 ## Floor ground plane
 l:floorGray := 0.88 0.88 0.86
+
+### Console printer (spot notes 20261228-142434, -142602; measured in sRGB
+### from both CHM photos, white-balanced on the sloped white desk top in the
+### same photo, lit areas only)
+
+## Light gray printer casing (top and end faces). chm-2022 lit top sRGB
+## (156,140,131) against the white top (186,171,167): linear 0.68 0.64 0.59
+## of it; chm reads slightly bluish (0.86:0.88:1), so a near-neutral gray
+## at 0.65 of the desk top
+l:printerGray := 0.54 0.53 0.50
+
+## Blue knurled platen knobs. chm-2022 lit rim sRGB (47,74,130): linear
+## 0.06 0.17 0.58 of the white top; chm knob face sRGB (25,40,65), the same
+## hue (0.12:0.27:1)
+l:knobBlue := 0.05 0.14 0.48

@@ -9,7 +9,7 @@ Copied paths (from the commit, `git show f6301d7:<path>`):
 
 - COPYRIGHT
 - LICENSE
-- README.md (changed: two-part desk top, plain door, display face, 437 parts)
+- README.md (changed: two-part desk top, plain door, display face, printer casing and knobs, 439 parts)
 - justfile (the source repository's recipes, for reference; not used here)
 - make-ibm1130.xtl (changed: viewer card text)
 - Ibm1130.xtl
@@ -128,5 +128,17 @@ full diff.
   px, the boundary between its lit left face and dark front face) through
   the solved cameras; residuals 1-8 px in chm, up to about 25 px in
   chm-2022 (the bottom edge there is lost in floor shadow).
+- Ibm1130Printer.xtl and Ibm1130Colors.xtl (console printer, spot notes
+  20261228-142434, -142544, -142602): the casing ("printer main body",
+  "printer chassis") is light gray (new printerGray 0.54 0.53 0.50, 0.65 of
+  the white desk top in the chm-2022 photo) with a black front (new parts
+  "printer front face", "printer front base"); was charcoal all over. The
+  platen knobs are blue (new knobBlue 0.05 0.14 0.48, from both photos),
+  radius 0.035 m, 0.020 m thick, standing out from the end faces (world
+  x -0.646 to -0.626 and -0.130 to -0.110) at y 0.204, z 0.870, placed by
+  the solved chm and chm-2022 cameras; they were charcoal, sunk inside the
+  body with only a chrome hub showing, 2-3 cm too high and 3 cm too far
+  back. The hubs are blue too. 439 parts, 11,888 triangles.
 - README.md, make-ibm1130.xtl: describe the flush panel and the plain door
-  with its badge, the cantilevered left section; 437 parts, 11,864 triangles.
+  with its badge, the cantilevered left section; the printer's casing and knobs; 439 parts,
+  11,888 triangles.

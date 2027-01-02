@@ -3,7 +3,7 @@
  "commit": "f6301d7",
  "vendored_copy": "external/s1130-3D (see its VENDORED.md), built in console-3D with 'just build-1130'",
  "path": "work/ibm1130-local/work/ibm1130/out/ibm1130.glb",
- "sha256": "c47a71b5e79e5d77fe8f9a4be395468f7092197bc383620b7b56a760f5a1c0b2",
- "generated_utc": "2026-12-23T07:02:01Z",
- "note": "Built from the vendored copy external/s1130-3D (source f6301d7 plus local changes listed in VENDORED.md); latest pass applies part dimensions from a joint camera and part fit to both CHM photos (door/divider, display box, sign, keyboard recess, printer)."
+ "sha256": "6f854a745488a78c16f15a03aed331367a799e461ca14ff40f05f763ed7b2887",
+ "generated_utc": "2027-01-02T19:37:23Z",
+ "note": "Built from the vendored copy external/s1130-3D (source f6301d7 plus local changes listed in VENDORED.md); latest pass (spot feedback 20261228): light gray printer casing with a black front, blue platen knobs standing out from the printer's end faces, placed from the solved CHM cameras."
 }
