@@ -146,11 +146,18 @@ def build_029():
     # Batch 01: the cheeks stand on a full-width lower band (029-008: the photos show
     # no seam between band and cheek, nor a crease across the cheek's front at the
     # band top); each cheek is the trapezoid above the band plus its rear part.
-    cheek=[KNEE,(.12,TOP),(.33,TOP),(.33,.794),(.30,.794),(.30,SILL_Z)]
+    # Cheek knee (cabinet leftover, cab2-try2 FAILED.md; step 063): under the cheeks
+    # the knee stays at design z .869 (landmarks bandFL/FR 18-19 px high; lcm
+    # 029-049/052/091 of final-94c9: the crease 16-21 mm high at the cheeks, while
+    # between them it fits within 5 mm). So the band is three pieces: under each
+    # cheek it runs to the low knee, between them to KNEE as before.
+    KNEE_LO=(-.045,.869)
+    cheek=[KNEE_LO,(.12,TOP),(.33,TOP),(.33,.794),(.30,.794),(.30,SILL_Z)]
     profile('029 left end cheek',-.5725,XL_IN,cheek,body,.003)
     profile('029 right end cheek',XR_IN,.5725,cheek,body,.003)
     # Lower front band, sloping back slightly, and the sill the card bed stands on.
-    profile('029 lower front band and bed sill',-.5725,.5725,[(-.057,.794),KNEE,(.30,SILL_Z),(.30,.794)],body,.002)
+    for x0,x1,k in ((-.5725,XL_IN,KNEE_LO),(XL_IN,XR_IN,KNEE),(XR_IN,.5725,KNEE_LO)):
+        profile('029 lower front band and bed sill',x0,x1,[(-.057,.794),k,(.30,SILL_Z),(.30,.794)],body,.002)
     kp_box('dark plinth',(0,.136,.788),(1.138,.381,.011),black,0)
     interior_start=len(PARTS)
     kp_box('rear head panel',((XL_IN+XR_IN)/2,.315,(TOP-.001+.794)/2),(XR_IN-XL_IN,.030,TOP-.001-.794),body,.002)
