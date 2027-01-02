@@ -1,13 +1,13 @@
 {
- "generated_utc": "2027-01-02T18:38:45+00:00",
+ "generated_utc": "2027-01-02T18:41:35+00:00",
  "models": [
   {
    "id": "2741",
    "name": "IBM 2741 APL terminal",
    "glb": "data/2741/ibm2741.glb",
    "before_glb": "data/2741/prior-ibm2741.glb",
-   "glb_sha256": "f3e322b88bda",
-   "glb_generated_utc": "2026-12-23T23:41:37.109058+00:00",
+   "glb_sha256": "280f3de7b5bb",
+   "glb_generated_utc": "2027-01-02T18:37:34.838116+00:00",
    "before_sha256": "bc86ee8e2951",
    "before_generated_utc": "2026-12-21T03:50:02.277662+00:00",
    "baseline": "20261222",
@@ -65,7 +65,7 @@
       "hide": []
      },
      "bob": "data/2741/front-bob.jpg",
-     "bob_ms": 2961
+     "bob_ms": 2850
     }
    ]
   },
