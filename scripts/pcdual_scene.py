@@ -35,6 +35,18 @@ def pc_round_ring(w,h,y,zc,r=.012):
             angle=math.radians(a+j*18);pts.append((cx+r*math.cos(angle),y,cz+r*math.sin(angle)))
     return pts
 
+def pc_rrect(x0,x1,z0,z1,rt,rb,y):
+    # Rounded rectangle in the XZ plane at depth y, 24 points in pc_round_ring's
+    # order, with separate top and bottom corner radii.
+    pts=[]
+    for cx,cz,a,r in [(x1-rt,z1-rt,0,rt),(x0+rt,z1-rt,90,rt),(x0+rb,z0+rb,180,rb),(x1-rb,z0+rb,270,rb)]:
+        for j in range(6):
+            angle=math.radians(a+j*18);pts.append((cx+r*math.cos(angle),y,cz+r*math.sin(angle)))
+    return pts
+
+def pc_band(name,a,b,material):
+    n=len(a);return mesh(name,a+b,[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)],material)
+
 def pc_monitor(name,at,yaw,cream,black,badge):
     g=pc_group(name);start=len(PARTS);w=.370;h=.290
     # Wide CRT face, narrowing behind the tube with a falling roof.
@@ -95,13 +107,30 @@ def pc_monitor(name,at,yaw,cream,black,badge):
     pc_own(g,start);g.location=at;g.rotation_euler.z=math.radians(yaw)
     return g
 
+# Spot feedback 2026-12-28 (notes 143340, 143405, photo pcdual/rijcke): Alt
+# and Caps Lock are stepped keycaps. In the rijcke photo each has the raised,
+# labelled top over the left ~60% of the cap (Alt 59%, Caps 62% measured) and a
+# low flat shelf over the rest; Alt's shelf meets the space bar. Both sit
+# beside the space bar, 1.5 units wide (Alt's top centre about 0.7 unit right of
+# the left Shift's, as in the photo). Deskthority's Model F page confirms the
+# family used stepped caps. Shelf height is a photo estimate, about half a key.
+PC_STEPPED={'Alt':(-.141,1.5),'Caps':(.0832,1.5)}
+
 def pc_key(k,index,atlas,cream,gray,cy):
     x=k['x'];y=cy+k['y'];w=k['width']*.019-.0015;d=.016;angle=math.radians(9)
-    basez=.028+(k['y']+.08)*math.tan(angle);center=Vector((x,y,basez));rot=Matrix.Rotation(angle,4,'X')
+    basez=.028+(k['y']+.08)*math.tan(angle);rot=Matrix.Rotation(angle,4,'X')
+    material=gray if k['tone']=='gray' else cream
+    if k['legend'] in PC_STEPPED:
+        x,units=PC_STEPPED[k['legend']];w=units*.019-.0015;wt=.6*w
+        shelf=[(u*ww/2,v*dd/2,z) for ww,dd,z in [(w,d,0),(w-.0015,d-.0015,.005)] for u,v in [(-1,-1),(1,-1),(1,1),(-1,1)]]
+        faces=[(3,2,1,0),(4,5,6,7)]+[(i,(i+1)%4,4+(i+1)%4,4+i) for i in range(4)]
+        o=mesh('keyboard '+k['legend']+' '+str(index)+' step shelf',[Vector((x,y,basez))+rot@Vector(v) for v in shelf],faces,material,.0004);o['keycap']=True
+        x-=(w-wt)/2;w=wt
+    center=Vector((x,y,basez))
     verts=[]
     for ww,dd,z in [(w,d,0),(w-.0015,d-.0015,.008),(w-.0035,d-.0035,.011)]:verts += [(u*ww/2,v*dd/2,z) for u,v in [(-1,-1),(1,-1),(1,1),(-1,1)]]
     verts.append((0,0,.0098));faces=[(3,2,1,0)]+[(r*4+i,r*4+(i+1)%4,(r+1)*4+(i+1)%4,(r+1)*4+i) for r in range(2) for i in range(4)]+[(8+i,8+(i+1)%4,12) for i in range(4)]
-    o=mesh('keyboard '+k['legend']+' '+str(index),[center+rot@Vector(v) for v in verts],faces,gray if k['tone']=='gray' else cream,.0004);o['keycap']=True
+    o=mesh('keyboard '+k['legend']+' '+str(index),[center+rot@Vector(v) for v in verts],faces,material,.0004);o['keycap']=True
     o=decal('key legend '+str(index),[center+rot@Vector(v) for v in [(-w/2+.002,-d/2+.002,.0112),(w/2-.002,-d/2+.002,.0112),(w/2-.002,d/2-.002,.0112),(-w/2+.002,d/2-.002,.0112)]],atlas)
     layer=o.data.uv_layers.active
     for loop in o.data.loops:
@@ -115,14 +144,31 @@ def build_pcdual():
     badge=print_material('IBM printed metal badges','pcdual-ibm-badge.png')
     atlas=print_material('PC key legend atlas','pcdual-key-legends.png',True)
     g=pc_group('PC system unit');start=len(PARTS)
-    box('5150 lower chassis',(0,0,.017),(.500,.410,.024),steel,.002)
-    # Separate side/top panels leave room for recessed drive fronts.
-    box('5150 left cover',(-.245,0,.082),(.010,.408,.120),cream,.003)
-    box('5150 right cover',(.245,0,.082),(.010,.408,.120),cream,.003)
-    box('5150 top cover',(0,0,.139),(.490,.408,.010),cream,.003)
+    # .496 wide so the pan's corners stay inside the bezel's rounded outline.
+    box('5150 lower chassis',(0,0,.017),(.496,.410,.024),steel,.002)
+    # Spot feedback 2026-12-28 (note 143507, photo pcdual/boffy): the front is
+    # a separate bezel with rounded corners. On the near-frontal boffy photo
+    # (0.655 mm/px from the 500 mm bezel width, 128.5..892 px) both top corners
+    # round over 15-16 px: R 10 mm. Its front edge is rounded too and it stands
+    # slightly proud of the cover, whose top side edges are also rounded
+    # (rijcke photo). Bezel depth about 20 mm (rijcke, side face ~12 px at
+    # 0.63 mm/px, foreshortened ~0.38). Bottom corners are hidden in both
+    # photos: R 5 mm inferred.
+    cover=[p for y in (-.195,.204) for p in pc_rrect(-.249,.249,.022,.143,.009,.001,y)]
+    mesh('5150 cover',cover,[tuple(range(24)),tuple(range(24,48))]+[(i,(i+1)%24,(i+1)%24+24,i+24) for i in range(24)],cream)
     box('5150 rear panel',(0,.202,.080),(.480,.006,.108),steel,.001)
-    box('5150 front fascia',(-.171,-.208,.081),(.152,.012,.120),cream,.003)
-    for z in (.025,.137):box('5150 drive surround rail',(.073,-.209,z),(.346,.012,.014),cream,.002)
+    lip=pc_rrect(-.247,.247,.008,.141,.007,.002,-.2145)
+    outer=pc_rrect(-.250,.250,.005,.144,.010,.005,-.2115)
+    back=pc_rrect(-.250,.250,.005,.144,.010,.005,-.195)
+    # Drive opening, boffy: the face ends at x -.0925 and .228 (the right post is
+    # 22 mm, not the open side the model had), z .129 and .026; the gray inner
+    # wall narrows 6-8 px to the drive faces. Corner radius about 4 mm.
+    hole=pc_rrect(-.0925,.228,.026,.129,.004,.004,-.2145)
+    tunnel=pc_rrect(-.0905,.2195,.0355,.1285,.002,.002,-.2128)
+    pc_band('5150 front bezel rounded lip',lip,outer,cream)
+    pc_band('5150 front bezel side',outer,back,cream)
+    pc_band('5150 front bezel face',lip,hole,cream)
+    pc_band('5150 drive opening wall',hole,tunnel,cream)
     # Step 039, measured on the near-frontal boffy photo (0.658 mm/px): the
     # badge centre sits 37 mm from the left edge, 45 mm below the top; 17 vent
     # slots at 7.9 mm pitch span x -.237..-.111, z .038..074.
