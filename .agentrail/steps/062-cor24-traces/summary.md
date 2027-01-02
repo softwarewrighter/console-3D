@@ -1,0 +1,1 @@
+129 traces, 292 pads and 71 vias drawn from the rectified top photo, each ending on a modelled pad or via; parts moved onto their photo pads; new generator make_cor24_artwork.py. GLB 2685e2038b59.
