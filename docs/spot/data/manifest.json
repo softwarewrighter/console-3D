@@ -1,1137 +1,1137 @@
 {
-  "generated_utc": "2026-12-28T21:08:19+00:00",
-  "models": [
+ "generated_utc": "2027-01-02T18:19:11+00:00",
+ "models": [
+  {
+   "id": "2741",
+   "name": "IBM 2741 APL terminal",
+   "glb": "data/2741/ibm2741.glb",
+   "before_glb": "data/2741/prior-ibm2741.glb",
+   "glb_sha256": "f3e322b88bda",
+   "glb_generated_utc": "2026-12-23T23:41:37.109058+00:00",
+   "before_sha256": "bc86ee8e2951",
+   "before_generated_utc": "2026-12-21T03:50:02.277662+00:00",
+   "baseline": "20261222",
+   "comparisons": [
     {
-      "id": "2741",
-      "name": "IBM 2741 APL terminal",
-      "glb": "data/2741/ibm2741.glb",
-      "before_glb": "data/2741/prior-ibm2741.glb",
-      "glb_sha256": "f3e322b88bda",
-      "glb_generated_utc": "2026-12-23T23:41:37.109058+00:00",
-      "before_sha256": "bc86ee8e2951",
-      "before_generated_utc": "2026-12-21T03:50:02.277662+00:00",
-      "baseline": "20261222",
-      "comparisons": [
-        {
-          "id": "front",
-          "photo": "data/2741/front-photo.jpg",
-          "model": "data/2741/front-model.jpg",
-          "before": "data/2741/front-before.jpg",
-          "width": 1400,
-          "height": 1050,
-          "source_photo": "references/licensed/2741-nierstrasz.jpg",
-          "source_size": [
-            2400,
-            1800
-          ],
-          "source_offset": [
-            0,
-            0
-          ],
-          "photo_sha256": "b80c54a28892",
-          "source_slug": "2741-nierstrasz",
-          "credit": "\u201cIBM 2741 Communications Terminal.jpg\u201d by Oscar.nierstrasz, CC BY-SA 4.0, via Wikimedia Commons. Changes: Resized from 3264x2448 to 2400x1800; scaled to at most 1400 px for display.",
-          "attribution": {
-            "title": "IBM 2741 Communications Terminal.jpg",
-            "author": "Oscar.nierstrasz",
-            "license": "CC BY-SA 4.0",
-            "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-            "file_page": "https://commons.wikimedia.org/wiki/File:IBM_2741_Communications_Terminal.jpg",
-            "changes": "Resized from 3264x2448 to 2400x1800; scaled to at most 1400 px for display",
-            "via": "Wikimedia Commons",
-            "share_alike": true
-          },
-          "view": {
-            "position": [
-              -0.0045900000259280205,
-              0.4762299954891205,
-              0.3402000069618225
-            ],
-            "target": [
-              -0.007249999791383743,
-              0.18042999505996704,
-              0.07095000147819519
-            ],
-            "up": [
-              0.004649994894862175,
-              0.6731091737747192,
-              -0.7395285367965698
-            ],
-            "fov": 48.18650045779757,
-            "shift": [
-              0.0,
-              0.0
-            ],
-            "hide": []
-          },
-          "bob": "data/2741/front-bob.jpg",
-          "bob_ms": 2961
-        }
-      ]
-    },
-    {
-      "id": "1053",
-      "name": "IBM 1053 console printer",
-      "glb": "data/1053/ibm1053.glb",
-      "before_glb": "data/1053/prior-ibm1053.glb",
-      "glb_sha256": "a8af086efc20",
-      "glb_generated_utc": "2026-12-22T22:17:25.357670+00:00",
-      "before_sha256": "618db2167b06",
-      "before_generated_utc": "2026-12-14T20:07:17.623918+00:00",
-      "baseline": "20261222",
-      "comparisons": [
-        {
-          "id": "chm-2022",
-          "photo": "data/1053/chm-2022-photo.jpg",
-          "model": "data/1053/chm-2022-model.jpg",
-          "before": "data/1053/chm-2022-before.jpg",
-          "width": 816,
-          "height": 504,
-          "source_photo": "references/licensed/1130-chm-2022.jpg",
-          "source_size": [
-            816,
-            504
-          ],
-          "source_offset": [
-            528,
-            540
-          ],
-          "photo_sha256": "b169ca9fe201",
-          "source_slug": "1130-chm-2022",
-          "credit": "\u201cIBM 1130 at CHM 2022.agr.jpg\u201d by ArnoldReinhold, CC BY-SA 4.0, via Wikimedia Commons. Changes: Resized from 4032x3024 to 2400x1800; cropped to the 1053 console printer; scaled to at most 1400 px for display.",
-          "attribution": {
-            "title": "IBM 1130 at CHM 2022.agr.jpg",
-            "author": "ArnoldReinhold",
-            "license": "CC BY-SA 4.0",
-            "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-            "file_page": "https://commons.wikimedia.org/wiki/File:IBM_1130_at_CHM_2022.agr.jpg",
-            "changes": "Resized from 4032x3024 to 2400x1800; cropped to the 1053 console printer; scaled to at most 1400 px for display",
-            "via": "Wikimedia Commons",
-            "share_alike": true
-          },
-          "view": {
-            "position": [
-              -0.32501503825187683,
-              0.36498188972473145,
-              0.6018779277801514
-            ],
-            "target": [
-              0.0,
-              0.08527465164661407,
-              -0.00938647985458374
-            ],
-            "up": [
-              0.17586711049079895,
-              0.9271838665008545,
-              -0.33075791597366333
-            ],
-            "fov": 35.24459445733655,
-            "shift": [
-              -0.02881801128387451,
-              -0.049388498067855835
-            ],
-            "hide": []
-          },
-          "bob": "data/1053/chm-2022-bob.jpg",
-          "bob_ms": 1123
-        },
-        {
-          "id": "chm",
-          "photo": "data/1053/chm-photo.jpg",
-          "model": "data/1053/chm-model.jpg",
-          "before": "data/1053/chm-before.jpg",
-          "width": 816,
-          "height": 486,
-          "source_photo": "references/licensed/1130-chm.jpg",
-          "source_size": [
-            816,
-            486
-          ],
-          "source_offset": [
-            432,
-            270
-          ],
-          "photo_sha256": "b3e6af3eb817",
-          "source_slug": "1130-chm",
-          "credit": "\u201cIBM 1130 at CHM.agr.JPG\u201d by ArnoldReinhold, CC BY-SA 3.0, via Wikimedia Commons. Changes: Resized from 3264x2448 to 2400x1800; cropped to the 1053 console printer; scaled to at most 1400 px for display.",
-          "attribution": {
-            "title": "IBM 1130 at CHM.agr.JPG",
-            "author": "ArnoldReinhold",
-            "license": "CC BY-SA 3.0",
-            "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-            "file_page": "https://commons.wikimedia.org/wiki/File:IBM_1130_at_CHM.agr.JPG",
-            "changes": "Resized from 3264x2448 to 2400x1800; cropped to the 1053 console printer; scaled to at most 1400 px for display",
-            "via": "Wikimedia Commons",
-            "share_alike": true
-          },
-          "view": {
-            "position": [
-              0.2233942300081253,
-              0.29749953746795654,
-              0.6043841242790222
-            ],
-            "target": [
-              0.0,
-              0.08527465164661407,
-              -0.00938647985458374
-            ],
-            "up": [
-              -0.10569002479314804,
-              0.9510565400123596,
-              -0.29038095474243164
-            ],
-            "fov": 34.05991698853544,
-            "shift": [
-              0.014778858050704002,
-              -0.03499012440443039
-            ],
-            "hide": []
-          },
-          "bob": "data/1053/chm-bob.jpg",
-          "bob_ms": 996
-        }
-      ]
-    },
-    {
-      "id": "1130",
-      "name": "IBM 1130 computing system",
-      "glb": "data/1130/ibm1130.glb",
-      "before_glb": "data/1130/prior-ibm1130.glb",
-      "glb_sha256": "c47a71b5e79e",
-      "glb_generated_utc": "2026-12-23T07:02:01Z",
-      "before_sha256": "fd712aa35a47",
-      "before_generated_utc": "2026-10-31T14:57:13+00:00",
-      "baseline": "20261222",
-      "comparisons": [
-        {
-          "id": "chm-2022",
-          "photo": "data/1130/chm-2022-photo.jpg",
-          "model": "data/1130/chm-2022-model.jpg",
-          "before": "data/1130/chm-2022-before.jpg",
-          "width": 1400,
-          "height": 1050,
-          "source_photo": "references/licensed/1130-chm-2022.jpg",
-          "source_size": [
-            2400,
-            1800
-          ],
-          "source_offset": [
-            0,
-            0
-          ],
-          "photo_sha256": "c88a08a24907",
-          "source_slug": "1130-chm-2022",
-          "credit": "\u201cIBM 1130 at CHM 2022.agr.jpg\u201d by ArnoldReinhold, CC BY-SA 4.0, via Wikimedia Commons. Changes: Resized from 4032x3024 to 2400x1800; scaled to at most 1400 px for display.",
-          "attribution": {
-            "title": "IBM 1130 at CHM 2022.agr.jpg",
-            "author": "ArnoldReinhold",
-            "license": "CC BY-SA 4.0",
-            "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-            "file_page": "https://commons.wikimedia.org/wiki/File:IBM_1130_at_CHM_2022.agr.jpg",
-            "changes": "Resized from 4032x3024 to 2400x1800; scaled to at most 1400 px for display",
-            "via": "Wikimedia Commons",
-            "share_alike": true
-          },
-          "view": {
-            "position": [
-              -0.8244199752807617,
-              1.202340006828308,
-              0.6128600239753723
-            ],
-            "target": [
-              -0.20024000108242035,
-              0.7002800107002258,
-              0.01425000000745058
-            ],
-            "up": [
-              0.2886117696762085,
-              0.8601685762405396,
-              -0.42049166560173035
-            ],
-            "fov": 83.95010106805856,
-            "shift": [
-              0.0,
-              0.0
-            ],
-            "hide": [
-              "ground"
-            ]
-          },
-          "bob": "data/1130/chm-2022-bob.jpg",
-          "bob_ms": 2847
-        },
-        {
-          "id": "chm",
-          "photo": "data/1130/chm-photo.jpg",
-          "model": "data/1130/chm-model.jpg",
-          "before": "data/1130/chm-before.jpg",
-          "width": 1400,
-          "height": 1050,
-          "source_photo": "references/licensed/1130-chm.jpg",
-          "source_size": [
-            2400,
-            1800
-          ],
-          "source_offset": [
-            0,
-            0
-          ],
-          "photo_sha256": "fbadff232d2e",
-          "source_slug": "1130-chm",
-          "credit": "\u201cIBM 1130 at CHM.agr.JPG\u201d by ArnoldReinhold, CC BY-SA 3.0, via Wikimedia Commons. Changes: Resized from 3264x2448 to 2400x1800; scaled to at most 1400 px for display.",
-          "attribution": {
-            "title": "IBM 1130 at CHM.agr.JPG",
-            "author": "ArnoldReinhold",
-            "license": "CC BY-SA 3.0",
-            "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-            "file_page": "https://commons.wikimedia.org/wiki/File:IBM_1130_at_CHM.agr.JPG",
-            "changes": "Resized from 3264x2448 to 2400x1800; scaled to at most 1400 px for display",
-            "via": "Wikimedia Commons",
-            "share_alike": true
-          },
-          "view": {
-            "position": [
-              0.8303999900817871,
-              1.38332998752594,
-              1.2711399793624878
-            ],
-            "target": [
-              0.31949999928474426,
-              0.9455599784851074,
-              0.5313100218772888
-            ],
-            "up": [
-              -0.20176848769187927,
-              0.8976457715034485,
-              -0.3918182849884033
-            ],
-            "fov": 43.0503994271197,
-            "shift": [
-              0.05033000186085701,
-              0.0023900000378489494
-            ],
-            "hide": [
-              "ground"
-            ]
-          },
-          "bob": "data/1130/chm-bob.jpg",
-          "bob_ms": 3593
-        }
-      ]
-    },
-    {
-      "id": "5100",
-      "name": "IBM 5100 portable computer",
-      "glb": "data/5100/ibm5100.glb",
-      "before_glb": "data/5100/prior-ibm5100.glb",
-      "glb_sha256": "c74a5c289b68",
-      "glb_generated_utc": "2026-12-23T03:56:52+00:00",
-      "before_sha256": "949be8644c75",
-      "before_generated_utc": "2026-12-15T02:43:48+00:00",
-      "baseline": "20261222",
-      "comparisons": [
-        {
-          "id": "mfk-bern",
-          "photo": "data/5100/mfk-bern-photo.jpg",
-          "model": "data/5100/mfk-bern-model.jpg",
-          "before": "data/5100/mfk-bern-before.jpg",
-          "width": 1400,
-          "height": 1026,
-          "source_photo": "references/licensed/5100-mfk-bern.jpg",
-          "source_size": [
-            2400,
-            1758
-          ],
-          "source_offset": [
-            0,
-            0
-          ],
-          "photo_sha256": "3c05679ffa70",
-          "source_slug": "5100-mfk-bern",
-          "credit": "\u201cIBM 5100 - MfK Bern.jpg\u201d by Sandstein, CC BY-SA 3.0, via Wikimedia Commons. Changes: Resized from 3306x2421 to 2400x1758; scaled to at most 1400 px for display.",
-          "attribution": {
-            "title": "IBM 5100 - MfK Bern.jpg",
-            "author": "Sandstein",
-            "license": "CC BY-SA 3.0",
-            "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-            "file_page": "https://commons.wikimedia.org/wiki/File:IBM_5100_-_MfK_Bern.jpg",
-            "changes": "Resized from 3306x2421 to 2400x1758; scaled to at most 1400 px for display",
-            "via": "Wikimedia Commons",
-            "share_alike": true
-          },
-          "view": {
-            "position": [
-              0.0,
-              0.4211832284927368,
-              0.4592110514640808
-            ],
-            "target": [
-              0.0,
-              0.09999030828475952,
-              0.0004999935626983643
-            ],
-            "up": [
-              0.0,
-              0.8191520571708679,
-              -0.5735763907432556
-            ],
-            "fov": 53.80306954436627,
-            "shift": [
-              0.0,
-              -0.13694781064987183
-            ],
-            "hide": []
-          },
-          "bob": "data/5100/mfk-bern-bob.jpg",
-          "bob_ms": 4929
-        },
-        {
-          "id": "norsk-teknisk",
-          "photo": "data/5100/norsk-teknisk-photo.jpg",
-          "model": "data/5100/norsk-teknisk-model.jpg",
-          "before": "data/5100/norsk-teknisk-before.jpg",
-          "width": 683,
-          "height": 372,
-          "source_photo": "references/licensed/5100-norsk-teknisk.jpg",
-          "source_size": [
-            683,
-            372
-          ],
-          "source_offset": [
-            166,
-            744
-          ],
-          "photo_sha256": "a2f7fc79c817",
-          "source_slug": "5100-norsk-teknisk",
-          "credit": "\u201cIBM 5100 (photo from Norsk Teknisk Museum collection) (1).jpg\u201d by Norsk Teknisk Museum, CC BY-SA 4.0, via Wikimedia Commons. Changes: Re-encoded as JPEG, not resized; cropped to the IBM 5100; scaled to at most 1400 px for display.",
-          "attribution": {
-            "title": "IBM 5100 (photo from Norsk Teknisk Museum collection) (1).jpg",
-            "author": "Norsk Teknisk Museum",
-            "license": "CC BY-SA 4.0",
-            "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-            "file_page": "https://commons.wikimedia.org/wiki/File:IBM_5100_(photo_from_Norsk_Teknisk_Museum_collection)_(1).jpg",
-            "changes": "Re-encoded as JPEG, not resized; cropped to the IBM 5100; scaled to at most 1400 px for display",
-            "via": "Wikimedia Commons",
-            "share_alike": true
-          },
-          "view": {
-            "position": [
-              -0.7494435906410217,
-              0.26385068893432617,
-              0.893652081489563
-            ],
-            "target": [
-              0.0,
-              0.09999030828475952,
-              0.0004999935626983643
-            ],
-            "up": [
-              0.08945874869823456,
-              0.9902680516242981,
-              -0.10661277920007706
-            ],
-            "fov": 22.187192587473906,
-            "shift": [
-              0.014226235449314117,
-              0.0052890293300151825
-            ],
-            "hide": [
-              "5100 tape cartridge"
-            ]
-          },
-          "bob": "data/5100/norsk-teknisk-bob.jpg",
-          "bob_ms": 1207
-        }
-      ]
-    },
-    {
-      "id": "3279",
-      "name": "IBM 3279 graphics terminal",
-      "glb": "data/3279/ibm3279.glb",
-      "before_glb": "data/3279/prior-ibm3279.glb",
-      "glb_sha256": "ead98c709dcb",
-      "glb_generated_utc": "2026-12-23T01:16:02.955607+00:00",
-      "before_sha256": "32704ce80438",
-      "before_generated_utc": "2026-12-20T17:37:41.747998+00:00",
-      "baseline": "20261222",
-      "comparisons": [
-        {
-          "id": "finnegan",
-          "photo": "data/3279/finnegan-photo.jpg",
-          "model": "data/3279/finnegan-model.jpg",
-          "before": "data/3279/finnegan-before.jpg",
-          "width": 1400,
-          "height": 933,
-          "source_photo": "references/licensed/3279-s3g-finnegan.jpg",
-          "source_size": [
-            2400,
-            1600
-          ],
-          "source_offset": [
-            0,
-            0
-          ],
-          "photo_sha256": "05c75527c74d",
-          "source_slug": "3279-s3g-finnegan",
-          "credit": "\u201cIBM 3279-S3G.jpg\u201d by Patrick Finnegan, CC BY 2.0, via Wikimedia Commons. Changes: Resized from 4608x3072 to 2400x1600; scaled to at most 1400 px for display.",
-          "attribution": {
-            "title": "IBM 3279-S3G.jpg",
-            "author": "Patrick Finnegan",
-            "license": "CC BY 2.0",
-            "license_url": "https://creativecommons.org/licenses/by/2.0",
-            "file_page": "https://commons.wikimedia.org/wiki/File:IBM_3279-S3G.jpg",
-            "changes": "Resized from 4608x3072 to 2400x1600; scaled to at most 1400 px for display",
-            "via": "Wikimedia Commons",
-            "share_alike": false
-          },
-          "view": {
-            "position": [
-              -0.43810001015663147,
-              0.30059999227523804,
-              1.1727999448776245
-            ],
-            "target": [
-              -0.0020000000949949026,
-              0.10450000315904617,
-              0.11599999666213989
-            ],
-            "up": [
-              0.1946982741355896,
-              0.9756799936294556,
-              -0.10070301592350006
-            ],
-            "fov": 37.99999872370095,
-            "shift": [
-              0.0,
-              0.0
-            ],
-            "hide": []
-          },
-          "bob": "data/3279/finnegan-bob.jpg",
-          "bob_ms": 2494
-        },
-        {
-          "id": "rcsri",
-          "photo": "data/3279/rcsri-photo.jpg",
-          "model": "data/3279/rcsri-model.jpg",
-          "before": "data/3279/rcsri-before.jpg",
-          "width": 1259,
-          "height": 1400,
-          "source_photo": "references/licensed/3279-rcsri.jpg",
-          "source_size": [
-            1744,
-            1940
-          ],
-          "source_offset": [
-            0,
-            0
-          ],
-          "photo_sha256": "923e173a41f3",
-          "source_slug": "3279-rcsri",
-          "credit": "\u201cIBM-3279.jpg\u201d by Retro-Computing Society of Rhode Island, CC BY-SA 3.0, via Wikimedia Commons. Changes: Re-encoded as JPEG, not resized; scaled to at most 1400 px for display.",
-          "attribution": {
-            "title": "IBM-3279.jpg",
-            "author": "Retro-Computing Society of Rhode Island",
-            "license": "CC BY-SA 3.0",
-            "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-            "file_page": "https://commons.wikimedia.org/wiki/File:IBM-3279.jpg",
-            "changes": "Re-encoded as JPEG, not resized; scaled to at most 1400 px for display",
-            "via": "Wikimedia Commons",
-            "share_alike": true
-          },
-          "view": {
-            "position": [
-              0.06469999998807907,
-              0.12250000238418579,
-              1.325600028038025
-            ],
-            "target": [
-              0.0007999999797903001,
-              0.1265999972820282,
-              0.093299999833107
-            ],
-            "up": [
-              -0.005903322249650955,
-              0.9999759793281555,
-              0.0036330921575427055
-            ],
-            "fov": 29.99999999286913,
-            "shift": [
-              0.0,
-              0.0
-            ],
-            "hide": []
-          },
-          "bob": "data/3279/rcsri-bob.jpg",
-          "bob_ms": 4079
-        }
-      ]
-    },
-    {
-      "id": "029",
-      "name": "IBM 029 keypunch",
-      "glb": "data/029/ibm029.glb",
-      "before_glb": "data/029/prior-ibm029.glb",
-      "glb_sha256": "94c99856c498",
-      "glb_generated_utc": "2026-12-28T21:05:11.387090+00:00",
-      "before_sha256": "fd06d57cd0c7",
-      "before_generated_utc": "2026-12-14T20:09:34.687169+00:00",
-      "baseline": "20261222",
-      "comparisons": [
-        {
-          "id": "lcm",
-          "photo": "data/029/lcm-photo.jpg",
-          "model": "data/029/lcm-model.jpg",
-          "before": "data/029/lcm-before.jpg",
-          "width": 1400,
-          "height": 930,
-          "source_photo": "references/licensed/029-mabel.jpg",
-          "source_size": [
-            2400,
-            1594
-          ],
-          "source_offset": [
-            0,
-            0
-          ],
-          "photo_sha256": "c640ede3badd",
-          "source_slug": "029-mabel",
-          "credit": "\u201cLCM - IBM 029 Card Punch 01.jpg\u201d by Joe Mabel, CC BY-SA 3.0, via Wikimedia Commons. Changes: Resized from 4288x2848 to 2400x1594; scaled to at most 1400 px for display.",
-          "attribution": {
-            "title": "LCM - IBM 029 Card Punch 01.jpg",
-            "author": "Joe Mabel",
-            "license": "CC BY-SA 3.0",
-            "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-            "file_page": "https://commons.wikimedia.org/wiki/File:LCM_-_IBM_029_Card_Punch_01.jpg",
-            "changes": "Resized from 4288x2848 to 2400x1594; scaled to at most 1400 px for display",
-            "via": "Wikimedia Commons",
-            "share_alike": true
-          },
-          "view": {
-            "position": [
-              0.027629999443888664,
-              1.2899399995803833,
-              1.7605500221252441
-            ],
-            "target": [
-              0.022929999977350235,
-              1.1012599468231201,
-              0.7785300016403198
-            ],
-            "up": [
-              -0.014489945024251938,
-              0.9819477200508118,
-              -0.18859677016735077
-            ],
-            "fov": 27.53189966872841,
-            "shift": [
-              0.0,
-              0.0
-            ],
-            "hide": []
-          },
-          "bob": "data/029/lcm-bob.jpg",
-          "bob_ms": 1826
-        },
-        {
-          "id": "waelder",
-          "photo": "data/029/waelder-photo.jpg",
-          "model": "data/029/waelder-model.jpg",
-          "before": "data/029/waelder-before.jpg",
-          "width": 1400,
-          "height": 1050,
-          "source_photo": "references/licensed/029-waelder.jpg",
-          "source_size": [
-            2272,
-            1704
-          ],
-          "source_offset": [
-            0,
-            0
-          ],
-          "photo_sha256": "eacb2c6ee242",
-          "source_slug": "029-waelder",
-          "credit": "\u201cIBM card punch 029.JPG\u201d by waelder, CC BY 2.5, via Wikimedia Commons. Changes: Re-encoded as JPEG, not resized; scaled to at most 1400 px for display.",
-          "attribution": {
-            "title": "IBM card punch 029.JPG",
-            "author": "waelder",
-            "license": "CC BY 2.5",
-            "license_url": "https://creativecommons.org/licenses/by/2.5",
-            "file_page": "https://commons.wikimedia.org/wiki/File:IBM_card_punch_029.JPG",
-            "changes": "Re-encoded as JPEG, not resized; scaled to at most 1400 px for display",
-            "via": "Wikimedia Commons",
-            "share_alike": false
-          },
-          "view": {
-            "position": [
-              0.15091000497341156,
-              1.2545900344848633,
-              1.1510000228881836
-            ],
-            "target": [
-              0.034699998795986176,
-              0.8286299705505371,
-              0.2537600100040436
-            ],
-            "up": [
-              -0.020691020414233208,
-              0.9042090177536011,
-              -0.42658868432044983
-            ],
-            "fov": 36.695998922804,
-            "shift": [
-              0.0,
-              0.0
-            ],
-            "hide": []
-          },
-          "bob": "data/029/waelder-bob.jpg",
-          "bob_ms": 3243
-        }
-      ]
-    },
-    {
-      "id": "pcdual",
-      "name": "IBM PC, two monitors",
-      "glb": "data/pcdual/pcdual.glb",
-      "before_glb": "data/pcdual/prior-pcdual.glb",
-      "glb_sha256": "495ee7a14a19",
-      "glb_generated_utc": "2026-12-23T03:24:36.097761+00:00",
-      "before_sha256": "f429b6097cf7",
-      "before_generated_utc": "2026-12-20T18:30:54.406872+00:00",
-      "baseline": "20261222",
-      "comparisons": [
-        {
-          "id": "rijcke",
-          "photo": "data/pcdual/rijcke-photo.jpg",
-          "model": "data/pcdual/rijcke-model.jpg",
-          "before": "data/pcdual/rijcke-before.jpg",
-          "width": 1400,
-          "height": 1301,
-          "source_photo": "references/licensed/pc5150-rijcke.jpg",
-          "source_size": [
-            1920,
-            1784
-          ],
-          "source_offset": [
-            0,
-            0
-          ],
-          "photo_sha256": "3be8a3f2c9ab",
-          "source_slug": "pc5150-rijcke",
-          "credit": "\u201cIbm pc 5150.jpg\u201d by Ruben de Rijcke, CC BY-SA 3.0, via Wikimedia Commons. Changes: Re-encoded as JPEG, not resized; scaled to at most 1400 px for display.",
-          "attribution": {
-            "title": "Ibm pc 5150.jpg",
-            "author": "Ruben de Rijcke",
-            "license": "CC BY-SA 3.0",
-            "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-            "file_page": "https://commons.wikimedia.org/wiki/File:Ibm_pc_5150.jpg",
-            "changes": "Re-encoded as JPEG, not resized; scaled to at most 1400 px for display",
-            "via": "Wikimedia Commons",
-            "share_alike": true
-          },
-          "view": {
-            "position": [
-              -0.5690000057220459,
-              0.47999998927116394,
-              1.381700038909912
-            ],
-            "target": [
-              0.08510000258684158,
-              0.06509999930858612,
-              0.04309999942779541
-            ],
-            "up": [
-              0.1537165641784668,
-              0.962567925453186,
-              -0.22323577105998993
-            ],
-            "fov": 28.627999593407502,
-            "shift": [
-              0.0,
-              0.0
-            ],
-            "hide": [
-              "right graphics monitor"
-            ]
-          },
-          "bob": "data/pcdual/rijcke-bob.jpg",
-          "bob_ms": 4494
-        },
-        {
-          "id": "boffy",
-          "photo": "data/pcdual/boffy-photo.jpg",
-          "model": "data/pcdual/boffy-model.jpg",
-          "before": "data/pcdual/boffy-before.jpg",
-          "width": 962,
-          "height": 708,
-          "source_photo": "references/licensed/pc5150-boffy.jpg",
-          "source_size": [
-            962,
-            708
-          ],
-          "source_offset": [
-            0,
-            0
-          ],
-          "photo_sha256": "6b5b298f2e17",
-          "source_slug": "pc5150-boffy",
-          "credit": "\u201cIBM PC 5150.jpg\u201d by Boffy b, CC BY-SA 3.0, via Wikimedia Commons. Changes: Re-encoded as JPEG, not resized; scaled to at most 1400 px for display.",
-          "attribution": {
-            "title": "IBM PC 5150.jpg",
-            "author": "Boffy b",
-            "license": "CC BY-SA 3.0",
-            "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
-            "file_page": "https://commons.wikimedia.org/wiki/File:IBM_PC_5150.jpg",
-            "changes": "Re-encoded as JPEG, not resized; scaled to at most 1400 px for display",
-            "via": "Wikimedia Commons",
-            "share_alike": true
-          },
-          "view": {
-            "position": [
-              -0.04270000010728836,
-              0.16850000619888306,
-              1.0866999626159668
-            ],
-            "target": [
-              -0.01600000075995922,
-              0.17329999804496765,
-              9.999999747378752e-05
-            ],
-            "up": [
-              -0.0005976032698526978,
-              0.9999901056289673,
-              0.004402665887027979
-            ],
-            "fov": 29.700000121187024,
-            "shift": [
-              0.0,
-              0.0
-            ],
-            "hide": [
-              "right graphics monitor",
-              "static PC drive latch label ink",
-              "static PC drive latch label paper"
-            ]
-          },
-          "bob": "data/pcdual/boffy-bob.jpg",
-          "bob_ms": 1698
-        }
-      ]
-    },
-    {
-      "id": "trs80",
-      "name": "TRS-80 Model I",
-      "glb": "data/trs80/trs80.glb",
-      "before_glb": "data/trs80/prior-trs80.glb",
-      "glb_sha256": "7e80c0325770",
-      "glb_generated_utc": "2026-12-23T18:33:42.478265+00:00",
-      "before_sha256": "ea03ae2040b3",
-      "before_generated_utc": "2026-12-14T17:55:35.936922+00:00",
-      "baseline": "20261222",
-      "comparisons": [
-        {
-          "id": "binarysequence",
-          "photo": "data/trs80/binarysequence-photo.jpg",
-          "model": "data/trs80/binarysequence-model.jpg",
-          "before": "data/trs80/binarysequence-before.jpg",
-          "width": 1400,
-          "height": 828,
-          "source_photo": "references/licensed/trs80-binarysequence.jpg",
-          "source_size": [
-            2400,
-            1420
-          ],
-          "source_offset": [
-            0,
-            0
-          ],
-          "photo_sha256": "f7d87370f5dc",
-          "source_slug": "trs80-binarysequence",
-          "credit": "\u201cRadio Shack Tandy TRS-80 Model I.JPG\u201d by Binarysequence, CC BY-SA 4.0, via Wikimedia Commons. Changes: Resized from 3618x2141 to 2400x1420; scaled to at most 1400 px for display.",
-          "attribution": {
-            "title": "Radio Shack Tandy TRS-80 Model I.JPG",
-            "author": "Binarysequence",
-            "license": "CC BY-SA 4.0",
-            "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-            "file_page": "https://commons.wikimedia.org/wiki/File:Radio_Shack_Tandy_TRS-80_Model_I.JPG",
-            "changes": "Resized from 3618x2141 to 2400x1420; scaled to at most 1400 px for display",
-            "via": "Wikimedia Commons",
-            "share_alike": true
-          },
-          "view": {
-            "position": [
-              1.5981600284576416,
-              1.848520040512085,
-              2.356800079345703
-            ],
-            "target": [
-              0.8216000199317932,
-              1.5228899717330933,
-              1.817430019378662
-            ],
-            "up": [
-              -0.1443968415260315,
-              0.925281822681427,
-              -0.3507179319858551
-            ],
-            "fov": 5.881800098450739,
-            "shift": [
-              1.944159984588623,
-              -1.4106600284576416
-            ],
-            "hide": [
-              "expansion interface assembly",
-              "interconnect cables",
-              "mini disk drive assembly",
-              "video monitor assembly"
-            ]
-          },
-          "bob": "data/trs80/binarysequence-bob.jpg",
-          "bob_ms": 2687
-        },
-        {
-          "id": "jueden",
-          "photo": "data/trs80/jueden-photo.jpg",
-          "model": "data/trs80/jueden-model.jpg",
-          "before": "data/trs80/jueden-before.jpg",
-          "width": 1400,
-          "height": 1042,
-          "source_photo": "references/licensed/trs80-jueden.jpg",
-          "source_size": [
-            1488,
-            1107
-          ],
-          "source_offset": [
-            312,
-            135
-          ],
-          "photo_sha256": "9fac758dd173",
-          "source_slug": "trs80-jueden",
-          "credit": "\u201cTRS-80 Model 1 - Setup with drives.png\u201d by Shelby Jueden, CC BY-SA 4.0, via Wikimedia Commons. Changes: Resized from 3840x2160 to 2400x1350; cropped to the keypad Model I with expansion interface and drives, without the cassette file box; scaled to at most 1400 px for display.",
-          "attribution": {
-            "title": "TRS-80 Model 1 - Setup with drives.png",
-            "author": "Shelby Jueden",
-            "license": "CC BY-SA 4.0",
-            "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-            "file_page": "https://commons.wikimedia.org/wiki/File:TRS-80_Model_1_-_Setup_with_drives.png",
-            "changes": "Resized from 3840x2160 to 2400x1350; cropped to the keypad Model I with expansion interface and drives, without the cassette file box; scaled to at most 1400 px for display",
-            "via": "Wikimedia Commons",
-            "share_alike": true
-          },
-          "view": {
-            "position": [
-              0.06004999950528145,
-              0.4966000020503998,
-              1.6358799934387207
-            ],
-            "target": [
-              -0.03454999998211861,
-              0.3250400125980377,
-              0.6552600264549255
-            ],
-            "up": [
-              0.004360001068562269,
-              0.9849578738212585,
-              -0.17273950576782227
-            ],
-            "fov": 17.825000504441306,
-            "shift": [
-              0.0,
-              -0.06159999966621399
-            ],
-            "hide": []
-          },
-          "bob": "data/trs80/jueden-bob.jpg",
-          "bob_ms": 4751
-        },
-        {
-          "id": "flominator",
-          "photo": "data/trs80/flominator-photo.jpg",
-          "model": "data/trs80/flominator-model.jpg",
-          "before": "data/trs80/flominator-before.jpg",
-          "width": 1068,
-          "height": 941,
-          "source_photo": "references/licensed/trs80-flominator.jpg",
-          "source_size": [
-            1068,
-            941
-          ],
-          "source_offset": [
-            133,
-            0
-          ],
-          "photo_sha256": "496cc52cf079",
-          "source_slug": "trs80-flominator",
-          "credit": "\u201cTRS-80 Model I - Rechnermuseum HFU 2192.jpg\u201d by Flominator, CC BY-SA 3.0, via Wikimedia Commons. Changes: Re-encoded as JPEG, not resized; cropped to the monitor and expansion interface; the keyboard, an early Model I without the keypad, is left out; scaled to at most 1400 px for display.",
-          "attribution": {
-            "title": "TRS-80 Model I - Rechnermuseum HFU 2192.jpg",
-            "author": "Flominator",
-            "license": "CC BY-SA 3.0",
-            "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-            "file_page": "https://commons.wikimedia.org/wiki/File:TRS-80_Model_I_-_Rechnermuseum_HFU_2192.jpg",
-            "changes": "Re-encoded as JPEG, not resized; cropped to the monitor and expansion interface; the keyboard, an early Model I without the keypad, is left out; scaled to at most 1400 px for display",
-            "via": "Wikimedia Commons",
-            "share_alike": true
-          },
-          "view": {
-            "position": [
-              0.09949000179767609,
-              0.5384899973869324,
-              0.6408299803733826
-            ],
-            "target": [
-              -0.011509999632835388,
-              0.13065999746322632,
-              -0.26545000076293945
-            ],
-            "up": [
-              0.025009162724018097,
-              0.9104849100112915,
-              -0.4127853512763977
-            ],
-            "fov": 35.899899152391654,
-            "shift": [
-              0.009999999776482582,
-              -0.028030000627040863
-            ],
-            "hide": [
-              "keyboard CPU assembly",
-              "interconnect cables",
-              "mini disk drive assembly"
-            ]
-          },
-          "bob": "data/trs80/flominator-bob.jpg",
-          "bob_ms": 1735
-        },
-        {
-          "id": "rama",
-          "photo": "data/trs80/rama-photo.jpg",
-          "model": "data/trs80/rama-model.jpg",
-          "before": "data/trs80/rama-before.jpg",
-          "width": 1400,
-          "height": 540,
-          "source_photo": "references/licensed/trs80-rama.jpg",
-          "source_size": [
-            1824,
-            704
-          ],
-          "source_offset": [
-            408,
-            848
-          ],
-          "photo_sha256": "a71315b6e489",
-          "source_slug": "trs80-rama",
-          "credit": "\u201cRadioshack TRS80-IMG 7206.jpg\u201d by Rama & Mus\u00e9e Bolo, CC BY-SA 2.0 fr, via Wikimedia Commons. Changes: Resized from 5616x3744 to 2400x1600; cropped to the expansion interface and keypad keyboard, the end profile in view; the non-standard monitor above is left out; scaled to at most 1400 px for display.",
-          "attribution": {
-            "title": "Radioshack TRS80-IMG 7206.jpg",
-            "author": "Rama & Mus\u00e9e Bolo",
-            "license": "CC BY-SA 2.0 fr",
-            "license_url": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en",
-            "file_page": "https://commons.wikimedia.org/wiki/File:Radioshack_TRS80-IMG_7206.jpg",
-            "changes": "Resized from 5616x3744 to 2400x1600; cropped to the expansion interface and keypad keyboard, the end profile in view; the non-standard monitor above is left out; scaled to at most 1400 px for display",
-            "via": "Wikimedia Commons",
-            "share_alike": true
-          },
-          "view": {
-            "position": [
-              -1.476789951324463,
-              0.7385900020599365,
-              1.3601499795913696
-            ],
-            "target": [
-              -0.7626299858093262,
-              0.45313000679016113,
-              0.7210299968719482
-            ],
-            "up": [
-              0.19480282068252563,
-              0.958047091960907,
-              -0.2102324515581131
-            ],
-            "fov": 7.160699932943894,
-            "shift": [
-              0.06578999757766724,
-              -0.21930000185966492
-            ],
-            "hide": [
-              "video monitor assembly",
-              "mini disk drive assembly",
-              "interconnect cables"
-            ]
-          },
-          "bob": "data/trs80/rama-bob.jpg",
-          "bob_ms": 1944
-        }
-      ]
-    },
-    {
-      "id": "cor24",
-      "name": "COR24-TB board",
-      "glb": "data/cor24/cor24.glb",
-      "before_glb": "data/cor24/prior-cor24.glb",
-      "glb_sha256": "bd1274adb171",
-      "glb_generated_utc": "2026-12-20T18:24:40.549157+00:00",
-      "before_sha256": "bd1274adb171",
-      "before_generated_utc": "2026-12-20T18:24:40.549157+00:00",
-      "baseline": "20261222",
-      "comparisons": [
-        {
-          "id": "top",
-          "photo": "data/cor24/top-photo.jpg",
-          "model": "data/cor24/top-model.jpg",
-          "before": "data/cor24/top-before.jpg",
-          "width": 1376,
-          "height": 768,
-          "source_photo": "references/cor24-photo.jpg",
-          "source_size": [
-            1376,
-            768
-          ],
-          "source_offset": [
-            0,
-            0
-          ],
-          "photo_sha256": "ead49b9328f3",
-          "source_slug": "cor24-wright",
-          "credit": "\u201ccor24-photo.jpg\u201d by Michael A. Wright, MIT, via the console-3D repository. Changes: Unmodified; scaled to at most 1400 px for display.",
-          "attribution": {
-            "title": "cor24-photo.jpg",
-            "author": "Michael A. Wright",
-            "license": "MIT",
-            "license_url": "https://github.com/softwarewrighter/console-3D/blob/main/LICENSE",
-            "file_page": "https://github.com/softwarewrighter/console-3D/blob/main/references/cor24-photo.jpg",
-            "changes": "Unmodified; scaled to at most 1400 px for display",
-            "via": "the console-3D repository",
-            "share_alike": false
-          },
-          "view": {
-            "position": [
-              -0.00012499839067459106,
-              0.07891033589839935,
-              0.0004395468859001994
-            ],
-            "target": [
-              -0.00012499839067459106,
-              0.0035999997053295374,
-              -0.0008749999105930328
-            ],
-            "up": [
-              0.0,
-              0.017452405765652657,
-              -0.9998477101325989
-            ],
-            "fov": 45.42882470633447,
-            "shift": [
-              -1.862645149230957e-09,
-              -0.006126884836703539
-            ],
-            "hide": []
-          },
-          "bob": "data/cor24/top-bob.jpg",
-          "bob_ms": 1524
-        }
-      ]
+     "id": "front",
+     "photo": "data/2741/front-photo.jpg",
+     "model": "data/2741/front-model.jpg",
+     "before": "data/2741/front-before.jpg",
+     "width": 1400,
+     "height": 1050,
+     "source_photo": "references/licensed/2741-nierstrasz.jpg",
+     "source_size": [
+      2400,
+      1800
+     ],
+     "source_offset": [
+      0,
+      0
+     ],
+     "photo_sha256": "b80c54a28892",
+     "source_slug": "2741-nierstrasz",
+     "credit": "“IBM 2741 Communications Terminal.jpg” by Oscar.nierstrasz, CC BY-SA 4.0, via Wikimedia Commons. Changes: Resized from 3264x2448 to 2400x1800; scaled to at most 1400 px for display.",
+     "attribution": {
+      "title": "IBM 2741 Communications Terminal.jpg",
+      "author": "Oscar.nierstrasz",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file_page": "https://commons.wikimedia.org/wiki/File:IBM_2741_Communications_Terminal.jpg",
+      "changes": "Resized from 3264x2448 to 2400x1800; scaled to at most 1400 px for display",
+      "via": "Wikimedia Commons",
+      "share_alike": true
+     },
+     "view": {
+      "position": [
+       -0.0045900000259280205,
+       0.4762299954891205,
+       0.3402000069618225
+      ],
+      "target": [
+       -0.007249999791383743,
+       0.18042999505996704,
+       0.07095000147819519
+      ],
+      "up": [
+       0.004649994894862175,
+       0.6731091737747192,
+       -0.7395285367965698
+      ],
+      "fov": 48.18650045779757,
+      "shift": [
+       0.0,
+       0.0
+      ],
+      "hide": []
+     },
+     "bob": "data/2741/front-bob.jpg",
+     "bob_ms": 2961
     }
-  ]
+   ]
+  },
+  {
+   "id": "1053",
+   "name": "IBM 1053 console printer",
+   "glb": "data/1053/ibm1053.glb",
+   "before_glb": "data/1053/prior-ibm1053.glb",
+   "glb_sha256": "a8af086efc20",
+   "glb_generated_utc": "2026-12-22T22:17:25.357670+00:00",
+   "before_sha256": "618db2167b06",
+   "before_generated_utc": "2026-12-14T20:07:17.623918+00:00",
+   "baseline": "20261222",
+   "comparisons": [
+    {
+     "id": "chm-2022",
+     "photo": "data/1053/chm-2022-photo.jpg",
+     "model": "data/1053/chm-2022-model.jpg",
+     "before": "data/1053/chm-2022-before.jpg",
+     "width": 816,
+     "height": 504,
+     "source_photo": "references/licensed/1130-chm-2022.jpg",
+     "source_size": [
+      816,
+      504
+     ],
+     "source_offset": [
+      528,
+      540
+     ],
+     "photo_sha256": "b169ca9fe201",
+     "source_slug": "1130-chm-2022",
+     "credit": "“IBM 1130 at CHM 2022.agr.jpg” by ArnoldReinhold, CC BY-SA 4.0, via Wikimedia Commons. Changes: Resized from 4032x3024 to 2400x1800; cropped to the 1053 console printer; scaled to at most 1400 px for display.",
+     "attribution": {
+      "title": "IBM 1130 at CHM 2022.agr.jpg",
+      "author": "ArnoldReinhold",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file_page": "https://commons.wikimedia.org/wiki/File:IBM_1130_at_CHM_2022.agr.jpg",
+      "changes": "Resized from 4032x3024 to 2400x1800; cropped to the 1053 console printer; scaled to at most 1400 px for display",
+      "via": "Wikimedia Commons",
+      "share_alike": true
+     },
+     "view": {
+      "position": [
+       -0.32501503825187683,
+       0.36498188972473145,
+       0.6018779277801514
+      ],
+      "target": [
+       0.0,
+       0.08527465164661407,
+       -0.00938647985458374
+      ],
+      "up": [
+       0.17586711049079895,
+       0.9271838665008545,
+       -0.33075791597366333
+      ],
+      "fov": 35.24459445733655,
+      "shift": [
+       -0.02881801128387451,
+       -0.049388498067855835
+      ],
+      "hide": []
+     },
+     "bob": "data/1053/chm-2022-bob.jpg",
+     "bob_ms": 1123
+    },
+    {
+     "id": "chm",
+     "photo": "data/1053/chm-photo.jpg",
+     "model": "data/1053/chm-model.jpg",
+     "before": "data/1053/chm-before.jpg",
+     "width": 816,
+     "height": 486,
+     "source_photo": "references/licensed/1130-chm.jpg",
+     "source_size": [
+      816,
+      486
+     ],
+     "source_offset": [
+      432,
+      270
+     ],
+     "photo_sha256": "b3e6af3eb817",
+     "source_slug": "1130-chm",
+     "credit": "“IBM 1130 at CHM.agr.JPG” by ArnoldReinhold, CC BY-SA 3.0, via Wikimedia Commons. Changes: Resized from 3264x2448 to 2400x1800; cropped to the 1053 console printer; scaled to at most 1400 px for display.",
+     "attribution": {
+      "title": "IBM 1130 at CHM.agr.JPG",
+      "author": "ArnoldReinhold",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "file_page": "https://commons.wikimedia.org/wiki/File:IBM_1130_at_CHM.agr.JPG",
+      "changes": "Resized from 3264x2448 to 2400x1800; cropped to the 1053 console printer; scaled to at most 1400 px for display",
+      "via": "Wikimedia Commons",
+      "share_alike": true
+     },
+     "view": {
+      "position": [
+       0.2233942300081253,
+       0.29749953746795654,
+       0.6043841242790222
+      ],
+      "target": [
+       0.0,
+       0.08527465164661407,
+       -0.00938647985458374
+      ],
+      "up": [
+       -0.10569002479314804,
+       0.9510565400123596,
+       -0.29038095474243164
+      ],
+      "fov": 34.05991698853544,
+      "shift": [
+       0.014778858050704002,
+       -0.03499012440443039
+      ],
+      "hide": []
+     },
+     "bob": "data/1053/chm-bob.jpg",
+     "bob_ms": 996
+    }
+   ]
+  },
+  {
+   "id": "1130",
+   "name": "IBM 1130 computing system",
+   "glb": "data/1130/ibm1130.glb",
+   "before_glb": "data/1130/prior-ibm1130.glb",
+   "glb_sha256": "c47a71b5e79e",
+   "glb_generated_utc": "2026-12-23T07:02:01Z",
+   "before_sha256": "fd712aa35a47",
+   "before_generated_utc": "2026-10-31T14:57:13+00:00",
+   "baseline": "20261222",
+   "comparisons": [
+    {
+     "id": "chm-2022",
+     "photo": "data/1130/chm-2022-photo.jpg",
+     "model": "data/1130/chm-2022-model.jpg",
+     "before": "data/1130/chm-2022-before.jpg",
+     "width": 1400,
+     "height": 1050,
+     "source_photo": "references/licensed/1130-chm-2022.jpg",
+     "source_size": [
+      2400,
+      1800
+     ],
+     "source_offset": [
+      0,
+      0
+     ],
+     "photo_sha256": "c88a08a24907",
+     "source_slug": "1130-chm-2022",
+     "credit": "“IBM 1130 at CHM 2022.agr.jpg” by ArnoldReinhold, CC BY-SA 4.0, via Wikimedia Commons. Changes: Resized from 4032x3024 to 2400x1800; scaled to at most 1400 px for display.",
+     "attribution": {
+      "title": "IBM 1130 at CHM 2022.agr.jpg",
+      "author": "ArnoldReinhold",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file_page": "https://commons.wikimedia.org/wiki/File:IBM_1130_at_CHM_2022.agr.jpg",
+      "changes": "Resized from 4032x3024 to 2400x1800; scaled to at most 1400 px for display",
+      "via": "Wikimedia Commons",
+      "share_alike": true
+     },
+     "view": {
+      "position": [
+       -0.8244199752807617,
+       1.202340006828308,
+       0.6128600239753723
+      ],
+      "target": [
+       -0.20024000108242035,
+       0.7002800107002258,
+       0.01425000000745058
+      ],
+      "up": [
+       0.2886117696762085,
+       0.8601685762405396,
+       -0.42049166560173035
+      ],
+      "fov": 83.95010106805856,
+      "shift": [
+       0.0,
+       0.0
+      ],
+      "hide": [
+       "ground"
+      ]
+     },
+     "bob": "data/1130/chm-2022-bob.jpg",
+     "bob_ms": 2847
+    },
+    {
+     "id": "chm",
+     "photo": "data/1130/chm-photo.jpg",
+     "model": "data/1130/chm-model.jpg",
+     "before": "data/1130/chm-before.jpg",
+     "width": 1400,
+     "height": 1050,
+     "source_photo": "references/licensed/1130-chm.jpg",
+     "source_size": [
+      2400,
+      1800
+     ],
+     "source_offset": [
+      0,
+      0
+     ],
+     "photo_sha256": "fbadff232d2e",
+     "source_slug": "1130-chm",
+     "credit": "“IBM 1130 at CHM.agr.JPG” by ArnoldReinhold, CC BY-SA 3.0, via Wikimedia Commons. Changes: Resized from 3264x2448 to 2400x1800; scaled to at most 1400 px for display.",
+     "attribution": {
+      "title": "IBM 1130 at CHM.agr.JPG",
+      "author": "ArnoldReinhold",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "file_page": "https://commons.wikimedia.org/wiki/File:IBM_1130_at_CHM.agr.JPG",
+      "changes": "Resized from 3264x2448 to 2400x1800; scaled to at most 1400 px for display",
+      "via": "Wikimedia Commons",
+      "share_alike": true
+     },
+     "view": {
+      "position": [
+       0.8303999900817871,
+       1.38332998752594,
+       1.2711399793624878
+      ],
+      "target": [
+       0.31949999928474426,
+       0.9455599784851074,
+       0.5313100218772888
+      ],
+      "up": [
+       -0.20176848769187927,
+       0.8976457715034485,
+       -0.3918182849884033
+      ],
+      "fov": 43.0503994271197,
+      "shift": [
+       0.05033000186085701,
+       0.0023900000378489494
+      ],
+      "hide": [
+       "ground"
+      ]
+     },
+     "bob": "data/1130/chm-bob.jpg",
+     "bob_ms": 3593
+    }
+   ]
+  },
+  {
+   "id": "5100",
+   "name": "IBM 5100 portable computer",
+   "glb": "data/5100/ibm5100.glb",
+   "before_glb": "data/5100/prior-ibm5100.glb",
+   "glb_sha256": "c74a5c289b68",
+   "glb_generated_utc": "2026-12-23T03:56:52+00:00",
+   "before_sha256": "949be8644c75",
+   "before_generated_utc": "2026-12-15T02:43:48+00:00",
+   "baseline": "20261222",
+   "comparisons": [
+    {
+     "id": "mfk-bern",
+     "photo": "data/5100/mfk-bern-photo.jpg",
+     "model": "data/5100/mfk-bern-model.jpg",
+     "before": "data/5100/mfk-bern-before.jpg",
+     "width": 1400,
+     "height": 1026,
+     "source_photo": "references/licensed/5100-mfk-bern.jpg",
+     "source_size": [
+      2400,
+      1758
+     ],
+     "source_offset": [
+      0,
+      0
+     ],
+     "photo_sha256": "3c05679ffa70",
+     "source_slug": "5100-mfk-bern",
+     "credit": "“IBM 5100 - MfK Bern.jpg” by Sandstein, CC BY-SA 3.0, via Wikimedia Commons. Changes: Resized from 3306x2421 to 2400x1758; scaled to at most 1400 px for display.",
+     "attribution": {
+      "title": "IBM 5100 - MfK Bern.jpg",
+      "author": "Sandstein",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "file_page": "https://commons.wikimedia.org/wiki/File:IBM_5100_-_MfK_Bern.jpg",
+      "changes": "Resized from 3306x2421 to 2400x1758; scaled to at most 1400 px for display",
+      "via": "Wikimedia Commons",
+      "share_alike": true
+     },
+     "view": {
+      "position": [
+       0.0,
+       0.4211832284927368,
+       0.4592110514640808
+      ],
+      "target": [
+       0.0,
+       0.09999030828475952,
+       0.0004999935626983643
+      ],
+      "up": [
+       0.0,
+       0.8191520571708679,
+       -0.5735763907432556
+      ],
+      "fov": 53.80306954436627,
+      "shift": [
+       0.0,
+       -0.13694781064987183
+      ],
+      "hide": []
+     },
+     "bob": "data/5100/mfk-bern-bob.jpg",
+     "bob_ms": 4929
+    },
+    {
+     "id": "norsk-teknisk",
+     "photo": "data/5100/norsk-teknisk-photo.jpg",
+     "model": "data/5100/norsk-teknisk-model.jpg",
+     "before": "data/5100/norsk-teknisk-before.jpg",
+     "width": 683,
+     "height": 372,
+     "source_photo": "references/licensed/5100-norsk-teknisk.jpg",
+     "source_size": [
+      683,
+      372
+     ],
+     "source_offset": [
+      166,
+      744
+     ],
+     "photo_sha256": "a2f7fc79c817",
+     "source_slug": "5100-norsk-teknisk",
+     "credit": "“IBM 5100 (photo from Norsk Teknisk Museum collection) (1).jpg” by Norsk Teknisk Museum, CC BY-SA 4.0, via Wikimedia Commons. Changes: Re-encoded as JPEG, not resized; cropped to the IBM 5100; scaled to at most 1400 px for display.",
+     "attribution": {
+      "title": "IBM 5100 (photo from Norsk Teknisk Museum collection) (1).jpg",
+      "author": "Norsk Teknisk Museum",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file_page": "https://commons.wikimedia.org/wiki/File:IBM_5100_(photo_from_Norsk_Teknisk_Museum_collection)_(1).jpg",
+      "changes": "Re-encoded as JPEG, not resized; cropped to the IBM 5100; scaled to at most 1400 px for display",
+      "via": "Wikimedia Commons",
+      "share_alike": true
+     },
+     "view": {
+      "position": [
+       -0.7494435906410217,
+       0.26385068893432617,
+       0.893652081489563
+      ],
+      "target": [
+       0.0,
+       0.09999030828475952,
+       0.0004999935626983643
+      ],
+      "up": [
+       0.08945874869823456,
+       0.9902680516242981,
+       -0.10661277920007706
+      ],
+      "fov": 22.187192587473906,
+      "shift": [
+       0.014226235449314117,
+       0.0052890293300151825
+      ],
+      "hide": [
+       "5100 tape cartridge"
+      ]
+     },
+     "bob": "data/5100/norsk-teknisk-bob.jpg",
+     "bob_ms": 1207
+    }
+   ]
+  },
+  {
+   "id": "3279",
+   "name": "IBM 3279 graphics terminal",
+   "glb": "data/3279/ibm3279.glb",
+   "before_glb": "data/3279/prior-ibm3279.glb",
+   "glb_sha256": "b5d56ed02525",
+   "glb_generated_utc": "2027-01-02T18:16:58.712790+00:00",
+   "before_sha256": "32704ce80438",
+   "before_generated_utc": "2026-12-20T17:37:41.747998+00:00",
+   "baseline": "20261222",
+   "comparisons": [
+    {
+     "id": "finnegan",
+     "photo": "data/3279/finnegan-photo.jpg",
+     "model": "data/3279/finnegan-model.jpg",
+     "before": "data/3279/finnegan-before.jpg",
+     "width": 1400,
+     "height": 933,
+     "source_photo": "references/licensed/3279-s3g-finnegan.jpg",
+     "source_size": [
+      2400,
+      1600
+     ],
+     "source_offset": [
+      0,
+      0
+     ],
+     "photo_sha256": "05c75527c74d",
+     "source_slug": "3279-s3g-finnegan",
+     "credit": "“IBM 3279-S3G.jpg” by Patrick Finnegan, CC BY 2.0, via Wikimedia Commons. Changes: Resized from 4608x3072 to 2400x1600; scaled to at most 1400 px for display.",
+     "attribution": {
+      "title": "IBM 3279-S3G.jpg",
+      "author": "Patrick Finnegan",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "file_page": "https://commons.wikimedia.org/wiki/File:IBM_3279-S3G.jpg",
+      "changes": "Resized from 4608x3072 to 2400x1600; scaled to at most 1400 px for display",
+      "via": "Wikimedia Commons",
+      "share_alike": false
+     },
+     "view": {
+      "position": [
+       -0.43810001015663147,
+       0.30059999227523804,
+       1.1727999448776245
+      ],
+      "target": [
+       -0.0020000000949949026,
+       0.10450000315904617,
+       0.11599999666213989
+      ],
+      "up": [
+       0.1946982741355896,
+       0.9756799936294556,
+       -0.10070301592350006
+      ],
+      "fov": 37.99999872370095,
+      "shift": [
+       0.0,
+       0.0
+      ],
+      "hide": []
+     },
+     "bob": "data/3279/finnegan-bob.jpg",
+     "bob_ms": 2194
+    },
+    {
+     "id": "rcsri",
+     "photo": "data/3279/rcsri-photo.jpg",
+     "model": "data/3279/rcsri-model.jpg",
+     "before": "data/3279/rcsri-before.jpg",
+     "width": 1259,
+     "height": 1400,
+     "source_photo": "references/licensed/3279-rcsri.jpg",
+     "source_size": [
+      1744,
+      1940
+     ],
+     "source_offset": [
+      0,
+      0
+     ],
+     "photo_sha256": "923e173a41f3",
+     "source_slug": "3279-rcsri",
+     "credit": "“IBM-3279.jpg” by Retro-Computing Society of Rhode Island, CC BY-SA 3.0, via Wikimedia Commons. Changes: Re-encoded as JPEG, not resized; scaled to at most 1400 px for display.",
+     "attribution": {
+      "title": "IBM-3279.jpg",
+      "author": "Retro-Computing Society of Rhode Island",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "file_page": "https://commons.wikimedia.org/wiki/File:IBM-3279.jpg",
+      "changes": "Re-encoded as JPEG, not resized; scaled to at most 1400 px for display",
+      "via": "Wikimedia Commons",
+      "share_alike": true
+     },
+     "view": {
+      "position": [
+       0.06469999998807907,
+       0.12250000238418579,
+       1.325600028038025
+      ],
+      "target": [
+       0.0007999999797903001,
+       0.1265999972820282,
+       0.093299999833107
+      ],
+      "up": [
+       -0.005903322249650955,
+       0.9999759793281555,
+       0.0036330921575427055
+      ],
+      "fov": 29.99999999286913,
+      "shift": [
+       0.0,
+       0.0
+      ],
+      "hide": []
+     },
+     "bob": "data/3279/rcsri-bob.jpg",
+     "bob_ms": 3575
+    }
+   ]
+  },
+  {
+   "id": "029",
+   "name": "IBM 029 keypunch",
+   "glb": "data/029/ibm029.glb",
+   "before_glb": "data/029/prior-ibm029.glb",
+   "glb_sha256": "94c99856c498",
+   "glb_generated_utc": "2026-12-28T21:05:11.387090+00:00",
+   "before_sha256": "fd06d57cd0c7",
+   "before_generated_utc": "2026-12-14T20:09:34.687169+00:00",
+   "baseline": "20261222",
+   "comparisons": [
+    {
+     "id": "lcm",
+     "photo": "data/029/lcm-photo.jpg",
+     "model": "data/029/lcm-model.jpg",
+     "before": "data/029/lcm-before.jpg",
+     "width": 1400,
+     "height": 930,
+     "source_photo": "references/licensed/029-mabel.jpg",
+     "source_size": [
+      2400,
+      1594
+     ],
+     "source_offset": [
+      0,
+      0
+     ],
+     "photo_sha256": "c640ede3badd",
+     "source_slug": "029-mabel",
+     "credit": "“LCM - IBM 029 Card Punch 01.jpg” by Joe Mabel, CC BY-SA 3.0, via Wikimedia Commons. Changes: Resized from 4288x2848 to 2400x1594; scaled to at most 1400 px for display.",
+     "attribution": {
+      "title": "LCM - IBM 029 Card Punch 01.jpg",
+      "author": "Joe Mabel",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "file_page": "https://commons.wikimedia.org/wiki/File:LCM_-_IBM_029_Card_Punch_01.jpg",
+      "changes": "Resized from 4288x2848 to 2400x1594; scaled to at most 1400 px for display",
+      "via": "Wikimedia Commons",
+      "share_alike": true
+     },
+     "view": {
+      "position": [
+       0.027629999443888664,
+       1.2899399995803833,
+       1.7605500221252441
+      ],
+      "target": [
+       0.022929999977350235,
+       1.1012599468231201,
+       0.7785300016403198
+      ],
+      "up": [
+       -0.014489945024251938,
+       0.9819477200508118,
+       -0.18859677016735077
+      ],
+      "fov": 27.53189966872841,
+      "shift": [
+       0.0,
+       0.0
+      ],
+      "hide": []
+     },
+     "bob": "data/029/lcm-bob.jpg",
+     "bob_ms": 1826
+    },
+    {
+     "id": "waelder",
+     "photo": "data/029/waelder-photo.jpg",
+     "model": "data/029/waelder-model.jpg",
+     "before": "data/029/waelder-before.jpg",
+     "width": 1400,
+     "height": 1050,
+     "source_photo": "references/licensed/029-waelder.jpg",
+     "source_size": [
+      2272,
+      1704
+     ],
+     "source_offset": [
+      0,
+      0
+     ],
+     "photo_sha256": "eacb2c6ee242",
+     "source_slug": "029-waelder",
+     "credit": "“IBM card punch 029.JPG” by waelder, CC BY 2.5, via Wikimedia Commons. Changes: Re-encoded as JPEG, not resized; scaled to at most 1400 px for display.",
+     "attribution": {
+      "title": "IBM card punch 029.JPG",
+      "author": "waelder",
+      "license": "CC BY 2.5",
+      "license_url": "https://creativecommons.org/licenses/by/2.5",
+      "file_page": "https://commons.wikimedia.org/wiki/File:IBM_card_punch_029.JPG",
+      "changes": "Re-encoded as JPEG, not resized; scaled to at most 1400 px for display",
+      "via": "Wikimedia Commons",
+      "share_alike": false
+     },
+     "view": {
+      "position": [
+       0.15091000497341156,
+       1.2545900344848633,
+       1.1510000228881836
+      ],
+      "target": [
+       0.034699998795986176,
+       0.8286299705505371,
+       0.2537600100040436
+      ],
+      "up": [
+       -0.020691020414233208,
+       0.9042090177536011,
+       -0.42658868432044983
+      ],
+      "fov": 36.695998922804,
+      "shift": [
+       0.0,
+       0.0
+      ],
+      "hide": []
+     },
+     "bob": "data/029/waelder-bob.jpg",
+     "bob_ms": 3243
+    }
+   ]
+  },
+  {
+   "id": "pcdual",
+   "name": "IBM PC, two monitors",
+   "glb": "data/pcdual/pcdual.glb",
+   "before_glb": "data/pcdual/prior-pcdual.glb",
+   "glb_sha256": "495ee7a14a19",
+   "glb_generated_utc": "2026-12-23T03:24:36.097761+00:00",
+   "before_sha256": "f429b6097cf7",
+   "before_generated_utc": "2026-12-20T18:30:54.406872+00:00",
+   "baseline": "20261222",
+   "comparisons": [
+    {
+     "id": "rijcke",
+     "photo": "data/pcdual/rijcke-photo.jpg",
+     "model": "data/pcdual/rijcke-model.jpg",
+     "before": "data/pcdual/rijcke-before.jpg",
+     "width": 1400,
+     "height": 1301,
+     "source_photo": "references/licensed/pc5150-rijcke.jpg",
+     "source_size": [
+      1920,
+      1784
+     ],
+     "source_offset": [
+      0,
+      0
+     ],
+     "photo_sha256": "3be8a3f2c9ab",
+     "source_slug": "pc5150-rijcke",
+     "credit": "“Ibm pc 5150.jpg” by Ruben de Rijcke, CC BY-SA 3.0, via Wikimedia Commons. Changes: Re-encoded as JPEG, not resized; scaled to at most 1400 px for display.",
+     "attribution": {
+      "title": "Ibm pc 5150.jpg",
+      "author": "Ruben de Rijcke",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Ibm_pc_5150.jpg",
+      "changes": "Re-encoded as JPEG, not resized; scaled to at most 1400 px for display",
+      "via": "Wikimedia Commons",
+      "share_alike": true
+     },
+     "view": {
+      "position": [
+       -0.5690000057220459,
+       0.47999998927116394,
+       1.381700038909912
+      ],
+      "target": [
+       0.08510000258684158,
+       0.06509999930858612,
+       0.04309999942779541
+      ],
+      "up": [
+       0.1537165641784668,
+       0.962567925453186,
+       -0.22323577105998993
+      ],
+      "fov": 28.627999593407502,
+      "shift": [
+       0.0,
+       0.0
+      ],
+      "hide": [
+       "right graphics monitor"
+      ]
+     },
+     "bob": "data/pcdual/rijcke-bob.jpg",
+     "bob_ms": 4494
+    },
+    {
+     "id": "boffy",
+     "photo": "data/pcdual/boffy-photo.jpg",
+     "model": "data/pcdual/boffy-model.jpg",
+     "before": "data/pcdual/boffy-before.jpg",
+     "width": 962,
+     "height": 708,
+     "source_photo": "references/licensed/pc5150-boffy.jpg",
+     "source_size": [
+      962,
+      708
+     ],
+     "source_offset": [
+      0,
+      0
+     ],
+     "photo_sha256": "6b5b298f2e17",
+     "source_slug": "pc5150-boffy",
+     "credit": "“IBM PC 5150.jpg” by Boffy b, CC BY-SA 3.0, via Wikimedia Commons. Changes: Re-encoded as JPEG, not resized; scaled to at most 1400 px for display.",
+     "attribution": {
+      "title": "IBM PC 5150.jpg",
+      "author": "Boffy b",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "file_page": "https://commons.wikimedia.org/wiki/File:IBM_PC_5150.jpg",
+      "changes": "Re-encoded as JPEG, not resized; scaled to at most 1400 px for display",
+      "via": "Wikimedia Commons",
+      "share_alike": true
+     },
+     "view": {
+      "position": [
+       -0.04270000010728836,
+       0.16850000619888306,
+       1.0866999626159668
+      ],
+      "target": [
+       -0.01600000075995922,
+       0.17329999804496765,
+       9.999999747378752e-05
+      ],
+      "up": [
+       -0.0005976032698526978,
+       0.9999901056289673,
+       0.004402665887027979
+      ],
+      "fov": 29.700000121187024,
+      "shift": [
+       0.0,
+       0.0
+      ],
+      "hide": [
+       "right graphics monitor",
+       "static PC drive latch label ink",
+       "static PC drive latch label paper"
+      ]
+     },
+     "bob": "data/pcdual/boffy-bob.jpg",
+     "bob_ms": 1698
+    }
+   ]
+  },
+  {
+   "id": "trs80",
+   "name": "TRS-80 Model I",
+   "glb": "data/trs80/trs80.glb",
+   "before_glb": "data/trs80/prior-trs80.glb",
+   "glb_sha256": "7e80c0325770",
+   "glb_generated_utc": "2026-12-23T18:33:42.478265+00:00",
+   "before_sha256": "ea03ae2040b3",
+   "before_generated_utc": "2026-12-14T17:55:35.936922+00:00",
+   "baseline": "20261222",
+   "comparisons": [
+    {
+     "id": "binarysequence",
+     "photo": "data/trs80/binarysequence-photo.jpg",
+     "model": "data/trs80/binarysequence-model.jpg",
+     "before": "data/trs80/binarysequence-before.jpg",
+     "width": 1400,
+     "height": 828,
+     "source_photo": "references/licensed/trs80-binarysequence.jpg",
+     "source_size": [
+      2400,
+      1420
+     ],
+     "source_offset": [
+      0,
+      0
+     ],
+     "photo_sha256": "f7d87370f5dc",
+     "source_slug": "trs80-binarysequence",
+     "credit": "“Radio Shack Tandy TRS-80 Model I.JPG” by Binarysequence, CC BY-SA 4.0, via Wikimedia Commons. Changes: Resized from 3618x2141 to 2400x1420; scaled to at most 1400 px for display.",
+     "attribution": {
+      "title": "Radio Shack Tandy TRS-80 Model I.JPG",
+      "author": "Binarysequence",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Radio_Shack_Tandy_TRS-80_Model_I.JPG",
+      "changes": "Resized from 3618x2141 to 2400x1420; scaled to at most 1400 px for display",
+      "via": "Wikimedia Commons",
+      "share_alike": true
+     },
+     "view": {
+      "position": [
+       1.5981600284576416,
+       1.848520040512085,
+       2.356800079345703
+      ],
+      "target": [
+       0.8216000199317932,
+       1.5228899717330933,
+       1.817430019378662
+      ],
+      "up": [
+       -0.1443968415260315,
+       0.925281822681427,
+       -0.3507179319858551
+      ],
+      "fov": 5.881800098450739,
+      "shift": [
+       1.944159984588623,
+       -1.4106600284576416
+      ],
+      "hide": [
+       "expansion interface assembly",
+       "interconnect cables",
+       "mini disk drive assembly",
+       "video monitor assembly"
+      ]
+     },
+     "bob": "data/trs80/binarysequence-bob.jpg",
+     "bob_ms": 2687
+    },
+    {
+     "id": "jueden",
+     "photo": "data/trs80/jueden-photo.jpg",
+     "model": "data/trs80/jueden-model.jpg",
+     "before": "data/trs80/jueden-before.jpg",
+     "width": 1400,
+     "height": 1042,
+     "source_photo": "references/licensed/trs80-jueden.jpg",
+     "source_size": [
+      1488,
+      1107
+     ],
+     "source_offset": [
+      312,
+      135
+     ],
+     "photo_sha256": "9fac758dd173",
+     "source_slug": "trs80-jueden",
+     "credit": "“TRS-80 Model 1 - Setup with drives.png” by Shelby Jueden, CC BY-SA 4.0, via Wikimedia Commons. Changes: Resized from 3840x2160 to 2400x1350; cropped to the keypad Model I with expansion interface and drives, without the cassette file box; scaled to at most 1400 px for display.",
+     "attribution": {
+      "title": "TRS-80 Model 1 - Setup with drives.png",
+      "author": "Shelby Jueden",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file_page": "https://commons.wikimedia.org/wiki/File:TRS-80_Model_1_-_Setup_with_drives.png",
+      "changes": "Resized from 3840x2160 to 2400x1350; cropped to the keypad Model I with expansion interface and drives, without the cassette file box; scaled to at most 1400 px for display",
+      "via": "Wikimedia Commons",
+      "share_alike": true
+     },
+     "view": {
+      "position": [
+       0.06004999950528145,
+       0.4966000020503998,
+       1.6358799934387207
+      ],
+      "target": [
+       -0.03454999998211861,
+       0.3250400125980377,
+       0.6552600264549255
+      ],
+      "up": [
+       0.004360001068562269,
+       0.9849578738212585,
+       -0.17273950576782227
+      ],
+      "fov": 17.825000504441306,
+      "shift": [
+       0.0,
+       -0.06159999966621399
+      ],
+      "hide": []
+     },
+     "bob": "data/trs80/jueden-bob.jpg",
+     "bob_ms": 4751
+    },
+    {
+     "id": "flominator",
+     "photo": "data/trs80/flominator-photo.jpg",
+     "model": "data/trs80/flominator-model.jpg",
+     "before": "data/trs80/flominator-before.jpg",
+     "width": 1068,
+     "height": 941,
+     "source_photo": "references/licensed/trs80-flominator.jpg",
+     "source_size": [
+      1068,
+      941
+     ],
+     "source_offset": [
+      133,
+      0
+     ],
+     "photo_sha256": "496cc52cf079",
+     "source_slug": "trs80-flominator",
+     "credit": "“TRS-80 Model I - Rechnermuseum HFU 2192.jpg” by Flominator, CC BY-SA 3.0, via Wikimedia Commons. Changes: Re-encoded as JPEG, not resized; cropped to the monitor and expansion interface; the keyboard, an early Model I without the keypad, is left out; scaled to at most 1400 px for display.",
+     "attribution": {
+      "title": "TRS-80 Model I - Rechnermuseum HFU 2192.jpg",
+      "author": "Flominator",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "file_page": "https://commons.wikimedia.org/wiki/File:TRS-80_Model_I_-_Rechnermuseum_HFU_2192.jpg",
+      "changes": "Re-encoded as JPEG, not resized; cropped to the monitor and expansion interface; the keyboard, an early Model I without the keypad, is left out; scaled to at most 1400 px for display",
+      "via": "Wikimedia Commons",
+      "share_alike": true
+     },
+     "view": {
+      "position": [
+       0.09949000179767609,
+       0.5384899973869324,
+       0.6408299803733826
+      ],
+      "target": [
+       -0.011509999632835388,
+       0.13065999746322632,
+       -0.26545000076293945
+      ],
+      "up": [
+       0.025009162724018097,
+       0.9104849100112915,
+       -0.4127853512763977
+      ],
+      "fov": 35.899899152391654,
+      "shift": [
+       0.009999999776482582,
+       -0.028030000627040863
+      ],
+      "hide": [
+       "keyboard CPU assembly",
+       "interconnect cables",
+       "mini disk drive assembly"
+      ]
+     },
+     "bob": "data/trs80/flominator-bob.jpg",
+     "bob_ms": 1735
+    },
+    {
+     "id": "rama",
+     "photo": "data/trs80/rama-photo.jpg",
+     "model": "data/trs80/rama-model.jpg",
+     "before": "data/trs80/rama-before.jpg",
+     "width": 1400,
+     "height": 540,
+     "source_photo": "references/licensed/trs80-rama.jpg",
+     "source_size": [
+      1824,
+      704
+     ],
+     "source_offset": [
+      408,
+      848
+     ],
+     "photo_sha256": "a71315b6e489",
+     "source_slug": "trs80-rama",
+     "credit": "“Radioshack TRS80-IMG 7206.jpg” by Rama & Musée Bolo, CC BY-SA 2.0 fr, via Wikimedia Commons. Changes: Resized from 5616x3744 to 2400x1600; cropped to the expansion interface and keypad keyboard, the end profile in view; the non-standard monitor above is left out; scaled to at most 1400 px for display.",
+     "attribution": {
+      "title": "Radioshack TRS80-IMG 7206.jpg",
+      "author": "Rama & Musée Bolo",
+      "license": "CC BY-SA 2.0 fr",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Radioshack_TRS80-IMG_7206.jpg",
+      "changes": "Resized from 5616x3744 to 2400x1600; cropped to the expansion interface and keypad keyboard, the end profile in view; the non-standard monitor above is left out; scaled to at most 1400 px for display",
+      "via": "Wikimedia Commons",
+      "share_alike": true
+     },
+     "view": {
+      "position": [
+       -1.476789951324463,
+       0.7385900020599365,
+       1.3601499795913696
+      ],
+      "target": [
+       -0.7626299858093262,
+       0.45313000679016113,
+       0.7210299968719482
+      ],
+      "up": [
+       0.19480282068252563,
+       0.958047091960907,
+       -0.2102324515581131
+      ],
+      "fov": 7.160699932943894,
+      "shift": [
+       0.06578999757766724,
+       -0.21930000185966492
+      ],
+      "hide": [
+       "video monitor assembly",
+       "mini disk drive assembly",
+       "interconnect cables"
+      ]
+     },
+     "bob": "data/trs80/rama-bob.jpg",
+     "bob_ms": 1944
+    }
+   ]
+  },
+  {
+   "id": "cor24",
+   "name": "COR24-TB board",
+   "glb": "data/cor24/cor24.glb",
+   "before_glb": "data/cor24/prior-cor24.glb",
+   "glb_sha256": "bd1274adb171",
+   "glb_generated_utc": "2026-12-20T18:24:40.549157+00:00",
+   "before_sha256": "bd1274adb171",
+   "before_generated_utc": "2026-12-20T18:24:40.549157+00:00",
+   "baseline": "20261222",
+   "comparisons": [
+    {
+     "id": "top",
+     "photo": "data/cor24/top-photo.jpg",
+     "model": "data/cor24/top-model.jpg",
+     "before": "data/cor24/top-before.jpg",
+     "width": 1376,
+     "height": 768,
+     "source_photo": "references/cor24-photo.jpg",
+     "source_size": [
+      1376,
+      768
+     ],
+     "source_offset": [
+      0,
+      0
+     ],
+     "photo_sha256": "ead49b9328f3",
+     "source_slug": "cor24-wright",
+     "credit": "“cor24-photo.jpg” by Michael A. Wright, MIT, via the console-3D repository. Changes: Unmodified; scaled to at most 1400 px for display.",
+     "attribution": {
+      "title": "cor24-photo.jpg",
+      "author": "Michael A. Wright",
+      "license": "MIT",
+      "license_url": "https://github.com/softwarewrighter/console-3D/blob/main/LICENSE",
+      "file_page": "https://github.com/softwarewrighter/console-3D/blob/main/references/cor24-photo.jpg",
+      "changes": "Unmodified; scaled to at most 1400 px for display",
+      "via": "the console-3D repository",
+      "share_alike": false
+     },
+     "view": {
+      "position": [
+       -0.00012499839067459106,
+       0.07891033589839935,
+       0.0004395468859001994
+      ],
+      "target": [
+       -0.00012499839067459106,
+       0.0035999997053295374,
+       -0.0008749999105930328
+      ],
+      "up": [
+       0.0,
+       0.017452405765652657,
+       -0.9998477101325989
+      ],
+      "fov": 45.42882470633447,
+      "shift": [
+       -1.862645149230957e-09,
+       -0.006126884836703539
+      ],
+      "hide": []
+     },
+     "bob": "data/cor24/top-bob.jpg",
+     "bob_ms": 1524
+    }
+   ]
+  }
+ ]
 }
