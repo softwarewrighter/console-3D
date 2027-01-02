@@ -92,9 +92,16 @@ def profile(name,x0,x1,yz,m,r):
  n=len(yz);verts=[(x,y,z) for x in (x0,x1) for y,z in yz]
  return mesh(name,verts,[tuple(reversed(range(n))),tuple(range(n,2*n))]+[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)],m,r)
 
-def cut(o,loc,size,rotation=(0,0,0),raked=False):
+def cut(o,loc,size,rotation=(0,0,0),raked=False,top_corner_r=0):
  bpy.ops.mesh.primitive_cube_add(size=1,location=loc);c=bpy.context.object;c.dimensions=size;bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
  c.rotation_euler=rotation
+ if top_corner_r:
+  # Round the opening's two upper corners as seen from the front (the cutter's
+  # upper edges that run front to back, along Y).
+  bm=bmesh.new();bm.from_mesh(c.data)
+  edges=[e for e in bm.edges if all(v.co.z>0 for v in e.verts) and abs(e.verts[0].co.x-e.verts[1].co.x)<1e-9]
+  bmesh.ops.bevel(bm,geom=edges,offset=top_corner_r,offset_type='OFFSET',segments=8,profile=.5,affect='EDGES',clamp_overlap=False)
+  bm.to_mesh(c.data);bm.free()
  if raked:
   bpy.context.view_layer.update()
   transform=c.matrix_world.inverted()@front_shear@c.matrix_world
@@ -145,14 +152,49 @@ def case_deck_z(y):return .047+(y+.292)*DECK_SLOPE # the keyboard deck, at the c
 TOP_SLOPE=.06 # 3.4 deg; 26 mm lower at the rear
 TOP_FRONT_Y=front_y(COVER_FRONT,.200)
 def top_z(y):return .200-TOP_SLOPE*max(0,y-TOP_FRONT_Y)
-case=profile('continuous molded IBM 5100 enclosure',-.2215,.2215,[(-.305,.012),(.305,.012),(.305,top_z(.291)-.016),(.291,top_z(.291)),(TOP_FRONT_Y,.200),(COVER_FRONT,case_deck_z(COVER_FRONT)),(-.292,.047),(-.305,.040)],shell,.008)
+CASE_PROFILE=[(-.305,.012),(.305,.012),(.305,top_z(.291)-.016),(.291,top_z(.291)),(TOP_FRONT_Y,.200),(COVER_FRONT,case_deck_z(COVER_FRONT)),(-.292,.047),(-.305,.040)]
+case=profile('continuous molded IBM 5100 enclosure',-.2215,.2215,CASE_PROFILE,shell,0)
+# Spot note 20261228-142840 (norsk-teknisk): "the casing should be more curvy".
+# The old uniform 8 mm bevel ran after the openings were cut, and its overlap
+# clamp (global in Blender) shrank every case edge to about 0.3 mm: a sharp box.
+# Now the outer shell is rounded first, edge by edge, then the openings are cut.
+# Radii from the Museum Enter photo (private, references/private/5100/enter-front.jpg;
+# 0.26 mm/px at the front face, from the 445 mm width in the maintenance manual):
+# - top/side and rear edges: the side vents bend over the edge through about
+#   36-40 px, 10 mm (the vents below follow the same radius);
+# - front edges of the side cheeks (side to front face): a lit 6 mm band;
+# - hood lip top edge: 4 mm, so the 5 mm square lip of step 042 keeps a face;
+# - keyboard deck, nose and base front edges to the sides: 4 mm; nose edges 3 mm.
+CASE_EDGE_R=.010
+# Weight per profile segment i (profile point i to i+1), for the side edges it makes:
+# bottom, rear face, rear chamfer, top, hood front face, deck, nose, base front.
+CASE_SIDE_WEIGHTS=[0,1,1,1,.6,.4,.4,.4]
+# Weight per profile point, for the edge running across the width there.
+CASE_CROSS_WEIGHTS=[0,0,.6,.6,.4,0,.3,.3]
+def round_case(o):
+ n=len(CASE_PROFILE);weight={}
+ for i,w in enumerate(CASE_SIDE_WEIGHTS):
+  for base in (0,n):weight[frozenset((base+i,base+(i+1)%n))]=w
+ for i,w in enumerate(CASE_CROSS_WEIGHTS):weight[frozenset((i,i+n))]=w
+ attr=o.data.attributes.get('bevel_weight_edge') or o.data.attributes.new('bevel_weight_edge','FLOAT','EDGE')
+ for e in o.data.edges:attr.data[e.index].value=weight.get(frozenset(e.vertices),0)
+ bpy.context.view_layer.objects.active=o
+ mod=o.modifiers.new('molded case radii','BEVEL');mod.limit_method='WEIGHT';mod.width=CASE_EDGE_R;mod.segments=8;mod.use_clamp_overlap=False
+ bpy.ops.object.modifier_apply(modifier=mod.name)
+ o.data.shade_smooth()
+ bm=bmesh.new();bm.from_mesh(o.data)
+ for e in bm.edges:
+  if e.is_manifold and e.calc_face_angle(0)>math.radians(60):e.smooth=False
+ bm.to_mesh(o.data);bm.free()
+ mod=o.modifiers.new('weighted surface normals','WEIGHTED_NORMAL');mod.keep_sharp=True;mod.weight=40
+round_case(case)
 cut(case,(-.1395,-.120+FRONT_SHIFT,.142),(.125,.045,.096),raked=True)
 # Tape slot runs 101.5 mm deep (was 45 mm) so the cartridge can sit in the bay
 # (spot note 20261222-113830). One cut: a separate deeper cut after the common
 # pocket left an exact-boolean bridge triangle across the front opening.
 cut(case,(.1165,-.09175+FRONT_SHIFT,.120),(.174,.1015,.054),raked=True)
 # Common pocket leaves the top lip and side cheeks overhanging the complete fascia.
-cut(case,(0,-.115+FRONT_SHIFT,.139),(.416,.080,.112),raked=True) # 5 mm hood lip; a 10 mm lip hid the upper panel legends in mfk-bern
+cut(case,(0,-.115+FRONT_SHIFT,.139),(.416,.080,.112),raked=True,top_corner_r=.006) # upper corners r 6 mm (Enter photo: the lip band turns down into the cheeks on a 6 mm inner radius); 5 mm hood lip; a 10 mm lip hid the upper panel legends in mfk-bern
 box('lower case joint',(0,0,.014),(.439,.604,.010),base,.003)
 box('lower front trim',(0,-.304,.022),(.435,.004,.018),shell,.002)
 for x in (-.177,.177):
@@ -381,10 +423,11 @@ for side in (-1,1):
  box('side case joint',(side*.2216,.025,.055),(.0006,.55,.001),base,0)
  for i in range(29):
   y=.025+i*.008
-  path=[(side*.2216,.103),(side*.2216,.192)]
+  # Over the 10 mm top/side radius (CASE_EDGE_R), 0.1 mm proud (was an 8.1 mm arc over a sharp edge).
+  path=[(side*.2216,.103),(side*.2216,.190)]
   for j in range(1,9):
-   t=j*math.pi/16;path.append((side*(.2135+.0081*math.cos(t)),.192+.0081*math.sin(t)))
-  path.append((side*.2105,.2001))
+   t=j*math.pi/16;path.append((side*(.2115+.0101*math.cos(t)),.190+.0101*math.sin(t)))
+  path.append((side*.2075,.2001))
   verts=[(x,y+dy,z+top_z(y)-.200) for dy in (-.0009,.0009) for x,z in path];n=len(path) # follows the sloped top
   mesh('wrapped ventilation slot '+str(side)+' '+str(i),verts,[(j,j+1,n+j+1,n+j) for j in range(n-1)],slotmat)
 badge=box('top IBM badge',(.165,-.066,top_z(-.066)+.0005),(.024,.018,.0008),chrome,.0005);badge.rotation_euler.x=-math.atan(TOP_SLOPE)

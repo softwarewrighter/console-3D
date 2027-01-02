@@ -8,16 +8,18 @@ every file below is the same at both commits. Files were copied with
 `git show 50ab29c:<path>`; s5100-3D was only read, never built or changed.
 
 That repository owns the model. Changes made here for console-3D's spot
-feedback (20261222) are offered back in console-3D's work/handoff/s5100-3D.md.
+feedback (20261222, and 20261228 with the user's approval of 2027-01-02) are offered back in
+console-3D's sagas/spot-feedback-20261222/handoff/s5100-3D.md.
 
 ## Copied paths (unchanged unless marked)
 
 - AGENTS.md, COPYRIGHT, LICENSE, README.md, justfile
 - Ibm5100.xtl, Ibm5100Colors.xtl, make-ibm5100.xtl (the older X_eTaL build; the
   delivered GLB does not use them, kept for completeness)
-- models/keyboard-layout.json (CHANGED), models/photo-cameras.json,
+- models/keyboard-layout.json (CHANGED; 20261228: keys 2 and 3 level and full depth), models/photo-cameras.json,
   models/photo-views.json, models/presentation-palette.json
-- scripts/ibm5100_clean_scene.py (CHANGED: the Blender scene that makes the GLB)
+- scripts/ibm5100_clean_scene.py (CHANGED: the Blender scene that makes the GLB;
+  20261228: case rounded before the openings are cut, rounded opening corners, vents on the 10 mm edge)
 - scripts/build_clean_5100.py (CHANGED: one new texture in its required list)
 - scripts/make_5100_legends.py (CHANGED), scripts/presentation_colors.py,
   scripts/publish_live.py
