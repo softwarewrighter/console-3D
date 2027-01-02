@@ -1,0 +1,7 @@
+spot the differences
+saved: 20261228-141945
+model: 2741 (IBM 2741 APL terminal), glb sha256 7da327aa446f
+prior model: baseline 20261222, glb sha256 bc86ee8e2951
+photo id: 2741/front (1400 x 1050 px, sha256 b80c54a28892)
+circle: x 186, y 535, radius 146
+note: get rig of vertical line

@@ -1,0 +1,7 @@
+spot the differences
+saved: 20261228-143507
+model: pcdual (IBM PC, two monitors), glb sha256 495ee7a14a19
+prior model: baseline 20261222, glb sha256 f429b6097cf7
+photo id: pcdual/boffy (962 x 708 px, sha256 6b5b298f2e17)
+circle: x 159, y 418, radius 45
+note: add curve

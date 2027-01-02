@@ -1,0 +1,7 @@
+spot the differences
+saved: 20261228-143125
+model: 3279 (IBM 3279 graphics terminal), glb sha256 ead98c709dcb
+prior model: baseline 20261222, glb sha256 32704ce80438
+photo id: 3279/rcsri (1259 x 1400 px, sha256 923e173a41f3)
+circle: x 1089, y 587, radius 19
+note: add images to knobs

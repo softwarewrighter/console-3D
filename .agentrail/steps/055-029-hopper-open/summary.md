@@ -1,0 +1,1 @@
+Hopper open, fingers on the front lip; 029 re-proportioned to IBM/CHM size with the transport card; audit batches cabinet, desk, keyboard, hopper, program unit. Final GLB 94c99856c498.

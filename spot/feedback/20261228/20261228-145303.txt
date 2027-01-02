@@ -1,0 +1,7 @@
+spot the differences
+saved: 20261228-145303
+model: cor24 (COR24-TB board), glb sha256 bd1274adb171
+prior model: baseline 20261222, glb sha256 bd1274adb171
+photo id: cor24/top (1376 x 768 px, sha256 ead49b9328f3)
+circle: x 718, y 346, radius 390
+note: make tracer lines on circuit board connected to components the on the board

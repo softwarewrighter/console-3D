@@ -1,0 +1,7 @@
+spot the differences
+saved: 20261228-142434
+model: 1130 (IBM 1130 computing system), glb sha256 c47a71b5e79e
+prior model: baseline 20261222, glb sha256 fd712aa35a47
+photo id: 1130/chm-2022 (1400 x 1050 px, sha256 c88a08a24907)
+circle: x 394, y 436, radius 105
+note: the color is wrong

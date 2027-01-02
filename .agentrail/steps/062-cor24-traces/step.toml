@@ -1,0 +1,11 @@
+number = 62
+slug = "cor24-traces"
+status = "pending"
+description = """
+# 062 COR24-TB: circuit traces connected to components (feedback 20261228)
+
+N..."""
+role = "production"
+context_files = []
+created_at = "2027-01-02T10:10:04"
+commits = []

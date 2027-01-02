@@ -1,0 +1,7 @@
+spot the differences
+saved: 20261228-142142
+model: 1053 (IBM 1053 console printer), glb sha256 a8af086efc20
+prior model: baseline 20261222, glb sha256 618db2167b06
+photo id: 1053/chm-2022 (816 x 504 px, sha256 b169ca9fe201)
+circle: x 115, y 160, radius 56
+note: their should be a slight wave in the casing

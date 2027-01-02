@@ -1,0 +1,7 @@
+spot the differences
+saved: 20261228-142840
+model: 5100 (IBM 5100 portable computer), glb sha256 c74a5c289b68
+prior model: baseline 20261222, glb sha256 949be8644c75
+photo id: 5100/norsk-teknisk (683 x 372 px, sha256 a2f7fc79c817)
+circle: x 305, y 186, radius 94
+note: the casing should be more curvy

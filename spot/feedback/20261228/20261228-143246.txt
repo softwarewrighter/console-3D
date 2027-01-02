@@ -1,0 +1,7 @@
+spot the differences
+saved: 20261228-143246
+model: 029 (IBM 029 keypunch), glb sha256 9d826046bcc8
+prior model: baseline 20261222, glb sha256 fd06d57cd0c7
+photo id: 029/waelder (1400 x 1050 px, sha256 eacb2c6ee242)
+circle: x 412, y 306, radius 85
+note: add more detail

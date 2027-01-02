@@ -1,0 +1,11 @@
+number = 58
+slug = "3279-line-knobs"
+status = "pending"
+description = """
+# 058 3279: stray white line, printed knob faces (feedback 20261228)
+
+Notes (..."""
+role = "production"
+context_files = []
+created_at = "2027-01-02T10:10:04"
+commits = []

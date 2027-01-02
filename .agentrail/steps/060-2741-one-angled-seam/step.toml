@@ -1,0 +1,8 @@
+number = 60
+slug = "2741-one-angled-seam"
+status = "pending"
+description = "# 060 2741: one seam, at an angle; no vertical seam (feedback 20261228, 20270..."
+role = "production"
+context_files = []
+created_at = "2027-01-02T10:10:04"
+commits = []

@@ -1,0 +1,7 @@
+spot the differences
+saved: 20270102-100707
+model: 2741 (IBM 2741 APL terminal), glb sha256 f3e322b88bda
+prior model: baseline 20261222, glb sha256 bc86ee8e2951
+photo id: 2741/front (1400 x 1050 px, sha256 b80c54a28892)
+circle: x 183, y 442, radius 168
+note: there is only one seam, at an angle.  The up/down seam is not correct
