@@ -164,24 +164,31 @@ def build_cor24():
     box('COR24 90 x 50 mm laminate',(0,0,.0008),(.090,.050,.0016),edgegreen,.0018)
     o=pc_plate('COR24 solder mask and routing',(0,0,.00162),.089,.049,print_material('COR24 reconstructed trace artwork','cor24-top-artwork.png'),0)
     eq_own(g,start)
+    # Spot feedback 2026-12-28 (note 145303): the board artwork's traces run
+    # between these parts' pads (scripts/make_cor24_artwork.py, same board
+    # millimetres). Part centres were read from the top photo rectified to the
+    # board plane; the artwork and this builder must move together.
     g=eq_group('COR24 FPGA and SRAM');start=len(PARTS)
-    box('Lattice FPGA LQFP body',(-.020,-.001,.0029),(.020,.020,.0024),black,.00025)
+    fx,fy=-.0198,-.00225
+    box('Lattice FPGA LQFP body',(fx,fy,.0029),(.020,.020,.0024),black,.00025)
     # The marking reads bottom to top on the real chip (feedback 2026-12-20):
     # the label is turned a quarter turn, LATTICE's L at the bottom.
-    turn=Matrix.Rotation(math.pi/2,4,'Z');loc=Vector((-.020,-.001,.00415))
+    turn=Matrix.Rotation(math.pi/2,4,'Z');loc=Vector((fx,fy,.00415))
     decal('Lattice FPGA markings',[loc+turn@Vector((x,y,0)) for x,y in [(-.0095,-.0095),(.0095,-.0095),(.0095,.0095),(-.0095,.0095)]],print_material('COR24 FPGA marking','cor24-fpga-label.png'))
-    cyl('FPGA pin one index',(-.028,-.009,.0042),.00065,.00008,black,(0,0,1),12)
+    cyl('FPGA pin one index',(fx-.008,fy-.008,.0042),.00065,.00008,black,(0,0,1),12)
     # The two larger round mold marks, top left and bottom right, as in the photo.
-    for x,y in ((-.0272,.0062),(-.0128,-.0082)):cyl('FPGA mold mark',(x,y,.00412),.0012,.00006,mat('COR24 FPGA mold mark',(.006,.009,.012),.05,.30),(0,0,1),20)
+    for x,y in ((-.0072,.0072),(.0072,-.0072)):cyl('FPGA mold mark',(fx+x,fy+y,.00412),.0012,.00006,mat('COR24 FPGA mold mark',(.006,.009,.012),.05,.30),(0,0,1),20)
     for side in (-1,1):
         for i in range(36):
             p=-.00875+i*.0005
-            for x,y,sx,sy in [(-.020+side*.0107,-.001+p,.0015,.00022),(-.020+p,-.001+side*.0107,.00022,.0015)]:
+            for x,y,sx,sy in [(fx+side*.0107,fy+p,.0015,.00022),(fx+p,fy+side*.0107,.00022,.0015)]:
                 box('FPGA gull wing lead',(x,y,.00215),(sx,sy,.00032),tin,0)
-    box('ISSI SRAM TSOP body',(.016,-.004,.0028),(.0185,.011,.002),black,.00020)
-    pc_plate('ISSI SRAM markings',(.016,-.004,.00385),.0178,.0103,print_material('COR24 SRAM marking','cor24-sram-label.png'),0)
+    # TSOP-II 44: 22 leads a side at 0.8 mm (0.83 on this board's 90 mm frame).
+    sx,sy=.0164,-.0077
+    box('ISSI SRAM TSOP body',(sx,sy,.0028),(.0188,.0109,.002),black,.00020)
+    pc_plate('ISSI SRAM markings',(sx,sy,.00385),.0180,.0102,print_material('COR24 SRAM marking','cor24-sram-label.png'),0)
     for side in (-1,1):
-        for i in range(24):box('SRAM gull wing lead',(.0085+i*.00065,-.004+side*.006,.00205),(.00025,.0011,.00030),tin,0)
+        for i in range(22):box('SRAM gull wing lead',(sx+(i-10.5)*.00083,sy+side*.00575,.00205),(.00032,.0012,.00030),tin,0)
     eq_own(g,start)
     g=eq_group('COR24 USB power and switches');start=len(PARTS)
     # Mini USB shell, with an actual hollow front mouth.
@@ -191,25 +198,43 @@ def build_cor24():
     for side in (-1,1):box('mini USB side shell',(x+side*.0038,y,.0040),(.00045,.0105,.0040),CHROME,.00012)
     box('mini USB black tongue',(x,y+.002,.0038),(.0053,.004,.0010),black,.0001)
     for i in range(5):box('mini USB contact',(x-.0016+i*.0008,y+.0025,.0044),(.0004,.003,.00018),gold,0)
-    box('voltage regulator U3',(-.0202,.0200,.0025),(.0065,.0035,.0016),black,.0002)
-    box('regulator tab',(-.0202,.0224,.0019),(.0035,.0014,.0003),tin,0)
-    for i in range(3):box('regulator terminal',(-.0222+i*.002,.0168,.0019),(.0007,.0016,.0003),tin,0)
+    # SOT-223 regulator: three terminals at 2.35 mm below, the wide tab above.
+    box('voltage regulator U3',(-.0197,.0186,.0025),(.0065,.0035,.0016),black,.0002)
+    box('regulator tab',(-.0197,.0217,.0019),(.0032,.0026,.0003),tin,0)
+    for i in range(3):box('regulator terminal',(-.02205+i*.00235,.0160,.0019),(.0008,.0020,.0003),tin,0)
     # Between the USB and the regulator: a dark capacitor, C1 and R1.
     box('dark tantalum capacitor by USB',(-.0323,.0204,.0027),(.0029,.0070,.0022),black,.0003)
     for side in (-1,1):box('tantalum capacitor terminal',(-.0323,.0204+side*.0033,.0019),(.0024,.0010,.0006),tin,0)
-    for name,x in (('C1 capacitor',-.0287),('R1 resistor',-.0257)):
-        for side in (-1,1):box(name+' pad',(x,.0185+side*.0012,.00182),(.0010,.00065,.00025),tin,0)
-        box(name,(x,.0185,.00208),(.0010,.0018,.0006),ceramic if name.startswith('C') else black,.00005)
-    for x in (-.006,.011):
-        box('pushbutton metal cage',(x,.021,.0028),(.0056,.0036,.002),CHROME,.0003)
-        box('pushbutton dark red plunger',(x,.021,.0041),(.0035,.0019,.0009),RED,.0003)
+    # Tact switches S1 and S2 with their SMD leads on the pads either side.
+    for x in (-.0032,.01415):
+        box('pushbutton metal cage',(x,.0212,.0028),(.0056,.0036,.002),CHROME,.0003)
+        box('pushbutton dark red plunger',(x,.0212,.0041),(.0035,.0019,.0009),RED,.0003)
+        for side in (-1,1):box('pushbutton lead',(x+side*.0037,.0212,.0019),(.0018,.0009,.0003),tin,0)
     eq_own(g,start)
     g=eq_group('COR24 passive components');start=len(PARTS)
-    for i,(x,y) in enumerate([(-.013,.014),(-.017,.014),(-.024,.014),(-.032,.009),(-.034,-.004),(-.034,-.008),(-.024,-.015),(-.020,-.016),(-.015,-.016),(-.005,-.020),(.001,-.018),(.014,-.013),(.029,.007),(-.004,.004),(-.004,-.002),(-.004,-.011),(-.010,.019),(.020,.017),(.025,.017)]):
-        for side in (-1,1):box('passive solder pad',(x+side*.0008,y,.00182),(.00065,.0010,.00025),tin,0)
-        box('SMD capacitor resistor',(x,y,.00208),(.0010,.0009,.0006),ceramic if i%3 else black,.00005)
-    box('oscillator package',(-.015,-.021,.0025),(.005,.003,.0015),black,.0001)
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,radius=1,location=(-.006,-.022,.0031));o=bpy.context.object;o.name='blue resonator X1';o.scale=(.0022,.0014,.0018);register(o,BLUE)
+    # Name: centre (mm), pad axis ('h' left-right, 'v' below-above), pad spacing (mm).
+    led=mat('COR24 LED lens',(.62,.60,.50),0,.25)
+    parts={'C1':(-29.0,18.5,'v',2.4),'R1':(-25.8,18.0,'v',1.7),'C2':(-13.4,17.0,'v',2.6),
+        'D1':(-11.6,21.05,'h',1.9),'R2':(-7.25,16.8,'v',1.7),'D3':(1.5,17.45,'h',1.7),'D2':(5.3,21.0,'h',1.7),
+        'R3':(6.7,18.3,'v',1.7),'R4':(14.9,15.9,'h',1.9),'C4':(20.15,15.85,'h',1.7),
+        'C7':(-23.6,12.1,'v',2.0),'C6':(-20.9,12.1,'v',2.0),'C5':(-16.75,12.1,'v',2.0),
+        'C8':(-34.75,2.42,'h',1.6),'C3':(-34.45,-3.55,'h',1.6),'C10':(-34.7,-6.6,'h',1.6),
+        'C17':(-3.3,2.73,'h',1.6),'C16':(-3.4,-3.24,'h',1.6),'C15':(-3.45,-12.15,'h',1.6),
+        'C18':(15.75,2.4,'h',1.6),'C19':(16.75,-17.0,'h',1.6),
+        'C11':(-24.4,-17.6,'v',1.7),'C12':(-20.6,-16.0,'v',1.9),'C13':(-15.35,-16.1,'v',1.9),
+        'C14':(-21.0,-22.9,'h',1.6),'R6':(-1.8,-19.4,'h',1.7),'R5':(1.4,-20.5,'v',1.7)}
+    for name,(x,y,axis,span) in parts.items():
+        x,y,span=x/1000,y/1000,span/1000;along=(1,0) if axis=='h' else (0,1)
+        wide=.0013 if name in ('C1','C2') else .00095;length=span*.62
+        def sz(a,b):return (a,b) if axis=='h' else (b,a)
+        for side in (-1,1):box(name+' solder pad',(x+side*span/2*along[0],y+side*span/2*along[1],.00182),(*sz(.00065,wide+.0001),.00025),tin,0)
+        kind={'C':'capacitor','R':'resistor','D':'LED'}[name[0]]
+        box(name+' SMD '+kind,(x,y,.00208),(*sz(length,wide),.0006),{'C':ceramic,'R':black,'D':led}[name[0]],.00005)
+    # L14 / U4: TSSOP-8, four leads on each short side.
+    box('U4 TSSOP package',(-.0126,-.0214,.0023),(.0044,.0032,.0011),black,.0001)
+    for side in (-1,1):
+        for i in range(4):box('U4 gull wing lead',(-.0126+side*.00245,-.0214+.000975-.00065*i,.00195),(.0009,.00030,.0003),tin,0)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,radius=1,location=(-.00415,-.0223,.0031));o=bpy.context.object;o.name='blue resonator X1';o.scale=(.0029,.0020,.0018);register(o,BLUE)
     eq_own(g,start)
     # Spot-the-differences feedback 2026-12-20, applied to all four headers:
     # these are straight through-hole headers, pins perpendicular to the board
