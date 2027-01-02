@@ -167,16 +167,37 @@ def build_029():
     c=mid+m*.0034+u*.01;pc_plate('029 stacker count scale',(-.268,c.y,c.z),.032,length*.75,scalemat,tilt)
     kp_fbox('stacker card stack edge',-.29-CARD_W/2,-.29+CARD_W/2,.228,.252,-.035,-.006,paper,.001)
     kp_fbox('stacker card stop lip',-.425,-.155,.221,.229,-.04,-.004,alu,.0005)
-    # Stacker feed: chrome rollers either side of a dark pressure block.
-    c=FP(.175,-.03)
-    for x0,x1 in ((-.364,-.30),(-.22,-.158)):cyl('029 stacker feed roller',((x0+x1)/2,c.y,c.z),.02,x1-x0,alu,(1,0,0),24)
-    kp_fbox('stacker feed pressure block',-.30,-.22,.155,.195,-.05,-.006,black,.002)
-    # Left bed: aluminium, two slots, the wire card lever.
-    kp_fbox('left aluminium bed plate',XL_IN-CP_DX,-.161,.07,.15,-.066,-.06,alu,0)
-    # Dark mechanism above the bed, under the units, across the whole path.
-    kp_fbox('dark mechanism band above bed',XL_IN-CP_DX,.478,.15,.20,-.066,-.06,black,0)
-    for x in (-.375,-.215):kp_fbox('left bed slot',x,x+.016,.076,.092,-.0605,-.058,black,0)
-    pc_cable('029 left wire card lever',[tuple(Vector((x,0,0))+FP(s,-.045)) for x,s in ((-.165,.097),(-.29,.097),(-.298,.087),(-.29,.078),(-.165,.081))],.0014,metal)
+    # Stacker foot (feedback 20261228-143246, waelder circle x412 y306: "add more
+    # detail"). Measured in waelder (licensed 2272 px original) and lcm (3840 px
+    # original), pixels back-projected through the locked cameras onto the bed plane
+    # (w -.066); the two views agree within .006 in x (design frame) and .002-.013
+    # in s. Both show one aluminium plate from the bed foot up to the shadow under
+    # the stop shelf (s .195-.197), not rollers on a dark band, with a window in it
+    # (x -.379..-.235, s .146 up; waelder .143, lcm .150) onto the stacker drum
+    # (FETOM S225-3358-4 Fig 2-22, stacker assembly): the chrome traveling card
+    # guide (x -.350..-.264: waelder -.350/-.266, lcm -.345/-.261; s .149 to its
+    # rounded top .187-.19) between the two card pushers, gray arms with rounded
+    # tops (s .194-.196 both views) filling the window's ends, dark slots at their
+    # feet. Left of the window a stamped rounded pocket (x -.437..-.389, s .128-.19
+    # both views) and the plate's side flange along the cheek (x -.437).
+    PL0=XL_IN-CP_DX;WIN0,WIN1,WINS=-.379,-.235,.146
+    kp_fbox('left aluminium bed plate',PL0,-.161,.07,WINS,-.066,-.06,alu,0)
+    for x0,x1 in ((PL0,WIN0),(WIN1,-.161)):kp_fbox('left aluminium bed plate',x0,x1,WINS,.197,-.066,-.06,alu,0)
+    kp_fbox('stacker drum window',WIN0,WIN1,WINS,.197,-.095,-.066,black,0)
+    for x0,x1 in ((WIN0+.001,-.351),(-.263,WIN1-.001)):kp_fbox('stacker card pusher',x0,x1,.152,.195,-.08,-.055,metal,.004)
+    kp_fbox('stacker traveling card guide',-.349,-.265,.149,.177,-.072,-.051,alu,.002)
+    c=FP(.181,-.063);cyl('029 stacker card guide top',(-.307,c.y,c.z),.009,.084,alu,(1,0,0),16)
+    kp_fbox('stacker plate stamped pocket',-.434,-.391,.128,.190,-.0605,-.0575,alu,.005)
+    kp_fbox('left bed plate side flange',PL0,PL0+.007,.07,.197,-.066,-.054,alu,.001)
+    # Dark mechanism above the bed, under the units, from the read station right.
+    kp_fbox('dark mechanism band above bed',-.161,.478,.15,.20,-.066,-.06,black,0)
+    # Two square openings near the foot: x -.396..-.378 and -.250..-.232 (waelder
+    # -.388/-.242 centres, lcm -.386/-.240), 13 mm square once reframed; kept
+    # .004-.022 above the bed foot as in both photos (above the 9-edge rail).
+    for x in (-.396,-.250):kp_fbox('left bed slot',x,x+.018,.074,.092,-.0605,-.058,black,0)
+    # Hairpin wire card lever from the read station: tip at x -.265 (waelder -.268,
+    # lcm -.262), its two legs at s .119 and .102 (waelder .114/.096, lcm .124/.108).
+    pc_cable('029 left wire card lever',[tuple(Vector((x,0,0))+FP(s,-.045)) for x,s in ((-.165,.119),(-.257,.119),(-.265,.1105),(-.257,.102),(-.165,.102))],.0014,metal)
     # Read station casting at the stacker end of the bed.
     kp_fbox('read station casting',-.161,-.10,.07,.165,-.06,-.012,alu,.003)
     kp_fbox('read station arm',-.205,-.161,.074,.086,-.05,-.03,alu,.001)
