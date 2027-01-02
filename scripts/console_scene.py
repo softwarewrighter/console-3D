@@ -403,11 +403,29 @@ def build_2741(width, depth):
     # line on it (below). Side strips outside the carriage opening, front and rear pieces
     # between them (convex caps; inner caps meet only inside the shell).
     upper=[(SY-.001,deck(SY-.001)+.002),(K[1],K[2]),(OY0,TZ),(.164,TZ),(B-.025,TZ-.001),(B-.008,TZ-.010),(B,TZ-.030),(B,LZ),(SY+.001,LZ)]
-    for side in (-1,1):
-        x0,x1=sorted((side*OX,side*W))
-        profile(f'2741 upper shell side {side}',x0,x1,upper,CREAM,.006)
-    profile('2741 cover front band and nameplate face',-OX,OX,[(SY-.001,deck(SY-.001)+.002),(K[1],K[2]),(OY0,TZ),(OY0+.012,TZ),(-.012,deck(-.012))],CREAM,.006)
-    profile('2741 rear cover',-OX,OX,[(OY1,TZ),(.164,TZ),(B-.025,TZ-.001),(B-.008,TZ-.010),(B,TZ-.030),(B,LZ),(OY1,LZ)],CREAM,.006)
+    # Step 060 (feedback 20261228-141945 "get rid of vertical line", 20270102-100707 "there
+    # is only one seam, at an angle"): the shell was three beveled pieces, and the joins of
+    # the front band with the side strips at x = +-OX drew a vertical groove from the
+    # opening's front corners down the band to the scale. The photo (and every Selectric
+    # reference) shows the band and nameplate face as one surface whose only line is the
+    # angled cover edge. So the shell is one solid, the carriage opening cut out of it
+    # (same walls as before: the inner sides at +-OX, the rear at OY1 and the front wall
+    # sloping from 12 mm behind the face top at TZ to y -.012 at deck height), then beveled.
+    shell=profile('2741 upper shell',-W,W,upper,CREAM,0)
+    P0,A0=(OY0+.012,TZ),(-.012,deck(-.012))
+    at=lambda z:P0[0]+(A0[0]-P0[0])*(z-P0[1])/(A0[1]-P0[1])  # the front wall's plane
+    cut=profile('2741 carriage opening cutter',-OX,OX,[(at(LZ-.005),LZ-.005),(at(TZ+.01),TZ+.01),(OY1,TZ+.01),(OY1,LZ-.005)],CREAM,0)
+    PARTS.remove(cut)
+    b=shell.modifiers.new('carriage opening','BOOLEAN');b.operation='DIFFERENCE';b.object=cut;b.solver='EXACT'
+    with bpy.context.temp_override(object=shell,active_object=shell,selected_objects=[shell]):
+        bpy.ops.object.modifier_apply(modifier=b.name)
+    bpy.data.objects.remove(cut)
+    import bmesh  # merge the cut's coplanar slivers, so the bevel and normals see clean faces
+    bm=bmesh.new();bm.from_mesh(shell.data)
+    bmesh.ops.remove_doubles(bm,verts=bm.verts,dist=1e-6)
+    bmesh.ops.dissolve_limit(bm,angle_limit=math.radians(.5),verts=bm.verts,edges=bm.edges)
+    bm.to_mesh(shell.data);bm.free()
+    edge(shell,.006)
     box('2741 rear lid seam',(0,.164,TZ+.0002),(2*W-.012,.0012,.0006),BLACK,0)
     # The cover's side edge (feedback 095137: "from the knob to the position indicator"):
     # a parting line from beside the knob across the top, down the nameplate face to the
