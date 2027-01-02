@@ -1,0 +1,1 @@
+Keyboard plateau over a gutter, keypad 5 mm left, monitor button and badge ~15 mm higher on a raised plate; the two flominator EI notes contradicted (that unit is a variant; 4 other photos match the model). GLB 082650358cd4.

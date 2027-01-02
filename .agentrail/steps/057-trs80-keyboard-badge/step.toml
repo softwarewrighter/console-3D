@@ -1,8 +1,9 @@
 number = 57
 slug = "trs80-keyboard-badge"
-status = "pending"
+status = "completed"
 description = "# 057 TRS-80: keyboard surround, button and badge height, parts on the wrong ..."
 role = "production"
 context_files = []
 created_at = "2027-01-02T10:10:04"
-commits = []
+completed_at = "2027-01-02T10:39:34"
+commits = ["91b542faea8ac9169fad00b6fd68854d1bf1073d"]
