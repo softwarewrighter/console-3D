@@ -1,5 +1,5 @@
 {
- "generated_utc": "2027-01-02T18:41:35+00:00",
+ "generated_utc": "2027-01-02T19:13:56+00:00",
  "models": [
   {
    "id": "2741",
@@ -1070,8 +1070,8 @@
    "name": "COR24-TB board",
    "glb": "data/cor24/cor24.glb",
    "before_glb": "data/cor24/prior-cor24.glb",
-   "glb_sha256": "bd1274adb171",
-   "glb_generated_utc": "2026-12-20T18:24:40.549157+00:00",
+   "glb_sha256": "2685e2038b59",
+   "glb_generated_utc": "2027-01-02T19:09:31.252214+00:00",
    "before_sha256": "bd1274adb171",
    "before_generated_utc": "2026-12-20T18:24:40.549157+00:00",
    "baseline": "20261222",
@@ -1129,7 +1129,7 @@
       "hide": []
      },
      "bob": "data/cor24/top-bob.jpg",
-     "bob_ms": 1524
+     "bob_ms": 1622
     }
    ]
   }

@@ -60,7 +60,7 @@
     "name": "COR24-TB board",
     "glb": "cor24/cor24.glb",
     "report": "cor24/report.json",
-    "bytes": 616192,
+    "bytes": 675680,
     "ambient_occlusion": true
   },
   {
