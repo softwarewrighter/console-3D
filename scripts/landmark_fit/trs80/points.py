@@ -1,17 +1,19 @@
 """Named 3D landmarks on the TRS-80 keyboard (Blender coords, metres), from scripts/trs80_scene.py
-geometry of step 053 (bc0b6073b02c), and the expansion interface of step 054.
+geometry of step 053 (bc0b6073b02c), the expansion interface of step 054, and the step-057
+recess width, keypad, key bed and plateau rim.
 Group = first word; 'case' and 'end' are the fixed reference."""
 import math
-f = -.3375; R = f + .205; W = .212; wl, wr = -.1888, .1922; wy0, wy1 = f + .0137, f + .1485
+f = -.3375; R = f + .205; W = .212; wl, wr = -.1905, .1941; wy0, wy1 = f + .0137, f + .1485
 w0, pk, PZ, H = f + .010, f + .165, .077, .052
 slope = (PZ - H) / (pk - w0)
 def top(y): return max(H, H + (y - w0) * slope)
 def deck(y): return .036 + (y - f) * math.tan(math.radians(10))
 def row_y(r): return f + .122 - r * .0198
 def key(col, row): y = row_y(row); return (col * .019, y, deck(y) + .018)
+def pad(col, row): x, y, z = key(col, row); return (x - .005, y, z)  # keypad 5 mm left (step 057)
 foot = pk + (PZ - H) * math.tan(math.radians(36))
 # keypad bed and badge strip (on its black facet at the back of the recess)
-px0, px1, py0, py1 = .118, .185, row_y(3.5) - .0115, row_y(.5) + .0115
+px0, px1, py0, py1 = .1155, .1765, row_y(3.5) - .0115, row_y(.5) + .0115
 yf, yb = f + .1375, wy1; fz0, fz1 = deck(yf) + .010, top(yb) - .0003
 a = math.atan2(fz1 - fz0, yb - yf); bc = ((yf + yb) / 2, (fz0 + fz1) / 2); bh = .004
 bT = (bc[0] + bh * math.cos(a), bc[1] + bh * math.sin(a)); bB = (bc[0] - bh * math.cos(a), bc[1] - bh * math.sin(a))
@@ -27,9 +29,11 @@ MODEL = {
  'bed padFL': (px0, py0, deck(py0) + .0055), 'bed padFR': (px1, py0, deck(py0) + .0055),
  'bed padBL': (px0, py1, deck(py1) + .0055), 'bed padBR': (px1, py1, deck(py1) + .0055),
  'badge TL': (-.056, *bT), 'badge TR': (.054, *bT), 'badge BL': (-.056, *bB), 'badge BR': (.054, *bB),
+ # raised black plateau round the key beds (step 057): its top outer edge, virtual front corners
+ 'rim FL': (-.183, f + .020, deck(f + .020) + .010), 'rim FR': (.184, f + .020, deck(f + .020) + .010),
  'keys 1': key(-8.25, 0), 'keys BREAK': key(3.75, 0), 'keys SHL': key(-8.2, 3), 'keys SHR': key(3.25, 3), 'keys ENT': key(3.05, 2),
  'keys spL': (-.1205, sp[1], sp[2] - .001), 'keys spR': (.0255, sp[1], sp[2] - .001),
- 'keys pad7': key(6.95, .5), 'keys pad9': key(8.95, .5), 'keys pad0': key(6.95, 3.5), 'keys padENT': key(8.95, 3.5),
+ 'pad 7': pad(6.95, .5), 'pad 9': pad(8.95, .5), 'pad 0': pad(6.95, 3.5), 'pad ENT': pad(8.95, 3.5),
  # expansion interface (step 054; world coords: the EI group sits at (.008, -.067), its front face at y -.062)
  'ei FTL': (EX - .212, EF + .004, .087), 'ei FTR': (EX + .212, EF + .003, .087), 'ei FBL': (EX - .212, EF, .013), 'ei FBR': (EX + .212, EF, .013),
  'ei ventL': (EX - .1445, EF + .0035, .0855), 'ei ventR': (EX + .0555, EF + .0035, .0855), 'ei hole': (EX - .073, EF, .041),

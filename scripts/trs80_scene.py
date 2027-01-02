@@ -92,7 +92,10 @@ def build_trs80():
     # (0.80 of the depth) at z 76; scripts/landmark_fit/trs80/.
     f=cy-.1025;angle=math.radians(10);R=f+.205
     def deck(y):return .036+(y-f)*math.tan(angle)
-    wy0,wy1,wl,wr=f+.0137,f+.1485,-.1888,.1922;H=.052;Z0=.002;SZ=.022;RC=.007
+    # Step 057: the well's right edge re-marked on the silver edge (binarysequence,
+    # jueden, img7163 had it inside the gutter); the re-solve widens the recess 1%
+    # (x scale 1.01): wl -.1888 -> -.1905, wr .1922 -> .1941.
+    wy0,wy1,wl,wr=f+.0137,f+.1485,-.1905,.1941;H=.052;Z0=.002;SZ=.022;RC=.007
     # Rear (steps 052/053; user's shelf sketch, IMG_7201 end, IMG_7164 rear,
     # rama triangulation): the wedge's rear face drops from the peak all the
     # way to the body top, leaning back RL (from vertical); behind its foot the
@@ -184,19 +187,51 @@ def build_trs80():
     pitch=layout['pitch_m'];row_pitch=layout['row_pitch_m'];ky0=f+.122
     def row_y(r):return ky0-r*row_pitch
     mb0,mb1,sb0=row_y(3.5),row_y(0)+.0125,row_y(4.3)-.012
-    px0,px1,py0,py1=.118,.185,row_y(3.5)-.0115,row_y(.5)+.0115
-    deck_box('keyboard recessed key bed',-.182,.098,mb0,mb1,.0055,.001,dark,0)
-    deck_box('keyboard space bar bed',-.182,.044,sb0,mb0+.001,.0055,.001,dark,0)
+    # Step 057 (note 20261228-144115 "add shape around keyboard"): the key beds sit
+    # in a raised black plateau with a rounded edge that stops short of the well's
+    # walls, leaving a lower black gutter round it (binarysequence, davejones,
+    # IMG_7163, the commons Microcomputer photo). Measured against the key pitch:
+    # main bed 1 mm outside the UP key (left edge -.182 -> -.176); the keypad 5 mm
+    # further left (fit 'pad' group; BREAK->7 is 52-54 mm in davejones, jueden and
+    # the Microcomputer photo, was 61) and its bed 3 mm round the keys (fit bed
+    # width 63.6 mm; davejones 63.7), .118..185 -> .1155..1765; plateau margin
+    # 7-7.5 mm outside the beds (davejones 7.6), so its outer edge x -.183..184
+    # (fit 'rim' group -.183/.183), front f+.020 (davejones: 5.6 mm in front of the
+    # space bar bed; the fit's +12 mm trades against height), gutter 7.5 mm left,
+    # 10 mm right and 6 mm front (davejones 7, 9.5, 7.6), the plateau 3.2 mm above the
+    # gutter floor, 6 mm front corners, a 1.5 mm chamfered edge.
+    KPX=-.005;bx0=-.176
+    px0,px1,py0,py1=.1155,.1765,row_y(3.5)-.0115,row_y(.5)+.0115
+    rx0,rx1,ry0,ry1,rr_,ch=-.183,.184,f+.020,f+.1375,.006,.0015
+    deck_box('keyboard recessed key bed',bx0,.098,mb0,mb1,.0055,.001,dark,0)
+    deck_box('keyboard space bar bed',bx0,.044,sb0,mb0+.001,.0055,.001,dark,0)
     deck_box('keypad recessed key bed',px0,px1,py0,py1,.0055,.001,dark,0)
-    for x0,x1,y0,y1 in [(wl,-.182,wy0,wy1),(-.182,wr,wy0,sb0),(-.182,wr,mb1,wy1),(.044,.098,sb0,mb0),
-                        (.098,px0,sb0,mb1),(px0,px1,sb0,py0),(px0,px1,py1,mb1),(px1,wr,sb0,mb1)]:
+    for x0,x1,y0,y1 in [(.044,.098,sb0,mb0),(.098,px0,sb0,mb1),(px0,px1,sb0,py0),(px0,px1,py1,mb1)]:
         deck_box('CPU keyboard well plateau',x0,x1,y0,y1,.010,.005,charcoal,0)
-    for x,y,sx,sy in [(-.182,mb1,1,-1),(.098,mb1,-1,-1),(.098,mb0,-1,1),(-.182,sb0,1,1),(.044,sb0,-1,1),
+    # The plateau's outer band, from the beds' bounding rectangle out to the
+    # rounded outline, then the chamfer and the outer wall down to the gutter.
+    def rim_path(x0,x1,y0,y1,rf,rb,n=5):
+        pts=[]
+        for cx,cyy,r,a0 in [(x1-rf,y0+rf,rf,270),(x1-rb,y1-rb,rb,0),(x0+rb,y1-rb,rb,90),(x0+rf,y0+rf,rf,180)]:
+            pts+=[(cx+r*math.cos(math.radians(a0+90*i/n)),cyy+r*math.sin(math.radians(a0+90*i/n))) for i in range(n+1)]
+        return pts
+    loops=[(rim_path(bx0,px1,sb0,mb1,1e-4,1e-4),.010),(rim_path(rx0+ch,rx1-ch,ry0+ch,ry1,rr_-ch,1e-4),.010),
+           (rim_path(rx0,rx1,ry0,ry1,rr_,1e-4),.010-ch),(rim_path(rx0,rx1,ry0,ry1,rr_,1e-4),.0045)]
+    verts=[(x,y,deck(y)+dz) for path,dz in loops for x,y in path];m=len(loops[0][0])
+    faces=[(k*m+i,k*m+(i+1)%m,(k+1)*m+(i+1)%m,(k+1)*m+i) for k in range(3) for i in range(m)]
+    mesh('CPU keyboard plateau rounded rim',verts,faces,charcoal)
+    # Gutter floor 3.2 mm below the plateau top (davejones: the plateau's front
+    # face shows about 3.8 mm), from the rim out to the well walls; the black
+    # surround under the key beds stays 5 mm down.
+    loops=[rim_path(rx0,rx1,ry0,ry1,rr_,1e-4),rim_path(wl+.001,wr-.001,wy0+.001,wy1-.001,rw-.001,rw-.001)]
+    verts=[(x,y,deck(y)+.0068) for path in loops for x,y in path];m=len(loops[0])
+    mesh('CPU keyboard gutter floor',verts,[(i,(i+1)%m,m+(i+1)%m,m+i) for i in range(m)],charcoal)
+    for x,y,sx,sy in [(bx0,mb1,1,-1),(.098,mb1,-1,-1),(.098,mb0,-1,1),(bx0,sb0,1,1),(.044,sb0,-1,1),
                       (px0,py0,1,1),(px1,py0,-1,1),(px1,py1,-1,-1),(px0,py1,1,-1)]:
         fillet('CPU key bed corner fillet',x,y,sx,sy,.006,lambda yy:deck(yy)+.010,lambda yy:deck(yy)+.0055,charcoal,3)
     # Stock Model I layout and legends, key by key from the photos: models/trs80-keyboard.json.
     for i,k in enumerate(layout['keys']):
-        x=k['col']*pitch;y=row_y(k['row'])
+        x=k['col']*pitch+(KPX if k['group']=='keypad' else 0);y=row_y(k['row'])
         name=('keypad ' if k['group']=='keypad' else 'CPU ')+k['label']+' key '+str(i)
         trs_key(name,x,y,deck(y)+.008,k['width']*pitch-.002,k.get('cell'),atlas,k['ivory'])
     # Small Radio Shack | TRS-80 | MICROCOMPUTER SYSTEM strip behind the number row.
@@ -316,7 +351,14 @@ def build_trs80():
     # Grille (flominator, jueden; step 054): 32 slots over the EI's vent band,
     # x -144.5..+55.5 at 6.45 mm, about 3 mm wide and 28 mm tall.
     for i in range(32):box('monitor lower grille slot',(-.1445+i*.00645,.0012,z0+.020),(.0031,.001,.028),dark,.0005)
-    box('monitor right control fascia',(.142,.011,z0+.156),(.084,.010,.232),charcoal,.002)
+    # Step 057 (notes 20261228-144330 "button should be higher", -144352 "badge
+    # should be higher"): measured in jueden, davejones and HFU_2192 as fractions of
+    # the black face's height (its bottom edge z0+.040 to its top z0+.272), so
+    # the photos' scale does not matter: a raised black plate 75-77 mm wide,
+    # 0.065-0.072 .. 0.787-0.804 (z0+.056..224), carries the badge near its top;
+    # the power button sits above the plate on the black face itself.
+    box('monitor right black face',(.144,.014,z0+.156),(.086,.006,.232),charcoal,.001)
+    box('monitor right control fascia',(.140,.0085,z0+.140),(.076,.005,.168),charcoal,.002)
     for name,x,z,w,h in [('CRT left border',-.1805,.156,.015,.234),('CRT right border',.098,.156,.006,.234),('CRT top border',-.039,.2645,.274,.017),('CRT bottom border',-.039,.0425,.274,.007)]:
         box(name,(x,.009,z0+z),(w,.016,h),charcoal,.001)
     # Rounded-rectangle rings form the actual deep, sloping CRT bezel.
@@ -342,9 +384,14 @@ def build_trs80():
         a=1+j*n;b=a+n;faces.extend([(a+i,b+i,b+(i+1)%n,a+(i+1)%n) for i in range(n)])
     glass=mesh('convex smoked CRT glass',verts,faces,screen)
     for face in glass.data.polygons:face.use_smooth=True
-    trs_plate('monitor model badge',(.140,.0055,z0+.160),.056,.070,badges['monitor'])
-    cyl('monitor power button bezel',(.140,.003,z0+.226),.007,.005,edge_silver,(0,-1,0),32)
-    cyl('monitor red power button',(.140,-.0002,z0+.226),.0048,.004,RED,(0,-1,0),32)
+    # Badge: 0.428/0.43/0.413 .. 0.758/0.764/0.742 of the face (jueden, davejones,
+    # HFU), 55 mm wide (jueden 54, davejones 55.7): z0+.138..215 (was .125..195).
+    trs_plate('monitor model badge',(.140,.0055,z0+.1765),.055,.077,badges['monitor'])
+    # Power button at 0.862/0.876/0.86 of the face (jueden, davejones, HFU), 24-25
+    # mm above the badge top: z0+.241 (was .226); on the black face, 5 mm behind
+    # the old fascia front.
+    cyl('monitor power button bezel',(.140,.008,z0+.241),.007,.005,edge_silver,(0,-1,0),32)
+    cyl('monitor red power button',(.140,.0048,z0+.241),.0048,.004,RED,(0,-1,0),32)
     for x in (.118,.142):
         cyl('monitor control bezel',(x,-.0005,z0+.020),.0062,.003,CHROME,(0,-1,0),24)
         cyl('monitor black control knob',(x,-.003,z0+.020),.0042,.007,charcoal,(0,-1,0),24)
