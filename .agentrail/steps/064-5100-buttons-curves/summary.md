@@ -1,0 +1,1 @@
+Keys 2 and 3 level and sized like their row (pressed removed, depth 20.8 mm); case rounded before the openings are cut (10 mm top/side, 6 mm cheeks, 4 mm lip), vents follow the edge. Vendored copy only; hand-off updated. GLB 1ae75d73a20c.

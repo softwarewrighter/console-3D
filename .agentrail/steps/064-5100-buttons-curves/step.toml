@@ -1,6 +1,6 @@
 number = 64
 slug = "5100-buttons-curves"
-status = "pending"
+status = "completed"
 description = """
 # 064 5100: buttons like the others, curvier casing (feedback 20261228)
 
@@ -8,4 +8,5 @@ Note..."""
 role = "production"
 context_files = []
 created_at = "2027-01-02T10:10:04"
-commits = []
+completed_at = "2027-01-02T11:33:30"
+commits = ["29ac32879cdde6d53b9d6bf50d1306f82de5bfb3"]
