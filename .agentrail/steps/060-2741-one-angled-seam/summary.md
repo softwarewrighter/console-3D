@@ -1,0 +1,1 @@
+Cover shell merged into one solid: the vertical groove at the opening's side is gone; the angled seam kept within 0-7 px of the photo; paper node and extras byte-identical. GLB 280f3de7b5bb.
