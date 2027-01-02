@@ -1,0 +1,1 @@
+Stepped 1.5-unit Alt and Caps Lock beside the space bar; rounded front bezel and cover (R10 top), drive opening to boffy measurements; GLB 0a52fbfcd4fb.
