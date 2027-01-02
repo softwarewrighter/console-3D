@@ -73,6 +73,11 @@ XL_IN,XR_IN=-.435+CHEEK_L_DX,.478-.010/SX  # inner faces of the left and right c
 # the knee (029-003: the sill crease 12 mm high in lcm, 10 mm in waelder), so the
 # band runs straight into the flat sill; under the bed's foot it is dark.
 KNEE_Z=.869+.014/SZ;KNEE=(-.045+(KNEE_Z-.869)*.4757/.8796,KNEE_Z);SILL_Z=KNEE_Z
+# Card bed top (bed leftover, bed-try1/-try2 FAILED.md; step 063): the dark wood
+# punch bed's top edge against the dark band is 15 mm high (029-003 of final-94c9:
+# lcm 13-15, waelder 8 mm); try1's s .15 -> .131 took it 6961 -> 607. The strips
+# right of the read station share it; the left (stacker) plate is measured apart.
+BED_TOP=.131
 
 def reframe(parts,T):
     """Bake the world-space affine T into each part's mesh (bevels stay round)."""
@@ -197,8 +202,14 @@ def build_029():
     c=FP(.181,-.063);cyl('029 stacker card guide top',(-.307,c.y,c.z),.009,.084,alu,(1,0,0),16)
     kp_fbox('stacker plate stamped pocket',-.434,-.391,.128,.190,-.0605,-.0575,alu,.005)
     kp_fbox('left bed plate side flange',PL0,PL0+.007,.07,.197,-.066,-.054,alu,.001)
+    # Left bed plate top edge (leftover, bed-try2; now 029-007 of stk-try3s: the
+    # edge right of the window 17-23 mm low in lcm). Between the window and the
+    # read station the plate carries a raised rounded shoulder up to the shelf's
+    # shadow; its lower edge is the photo edge: s .170 in lcm, .154 in waelder
+    # (x -.20), so s .162.
+    kp_fbox('left bed plate shoulder',WIN1,-.161,.162,.197,-.066,-.054,alu,.004)
     # Dark mechanism above the bed, under the units, from the read station right.
-    kp_fbox('dark mechanism band above bed',-.161,.478,.15,.20,-.066,-.06,black,0)
+    kp_fbox('dark mechanism band above bed',-.161,.478,BED_TOP,.20,-.066,-.06,black,0)
     # Two square openings near the foot: x -.396..-.378 and -.250..-.232 (waelder
     # -.388/-.242 centres, lcm -.386/-.240), 13 mm square once reframed; kept
     # .004-.022 above the bed foot as in both photos (above the 9-edge rail).
@@ -213,8 +224,8 @@ def build_029():
     eq_own(g,start)
 
     g=eq_group('029 central punch and read stations');start=len(PARTS)
-    kp_fbox('dark wood punch bed',-.161,.16,.07,.15,-.066,-.06,wood,0)
-    kp_fbox('post shadow bed',.16,.20,.07,.15,-.066,-.06,black,0)
+    kp_fbox('dark wood punch bed',-.161,.16,.07,BED_TOP,-.066,-.06,wood,0)
+    kp_fbox('post shadow bed',.16,.20,.07,BED_TOP,-.066,-.06,black,0)
     c=FP(.125,-.035);cyl('029 chrome pressure bar',(-.045,c.y,c.z),.003,.11,alu,(1,0,0),12)
     c=FP(.09,-.059);cyl('029 bed screw',(0,c.y,c.z),.004,.003,black,tuple(FACE_N),12)
     for x0,x1 in ((-.10,-.02),(0,.10),(.205,.40)):kp_box('bed lip strip',((x0+x1)/2,-.012,SILL_Z+.001),(x1-x0,.024,.002),alu,0)
@@ -300,8 +311,8 @@ def build_029():
         mesh('029 hopper card finger',verts,faces,body,.001)
     # Right bed: aluminium with the V-shaped wire card lever, a chrome roller
     # and the dark feed throat.
-    kp_fbox('right aluminium bed plate',.20,.41,.07,.15,-.066,-.06,alu,0)
-    kp_fbox('right feed throat',.41,XR_IN-CP_DX,.07,.15,-.066,-.06,black,0)
+    kp_fbox('right aluminium bed plate',.20,.41,.07,BED_TOP,-.066,-.06,alu,0)
+    kp_fbox('right feed throat',.41,XR_IN-CP_DX,.07,BED_TOP,-.066,-.06,black,0)
     pc_cable('029 V wire card lever',[tuple(Vector((x,0,0))+FP(s,-.045)) for x,s in ((.275,.122),(.293,.088),(.30,.086),(.307,.088),(.325,.122))],.0015,metal)
     c=FP(.105,-.035);cyl('029 right chrome feed roller',(.443+.016/SX,c.y,c.z),  # 029-021: 14/16 mm right
 .03,.06,alu,tuple(FACE_D),24)
