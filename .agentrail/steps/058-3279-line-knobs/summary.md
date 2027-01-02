@@ -1,0 +1,1 @@
+Screen-edge gap closed with a dark backing (white line gone in the viewer); alarm-volume bell and brightness sun printed on the knobs, traced from rcsri; GLB b5d56ed02525.
