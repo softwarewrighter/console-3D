@@ -271,12 +271,48 @@ def flat_badge(model,loc,tilt):
 
 
 def build_1053(width, depth):
-    # Reference-led pass: low shell, thin ledge, and a fascia tilted back 12.2°.
-    # All controls are placed in that same panel frame, rather than guessed in Y.
-    tilt = -math.atan2(.031, .143)
+    # Feedback 20261228 ("the front should be flat", 1053/chm x574 y415): every
+    # photo shows a vertical front, not the 12.2 deg slope once taken from the
+    # generated reference GLB. chm's front-right corner edge leans 3 px over
+    # 160 px (< 1.2 deg; a 12 deg slope would lean ~21 px); the Bletchley
+    # eye-level side view and the CHM 3/4-left view agree. The front stays where
+    # its top edge was, so the gray band in front of the hood stays ~25 mm
+    # (chm-2022 centre band 26-36 mm). The fascia is flush with the gray ends
+    # (it stood 4 mm proud), and all controls sit in the same vertical plane.
+    tilt = 0
+    FRONT, REAR = -.066, .153
     def front_y(z):
-        return -.095+(z-.012)*(.031/.143)-.004
-    yz = [(-.095, .012), (.13, .012), (.13, .145), (.115, .155), (-.064, .155)]
+        return FRONT-.0015  # fascia face, 1.5 mm proud = its own edge radius
+    BACK = FRONT+.0045  # the fascia's back face
+    # Feedback 20261228 ("their should be a slight wave in the casing",
+    # 1053/chm-2022 x115 y160, the rear top of the end casing): the ends are not
+    # a flat-topped box. The top is flat from the front to ~21 mm ahead of the
+    # platen knob axis (chm: departs at 17 mm, Bletchley: seam at 24 mm), then
+    # rolls down convexly to the rear edge: 6.7 mm down 45 mm behind the start
+    # (chm), 7 mm at 71 mm and 13 mm at the rear edge (Bletchley, against the
+    # knob's 29 mm radius). The casing runs 67 mm behind the knob axis (chm
+    # 2.3, Bletchley 2.3 knob radii), not 45 mm, and 151 mm ahead of it (chm
+    # 5.2, Bletchley 4.9 radii), so the rear moves back 23 mm.
+    ROLL, DROP = .064, .014
+    def top_z(y):
+        return .155 if y <= ROLL else .155-DROP*((y-ROLL)/(REAR-ROLL))**1.5
+    def roll(y0, n):
+        return [(y, top_z(y)) for y in (REAR-(REAR-y0)*i/n for i in range(n+1))]
+    def smooth_roll(o):
+        for p in o.data.polygons:
+            if .3 < p.normal.z < .9999 and abs(p.normal.x) < .5:p.use_smooth = True
+        return o
+    yz = [(FRONT, .012), (REAR, .012)]+roll(ROLL, 12)+[(FRONT, .155)]
+    # The lower chassis (Ibm1053.xtl envelope, y -.090..130) would stand 24 mm
+    # in front of the flat front; keep it 2 mm inside the casing front and rear.
+    chassis = bpy.data.objects.get('1053 lower chassis')
+    if chassis:
+        bpy.context.view_layer.update()
+        inverse = chassis.matrix_world.inverted()
+        for v in chassis.data.vertices:
+            world = chassis.matrix_world@v.co
+            world.y = FRONT+.002+(world.y+.090)/.220*(REAR-FRONT-.004)
+            v.co = inverse@world
     cabinet=mat('1053 charcoal gray cabinet enamel',(.09,.105,.105),.18,.43)
     end_panel=mat('1053 light gray end panel enamel',(.40,.41,.40),.10,.45)
     top_paint=mat('1053 satin gray cover ledge',(.21,.23,.22),.20,.38)
@@ -284,17 +320,17 @@ def build_1053(width, depth):
     hood_material.node_tree.nodes.get('Principled BSDF').inputs['Transmission Weight'].default_value=.90
     for side in (-1, 1):
         x0, x1 = sorted((side*.28, side*.235))
-        o=profile(f'1053 side enclosure {side}', x0, x1, yz, end_panel)
+        o=smooth_roll(profile(f'1053 side enclosure {side}', x0, x1, yz, end_panel))
         o.data.materials.append(top_paint)
         for p in o.data.polygons:
             if p.normal.z>.4:p.material_index=1
-    o=profile('1053 rear enclosure', -.235, .235, [(.105, .012), (.13, .012), (.13, .145), (.115, .155), (.105, .155)], cabinet)
+    o=smooth_roll(profile('1053 rear enclosure', -.235, .235, [(.105, .012), (REAR, .012)]+roll(.105, 6), cabinet))
     o.data.materials.append(top_paint)
     for p in o.data.polygons:
         if p.normal.z>.4:p.material_index=1
-    profile('1053 front cover ledge', -.235, .235, [(-.064, .147), (-.064, .155), (-.041, .155), (-.041, .147)], top_paint)
-    panel = box('1131 console fascia', (0, -.0805, .0835), (.552, .006, math.hypot(.143,.031)), BLACK, .0015)
-    panel.rotation_euler.x = tilt
+    profile('1053 front cover ledge', -.235, .235, [(BACK, .147), (BACK, .155), (-.041, .155), (-.041, .147)], top_paint)
+    # Fascia spans z .0115-.1555, from its face at front_y back 6 mm to BACK.
+    panel = box('1131 console fascia', (0, front_y(0)+.003, .0835), (.552, .006, .144), BLACK, .0015)
     # Console switches: explicit states, resting downward as in the reference.
     for bit in range(16):
         x = -.143+bit*.024
