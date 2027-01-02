@@ -1,0 +1,1 @@
+Front vertical (was 12.2 deg), controls in one plane; end casings extend 23 mm back and roll down convexly 14 mm to the rear, as chm and Bletchley show. GLB a68c91b31ec9.
