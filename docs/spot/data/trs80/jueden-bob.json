@@ -1,14 +1,14 @@
 {
- "key": "152afced648324fe",
+ "key": "c59b2fe4c62c8999",
  "version": 1,
- "glb_sha256": "7e80c0325770",
+ "glb_sha256": "082650358cd4",
  "camera_sha256": "9fd16f94d3e3",
  "size": [
   1400,
   1042
  ],
- "ms": 4751,
- "export_s": 0.0,
+ "ms": 4009,
+ "export_s": 0.72,
  "spp": 64,
  "device": "metal",
  "canvas": [
@@ -17,11 +17,12 @@
  ],
  "mode": "canvas",
  "parts": 39,
- "render": "render backend=metal 1404x1220 spp=64 bounces=6 tris=77934 lights=1 device=\"Apple M1 Max\" as=10.128ms trace=4196.745ms finish=119.557ms",
+ "render": "render backend=metal 1404x1220 spp=64 bounces=6 tris=78186 lights=1 device=\"Apple M1 Max\" as=12.638ms trace=3555.125ms finish=119.430ms",
  "alignment": {
-  "dx": 0.0,
-  "dy": -0.03,
+  "dx": 0.01,
+  "dy": -0.05,
   "mean_px": 0.26,
-  "within_2px": 0.976
- }
+  "within_2px": 0.978
+ },
+ "aligned": true
 }

@@ -1,5 +1,5 @@
 {
- "generated_utc": "2027-01-02T18:31:01+00:00",
+ "generated_utc": "2027-01-02T18:38:45+00:00",
  "models": [
   {
    "id": "2741",
@@ -824,8 +824,8 @@
    "name": "TRS-80 Model I",
    "glb": "data/trs80/trs80.glb",
    "before_glb": "data/trs80/prior-trs80.glb",
-   "glb_sha256": "7e80c0325770",
-   "glb_generated_utc": "2026-12-23T18:33:42.478265+00:00",
+   "glb_sha256": "082650358cd4",
+   "glb_generated_utc": "2027-01-02T18:35:36.273426+00:00",
    "before_sha256": "ea03ae2040b3",
    "before_generated_utc": "2026-12-14T17:55:35.936922+00:00",
    "baseline": "20261222",
@@ -888,7 +888,7 @@
       ]
      },
      "bob": "data/trs80/binarysequence-bob.jpg",
-     "bob_ms": 2687
+     "bob_ms": 2029
     },
     {
      "id": "jueden",
@@ -943,7 +943,7 @@
       "hide": []
      },
      "bob": "data/trs80/jueden-bob.jpg",
-     "bob_ms": 4751
+     "bob_ms": 4009
     },
     {
      "id": "flominator",
@@ -1002,7 +1002,7 @@
       ]
      },
      "bob": "data/trs80/flominator-bob.jpg",
-     "bob_ms": 1735
+     "bob_ms": 2663
     },
     {
      "id": "rama",
@@ -1061,7 +1061,7 @@
       ]
      },
      "bob": "data/trs80/rama-bob.jpg",
-     "bob_ms": 1944
+     "bob_ms": 2450
     }
    ]
   },
