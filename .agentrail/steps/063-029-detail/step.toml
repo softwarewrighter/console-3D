@@ -1,8 +1,14 @@
 number = 63
 slug = "029-detail"
-status = "pending"
+status = "completed"
 description = "# 063 029: more detail in the card path (feedback 20261228) and audit leftove..."
 role = "production"
 context_files = []
 created_at = "2027-01-02T10:10:04"
-commits = []
+completed_at = "2027-01-02T11:42:48"
+commits = [
+    "647ac7450843bbb91c6823895e3241252f9b8876",
+    "d7d22ae196967f021f4a87ab0052dabbc1baf225",
+    "bea5e34853cf32c2f15f3b92440aaeb56b61c1a7",
+    "e4e6bbc2f6f10297c320b09d86ad34dc162e45f7",
+]

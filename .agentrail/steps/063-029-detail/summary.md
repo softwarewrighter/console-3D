@@ -1,0 +1,1 @@
+Stacker foot plate with drum window, card guide and pushers (FETOM Fig 2-22); stop shelf, left bed plate and cheek knee leftovers passed; pod crease failed (photos disagree, camera). Severity 132.0k -> 115.3k. Card node unchanged. GLB 5fbe9f15f4c0.
