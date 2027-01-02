@@ -1,0 +1,1 @@
+Printer light gray (white-balanced on the desk top) with a black front; platen knobs moved out of the body to the photo positions (within 4-5 px), 70 mm, blue. Vendored copy only; hand-off updated. GLB 6f854a745488.

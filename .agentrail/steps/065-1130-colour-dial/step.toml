@@ -1,6 +1,6 @@
 number = 65
 slug = "1130-colour-dial"
-status = "pending"
+status = "completed"
 description = """
 # 065 1130: colour, dial position and colour (feedback 20261228)
 
@@ -8,4 +8,5 @@ Notes (mode..."""
 role = "production"
 context_files = []
 created_at = "2027-01-02T10:10:04"
-commits = []
+completed_at = "2027-01-02T11:43:44"
+commits = ["1bb2cb1fad57738a3281c2c31b6332f3d1e6cebe"]
