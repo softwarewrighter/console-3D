@@ -1,14 +1,14 @@
 {
   "model": "1053",
-  "generated_utc": "2026-12-22T22:17:25.357670+00:00",
+  "generated_utc": "2027-01-02T19:13:37.390862+00:00",
   "blender": "5.3.0",
   "mesh_count": 34,
-  "triangle_count": 11180,
+  "triangle_count": 11444,
   "draw_calls": 59,
-  "glb_bytes": 981412,
+  "glb_bytes": 985648,
   "dimensions_m": [
     0.5920000076293945,
-    0.24071643501520157,
+    0.23579999804496765,
     0.19947697222232819
   ],
   "glb_round_trip": "mesh names and bounds passed",
@@ -16,7 +16,7 @@
   "ambient_occlusion": {
     "image": "ibm1053-ao.jpg",
     "size_px": 1024,
-    "jpeg_bytes": 197625,
+    "jpeg_bytes": 198139,
     "samples": 512,
     "distance_m": 0.0622,
     "uv_map": "ambient occlusion",
@@ -39,6 +39,6 @@
       "removable acrylic hood"
     ],
     "uv_packing": "smart_project margin (pack_islands left islands outside the image)",
-    "uv_coverage": 0.72
+    "uv_coverage": 0.729
   }
 }

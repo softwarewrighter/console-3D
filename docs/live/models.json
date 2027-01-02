@@ -12,7 +12,7 @@
     "name": "IBM 1053 console printer",
     "glb": "1053/ibm1053.glb",
     "report": "1053/report.json",
-    "bytes": 981412,
+    "bytes": 985648,
     "ambient_occlusion": true
   },
   {
