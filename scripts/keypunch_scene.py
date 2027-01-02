@@ -165,8 +165,16 @@ def build_029():
     for x in (-.405,-.37,-.335,-.205,-.175):
         c=mid+m*.0045;o=kp_box('stacker plate rib',(x,c.y,c.z),(.004,length*.9,.004),alu,0);o.rotation_euler.x=tilt
     c=mid+m*.0034+u*.01;pc_plate('029 stacker count scale',(-.268,c.y,c.z),.032,length*.75,scalemat,tilt)
-    kp_fbox('stacker card stack edge',-.29-CARD_W/2,-.29+CARD_W/2,.228,.252,-.035,-.006,paper,.001)
-    kp_fbox('stacker card stop lip',-.425,-.155,.221,.229,-.04,-.004,alu,.0005)
+    # Stop shelf (stacker leftover, stk-try2: the old lip's front edge 7/14 mm low,
+    # the photo's shelf projects further toward the operator). Waelder pixels on
+    # the face plane (w -.002): front face s .202-.210 (y 270/263 px), its top runs
+    # almost level back to the ribbed plate (ray of y 234 px on the plate's face:
+    # design y .119, z 1.062); lcm's card on the shelf spans s .196-.224 the same
+    # way. The cards' 9-edges (the user's stack) sit on its rear, clear of the
+    # front 2 cm the empty-stacker photos show.
+    sa,sb=FP(.202,-.002),FP(.210,-.002)
+    profile('029 stacker card stop lip',-.425,-.155,[(sa.y,sa.z),(sb.y,sb.z),(.119,1.0623),(.100,1.040)],alu,.0008)
+    profile('029 stacker card stack edge',-.29-CARD_W/2,-.29+CARD_W/2,[(.075,1.0556),(.075,1.0626),(.114,1.0683),(.1165,1.0617)],paper,.001)
     # Stacker foot (feedback 20261228-143246, waelder circle x412 y306: "add more
     # detail"). Measured in waelder (licensed 2272 px original) and lcm (3840 px
     # original), pixels back-projected through the locked cameras onto the bed plane
