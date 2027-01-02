@@ -1,5 +1,5 @@
 {
- "generated_utc": "2027-01-02T18:19:11+00:00",
+ "generated_utc": "2027-01-02T18:31:01+00:00",
  "models": [
   {
    "id": "2741",
@@ -695,8 +695,8 @@
    "name": "IBM PC, two monitors",
    "glb": "data/pcdual/pcdual.glb",
    "before_glb": "data/pcdual/prior-pcdual.glb",
-   "glb_sha256": "495ee7a14a19",
-   "glb_generated_utc": "2026-12-23T03:24:36.097761+00:00",
+   "glb_sha256": "0a52fbfcd4fb",
+   "glb_generated_utc": "2027-01-02T18:28:18.045970+00:00",
    "before_sha256": "f429b6097cf7",
    "before_generated_utc": "2026-12-20T18:30:54.406872+00:00",
    "baseline": "20261222",
@@ -756,7 +756,7 @@
       ]
      },
      "bob": "data/pcdual/rijcke-bob.jpg",
-     "bob_ms": 4494
+     "bob_ms": 4501
     },
     {
      "id": "boffy",
@@ -815,7 +815,7 @@
       ]
      },
      "bob": "data/pcdual/boffy-bob.jpg",
-     "bob_ms": 1698
+     "bob_ms": 1454
     }
    ]
   },

@@ -44,7 +44,7 @@
     "name": "IBM PC, two monitors",
     "glb": "pcdual/pcdual.glb",
     "report": "pcdual/report.json",
-    "bytes": 1960924,
+    "bytes": 1956548,
     "ambient_occlusion": true
   },
   {
