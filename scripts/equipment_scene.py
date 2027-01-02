@@ -45,6 +45,11 @@ def build_3279():
     back=pc_round_ring(.334,.248,-.023,sz,.018)
     o=mesh('3279 sculpted inner bezel',inner+back,[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)],dark)
     for f in o.data.polygons:f.use_smooth=True
+    # Note 143020 (finnegan): a thin light line ran round the screen's edge in
+    # the web viewer. The flat-edged CRT stopped 1 mm short of the bezel's back
+    # ring, and the viewer's room light lit the cabinet's inside through the
+    # gap. A dark backing just behind the ring closes the tunnel.
+    o=mesh('3279 dark screen backing',pc_round_ring(.350,.262,-.0226,sz,.022),[tuple(range(n))],dark)
     verts=[];uv=[];nx=28;nz=24
     for j in range(nz+1):
         v=j/nz
@@ -73,7 +78,17 @@ def build_3279():
         box('3279 blue control button',(W/2-.041,-.052,top-.084-i*.033),(.015,.005,.013),BLUE,.001)
         cyl('3279 control indicator',(W/2-.041,-.055,top-.099-i*.033),.0017,.001,WHITE,(0,-1,0),12)
     # Two separate round knobs on the bezel (no recess), as both photos show.
-    for z in (top-.263,top-.314):cyl('3279 brightness dial',(W/2-.047,-.051,z),.009,.006,keyblack,(0,-1,0),24)
+    # Their faces carry the printed symbols (note 143125 and the empty note
+    # beside it, rcsri): upper audible alarm volume (bell), lower brightness
+    # (sun), as IBM's 3279 bezel has them; textures/3279-knob-*.png, turned as
+    # the knobs stood in the rcsri photo.
+    for z,face,name in ((top-.263,'alarm','3279 alarm volume knob'),(top-.314,'brightness','3279 brightness knob')):
+        cyl(name,(W/2-.047,-.051,z),.009,.006,keyblack,(0,-1,0),24)
+        r=.0083;ring=[(W/2-.047+r*math.cos(2*math.pi*i/32),-.0542,z+r*math.sin(2*math.pi*i/32)) for i in range(32)]
+        o=mesh(name+' face',ring+[(W/2-.047,-.0542,z)],[(i,(i+1)%32,32) for i in range(32)],print_material('3279 '+face+' knob face','3279-knob-'+face+'.png'))
+        layer=o.data.uv_layers.new()
+        for loop in o.data.loops:
+            i=loop.vertex_index;layer.data[loop.index].uv=(.5,.5) if i==32 else (.5+.5*math.cos(2*math.pi*i/32),.5+.5*math.sin(2*math.pi*i/32))
     # The side slits and seam lie flush on the tapering side (feedback 2026-12-22),
     # in the flat band below the rounded top edge.
     def side_at(y):
